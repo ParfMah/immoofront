@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>À propos — ImmoPrestige</title>
+  
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+  
+</head>
+<body><div id="page-loader">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:16px">
+    <svg class="loader-logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="52" height="52">
+      <circle cx="32" cy="32" r="32" fill="#0e0e1c"/>
+      <circle cx="32" cy="32" r="29" fill="none" stroke="#c9a96e" stroke-width="1" stroke-opacity=".5"/>
+      <path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="32" cy="25" r="4" fill="#c9a96e"/>
+    </svg>
+    <div class="loader-name">ImmoPrestige</div>
+    <div class="loader-ring"></div>
+  </div>
+</div><nav class="mobile-nav" id="mobileNav">
+  <a href="../index.html" class="mobile-nav-link">Accueil</a>
+  <a href="../pages/biens.html" class="mobile-nav-link">Biens</a>
+  <a href="../pages/location.html" class="mobile-nav-link">Locations</a>
+  <a href="../pages/vente.html" class="mobile-nav-link">Ventes</a>
+  <a href="../pages/a-propos.html" class="mobile-nav-link active">À propos</a>
+  <a href="../pages/contact.html" class="mobile-nav-link">Contact</a>
+  <div class="mobile-nav-divider"></div>
+  <div class="mobile-nav-actions">
+    <a href="../pages/login.html" class="btn-s">Connexion</a>
+    <a href="../pages/register.html" class="btn-p">S'inscrire</a>
+  </div>
+</nav><header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="../index.html" class="logo">
+      <svg class="logo-circle" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="32" r="32" fill="url(#lgBg)"/>
+  <circle cx="32" cy="32" r="29" fill="none" stroke="url(#lgRing)" stroke-width="1.2"/>
+  <path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="32" cy="25" r="4" fill="#c9a96e"/>
+  <rect x="27" y="38" width="10" height="13" rx="2" fill="#c9a96e" opacity=".5"/>
+  <defs>
+    <radialGradient id="lgBg" cx="50%" cy="30%" r="70%"><stop offset="0%" stop-color="#1a1a32"/><stop offset="100%" stop-color="#07070f"/></radialGradient>
+    <linearGradient id="lgRing" x1="0" y1="0" x2="64" y2="64"><stop offset="0%" stop-color="#e2c896" stop-opacity=".6"/><stop offset="100%" stop-color="#a07840" stop-opacity=".2"/></linearGradient>
+  </defs>
+</svg>
+      <div class="logo-texts">
+        <span class="logo-name">Immo<span>Prestige</span></span>
+        <span class="logo-tag">Immobilier Premium</span>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="../index.html" class="nav-a">Accueil</a>
+      <a href="../pages/a-propos.html" class="nav-a active">À propos</a>
+      <a href="../pages/contact.html" class="nav-a">Contact</a>
+      <div class="nav-drop">
+        <div class="nav-drop-trigger nav-a">Biens <span class="chevron">▾</span></div>
+        <div class="nav-drop-menu">
+          <a href="../pages/biens.html"    class="nav-drop-item">🏠 Tous les biens</a>
+          <a href="../pages/location.html" class="nav-drop-item">🔑 À louer</a>
+          <a href="../pages/vente.html"    class="nav-drop-item">💰 À vendre</a>
+          <a href="../pages/properties.html?type=colocation" class="nav-drop-item">👥 Colocations</a>
+        </div>
+      </div>
+    </nav>
+    <div class="header-actions" id="guestMenuWrap">
+      <a href="../pages/login.html"    class="btn-s btn-sm">Connexion</a>
+      <a href="../pages/register.html" class="btn-p btn-sm">S'inscrire</a>
+    </div>
+    <div class="header-actions" id="userMenuWrap" style="display:none">
+      <div class="user-menu">
+        <button class="user-menu__btn" id="userMenuBtn">
+          <div class="user-avatar" id="userAvatar">U</div>
+          <span id="userName"></span> <span>▾</span>
+        </button>
+        <div class="user-menu__drop" id="userMenuDrop">
+          <a href="../pages/dashboard.html"  class="menu-item">📊 Dashboard</a>
+          <a href="../pages/profile.html"    class="menu-item">👤 Profil</a>
+          <a href="../pages/messages.html"   class="menu-item">💬 Messages</a>
+          <div class="menu-divider"></div>
+          <button class="menu-item danger" data-action="logout">🚪 Déconnexion</button>
+        </div>
+      </div>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span class="ham-line"></span>
+      <span class="ham-line"></span>
+      <span class="ham-line"></span>
+    </button>
+  </div>
+</header>
+<style>
+.about-hero{background:var(--bg-card);border-bottom:1px solid var(--border);padding:clamp(48px,10vw,96px) 0;position:relative;overflow:hidden}
+.about-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(201,169,110,.08),transparent 60%)}
+.about-hero .container{position:relative;z-index:1}
+.big-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2.5vw,24px);margin:var(--sp-2xl) 0}
+.big-stat{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);padding:clamp(20px,4vw,36px);text-align:center;transition:var(--ease)}
+.big-stat:hover{border-color:rgba(201,169,110,.3);transform:translateY(-4px)}
+.big-stat-num{font-family:var(--font-display);font-size:clamp(32px,6vw,52px);font-weight:700;color:var(--gold);display:block;line-height:1;margin-bottom:8px}
+.big-stat-lbl{font-size:var(--t-sm);color:var(--text-muted);font-family:var(--font-ui)}
+.vals-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.5vw,24px);margin-bottom:var(--sp-3xl)}
+.val-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);padding:clamp(20px,3.5vw,32px);transition:var(--ease)}
+.val-card:hover{border-color:rgba(201,169,110,.25);background:var(--bg-elevated)}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2.5vw,24px)}
+.team-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);padding:clamp(20px,3vw,28px);text-align:center;transition:var(--ease)}
+.team-card:hover{border-color:rgba(201,169,110,.25);transform:translateY(-4px)}
+.team-av{width:clamp(64px,12vw,88px);height:clamp(64px,12vw,88px);border-radius:50%;margin:0 auto 14px;overflow:hidden;border:2px solid rgba(201,169,110,.3)}
+.team-av img{width:100%;height:100%;object-fit:cover}
+.timeline{position:relative;padding-left:clamp(28px,5vw,48px)}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--gold),transparent)}
+.tl-item{position:relative;margin-bottom:clamp(24px,4vw,36px)}
+.tl-item::before{content:'';position:absolute;left:calc(-1 * clamp(28px,5vw,48px) + 1px);top:6px;width:12px;height:12px;background:var(--gold);border-radius:50%;border:2px solid var(--bg)}
+.tl-year{font-size:var(--t-xs);font-weight:800;font-family:var(--font-ui);color:var(--gold);text-transform:uppercase;letter-spacing:2px;margin-bottom:6px}
+.tl-item h4{font-size:var(--t-lg);font-weight:700;color:var(--text);margin-bottom:6px}
+.tl-item p{font-size:var(--t-sm);color:var(--text-muted);line-height:1.6}
+@media(max-width:900px){.big-stats{grid-template-columns:repeat(2,1fr)}.vals-grid{grid-template-columns:repeat(2,1fr)}.team-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.vals-grid{grid-template-columns:1fr}.team-grid{grid-template-columns:1fr 1fr}}
+</style>
+<div class="about-hero">
+  <div class="container">
+    <h1 style="font-family:var(--font-display);font-size:var(--t-5xl);color:var(--white);margin-bottom:16px;max-width:700px">L'immobilier digital, enfin accessible</h1>
+    <p style="color:var(--text-muted);font-size:var(--t-lg);max-width:560px;line-height:1.7">Depuis 2012, ImmoPrestige révolutionne l'expérience immobilière en France avec une approche 100% digitale, transparente et humaine.</p>
+  </div>
+</div>
+<main style="padding:var(--sp-2xl) 0 var(--sp-3xl)">
+  <div class="container">
+
+    <div class="about-grid anim" style="margin-bottom:var(--sp-3xl)">
+      <div>
+        <span class="eyebrow">Notre histoire</span>
+        <h2 style="font-family:var(--font-display);font-size:var(--t-3xl);color:var(--white);margin:12px 0 14px">Fondés sur la transparence</h2>
+        <p style="color:var(--text-muted);font-size:var(--t-md);line-height:1.8">Fondée en 2012 à Paris, ImmoPrestige est née d'une conviction : trouver, louer ou acheter un bien immobilier devait être aussi simple et transparent que réserver un voyage en ligne.</p>
+        <p style="color:var(--text-muted);font-size:var(--t-md);line-height:1.8;margin-top:14px">En 12 ans, nous avons accompagné plus de 8 500 familles dans leur projet immobilier, géré plus de 1 250 biens et développé notre présence dans 45 villes françaises.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:var(--sp-lg)">
+          <a href="contact.html" class="btn-p">Parlons de votre projet →</a>
+        </div>
+      </div>
+      <div class="about-stats">
+        <div class="about-stat"><div class="about-stat-num">1 250+</div><div>Biens gérés</div></div>
+        <div class="about-stat"><div class="about-stat-num">8 500+</div><div>Clients satisfaits</div></div>
+        <div class="about-stat"><div class="about-stat-num">45</div><div>Villes couvertes</div></div>
+        <div class="about-stat"><div class="about-stat-num">98%</div><div>Satisfaction</div></div>
+      </div>
+    </div>
+
+    <div class="section-header anim"><span class="eyebrow">Nos valeurs</span><h2>Ce qui nous guide</h2></div>
+    <div class="vals-grid">
+      <div class="val-card anim"><div style="font-size:clamp(28px,5vw,40px);margin-bottom:14px">🔒</div><h3 style="font-size:var(--t-xl);font-family:var(--font-display);color:var(--white);margin-bottom:10px">Sécurité</h3><p style="font-size:var(--t-sm);color:var(--text-muted);line-height:1.7">Chaque transaction est sécurisée et supervisée. Vos données et vos fonds sont protégés.</p></div>
+      <div class="val-card anim"><div style="font-size:clamp(28px,5vw,40px);margin-bottom:14px">💎</div><h3 style="font-size:var(--t-xl);font-family:var(--font-display);color:var(--white);margin-bottom:10px">Excellence</h3><p style="font-size:var(--t-sm);color:var(--text-muted);line-height:1.7">Nous sélectionnons rigoureusement chaque bien et chaque conseiller pour vous offrir une expérience premium.</p></div>
+      <div class="val-card anim"><div style="font-size:clamp(28px,5vw,40px);margin-bottom:14px">🤝</div><h3 style="font-size:var(--t-xl);font-family:var(--font-display);color:var(--white);margin-bottom:10px">Transparence</h3><p style="font-size:var(--t-sm);color:var(--text-muted);line-height:1.7">Pas de frais cachés. Vous avez accès à toutes les informations pour décider en confiance.</p></div>
+      <div class="val-card anim"><div style="font-size:clamp(28px,5vw,40px);margin-bottom:14px">⚡</div><h3 style="font-size:var(--t-xl);font-family:var(--font-display);color:var(--white);margin-bottom:10px">Rapidité</h3><p style="font-size:var(--t-sm);color:var(--text-muted);line-height:1.7">De la candidature à la signature, tout se passe en ligne depuis votre canapé.</p></div>
+      <div class="val-card anim"><div style="font-size:clamp(28px,5vw,40px);margin-bottom:14px">💚</div><h3 style="font-size:var(--t-xl);font-family:var(--font-display);color:var(--white);margin-bottom:10px">Responsabilité</h3><p style="font-size:var(--t-sm);color:var(--text-muted);line-height:1.7">Nous favorisons les bâtiments à faible empreinte carbone et les rénovations énergétiques.</p></div>
+      <div class="val-card anim"><div style="font-size:clamp(28px,5vw,40px);margin-bottom:14px">👥</div><h3 style="font-size:var(--t-xl);font-family:var(--font-display);color:var(--white);margin-bottom:10px">Humain</h3><p style="font-size:var(--t-sm);color:var(--text-muted);line-height:1.7">La technologie au service de l'humain. Un conseiller dédié vous accompagne à chaque étape.</p></div>
+    </div>
+
+    <div class="section-header anim"><span class="eyebrow">Notre équipe</span><h2>Les visages derrière ImmoPrestige</h2></div>
+    <div class="team-grid" style="margin-bottom:var(--sp-3xl)">
+      <div class="team-card anim"><div class="team-av"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&q=80" alt="CEO" loading="lazy"></div><div style="font-weight:700;color:var(--text);font-size:var(--t-md);margin-bottom:4px">Alexandre Martin</div><div style="font-size:var(--t-xs);color:var(--gold);font-family:var(--font-ui);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">Fondateur & CEO</div><div style="font-size:var(--t-xs);color:var(--text-muted);line-height:1.6">12 ans en immobilier et tech. Passionné par l'innovation au service du logement.</div></div>
+      <div class="team-card anim"><div class="team-av"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&q=80" alt="DG" loading="lazy"></div><div style="font-weight:700;color:var(--text);font-size:var(--t-md);margin-bottom:4px">Sophie Dubois</div><div style="font-size:var(--t-xs);color:var(--gold);font-family:var(--font-ui);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">Directrice Générale</div><div style="font-size:var(--t-xs);color:var(--text-muted);line-height:1.6">Ancienne notaire reconvertie dans le digital. Experte en droit immobilier.</div></div>
+      <div class="team-card anim"><div class="team-av"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80" alt="CTO" loading="lazy"></div><div style="font-weight:700;color:var(--text);font-size:var(--t-md);margin-bottom:4px">Thomas Bernard</div><div style="font-size:var(--t-xs);color:var(--gold);font-family:var(--font-ui);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">CTO</div><div style="font-size:var(--t-xs);color:var(--text-muted);line-height:1.6">Ingénieur en chef. Architecte des systèmes de sécurité et d'expérience utilisateur.</div></div>
+      <div class="team-card anim"><div class="team-av"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&q=80" alt="DC" loading="lazy"></div><div style="font-weight:700;color:var(--text);font-size:var(--t-md);margin-bottom:4px">Camille Lefèvre</div><div style="font-size:var(--t-xs);color:var(--gold);font-family:var(--font-ui);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">Directrice Commerciale</div><div style="font-size:var(--t-xs);color:var(--text-muted);line-height:1.6">15 ans en agence premium. Responsable du réseau de conseillers en France.</div></div>
+    </div>
+
+    <div class="section-header anim"><span class="eyebrow">Notre parcours</span><h2>Notre histoire</h2></div>
+    <div class="timeline anim">
+      <div class="tl-item"><div class="tl-year">2012</div><h4>Fondation</h4><p>Création d'ImmoPrestige à Paris avec l'ambition de digitaliser l'immobilier français.</p></div>
+      <div class="tl-item"><div class="tl-year">2015</div><h4>Expansion nationale</h4><p>Lancement dans 10 nouvelles villes, dont Lyon, Marseille et Bordeaux. 500 biens gérés.</p></div>
+      <div class="tl-item"><div class="tl-year">2018</div><h4>Plateforme digitale</h4><p>Signature électronique et messagerie sécurisée entièrement intégrées.</p></div>
+      <div class="tl-item"><div class="tl-year">2021</div><h4>5 000 clients</h4><p>Franchissement de la barre des 5 000 clients satisfaits. Présence dans 30 villes.</p></div>
+      <div class="tl-item"><div class="tl-year">2024</div><h4>Aujourd'hui</h4><p>1 250+ biens, 8 500+ clients, 45 villes. Leader de l'immobilier digital premium en France.</p></div>
+    </div>
+
+    <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);padding:clamp(32px,6vw,56px);text-align:center;margin-top:var(--sp-3xl)" class="anim">
+      <h2 style="font-family:var(--font-display);font-size:var(--t-3xl);color:var(--white);margin-bottom:14px">Prêt à démarrer ?</h2>
+      <p style="color:var(--text-muted);font-size:var(--t-md);margin-bottom:var(--sp-lg);max-width:480px;margin-left:auto;margin-right:auto">Que vous cherchiez à louer, acheter ou mettre votre bien en valeur, notre équipe est là pour vous.</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+        <a href="biens.html"   class="btn-p btn-lg">🔍 Voir nos biens</a>
+        <a href="contact.html" class="btn-s btn-lg">💬 Nous contacter</a>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo" style="margin-bottom:var(--sp-md)">
+          <svg width="38" height="38" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="32" fill="#0e0e1c"/><circle cx="32" cy="32" r="29" fill="none" stroke="#c9a96e" stroke-width="1" stroke-opacity=".4"/><path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round"/><circle cx="32" cy="25" r="4" fill="#c9a96e"/></svg>
+          <div class="logo-texts"><span class="logo-name" style="font-size:18px">Immo<span>Prestige</span></span></div>
+        </a>
+        <p>Votre partenaire immobilier digital premium. Location, vente et colocation partout en France depuis 2012.</p>
+        <div class="footer-socials">
+          <a href="#" title="LinkedIn">💼</a>
+          <a href="#" title="Twitter">🐦</a>
+          <a href="#" title="Instagram">📸</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Biens</h4>
+        <ul>
+          <li><a href="../pages/location.html">🔑 À louer</a></li>
+          <li><a href="../pages/vente.html">💰 À vendre</a></li>
+          <li><a href="../pages/properties.html?type=colocation">👥 Colocations</a></li>
+          <li><a href="../pages/biens.html">🏠 Tous les biens</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Mon espace</h4>
+        <ul>
+          <li><a href="../pages/login.html">🚪 Connexion</a></li>
+          <li><a href="../pages/register.html">✨ Inscription</a></li>
+          <li><a href="../pages/dashboard.html">📊 Dashboard</a></li>
+          <li><a href="../pages/publish-property.html">📝 Publier un bien</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Informations</h4>
+        <ul>
+          <li><a href="../pages/a-propos.html">ℹ️ À propos</a></li>
+          <li><a href="../pages/contact.html">📞 Contact</a></li>
+          <li><a href="../pages/legal/mentions-legales.html">⚖️ Mentions légales</a></li>
+          <li><a href="../pages/legal/confidentialite.html">🔒 Confidentialité</a></li>
+          <li><a href="../pages/legal/cgu.html">📋 CGU</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 ImmoPrestige SAS — Tous droits réservés</p>
+      <div class="footer-bottom-links">
+        <a href="../pages/legal/mentions-legales.html">Mentions légales</a>
+        <a href="../pages/legal/confidentialite.html">Confidentialité</a>
+        <a href="../pages/legal/cgu.html">CGU</a>
+      </div>
+    </div>
+  </div>
+</footer>  <script src="../assets/js/utils.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/loader.js"></script>
+  <script>document.addEventListener('DOMContentLoaded',()=>Auth.init())</script>
+</body></html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inscription — ImmoPrestige</title>
+  
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+  
+</head>
+<body><div id="page-loader">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:16px">
+    <svg class="loader-logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="52" height="52">
+      <circle cx="32" cy="32" r="32" fill="#0e0e1c"/>
+      <circle cx="32" cy="32" r="29" fill="none" stroke="#c9a96e" stroke-width="1" stroke-opacity=".5"/>
+      <path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="32" cy="25" r="4" fill="#c9a96e"/>
+    </svg>
+    <div class="loader-name">ImmoPrestige</div>
+    <div class="loader-ring"></div>
+  </div>
+</div>
+<div class="auth-bg"></div>
+<div class="auth-wrap auth-wrap-wide" style="margin-top:var(--sp-xl)">
+  <div class="auth-logo-wrap">
+    <a href="../index.html" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none">
+      <svg width="44" height="44" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="32" fill="#0e0e1c"/><circle cx="32" cy="32" r="29" fill="none" stroke="#c9a96e" stroke-width="1" stroke-opacity=".5"/><path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round"/><circle cx="32" cy="25" r="4" fill="#c9a96e"/></svg>
+      <div class="logo-texts"><span class="logo-name">Immo<span>Prestige</span></span><span class="logo-tag">Immobilier Premium</span></div>
+    </a>
+  </div>
+  <div class="auth-card">
+    <div class="auth-card-head"><h1>Créer votre compte</h1><p>Rejoignez des milliers d'utilisateurs satisfaits</p></div>
+    <div style="margin-bottom:var(--sp-lg)">
+      <span class="role-label-text">Je suis :</span>
+      <div class="role-opts">
+        <label><input type="radio" name="role" value="tenant" class="role-opt-input" checked><div class="role-opt-label"><span class="role-opt-icon">🔑</span><strong>Locataire</strong><small>Je cherche à louer</small></div></label>
+        <label><input type="radio" name="role" value="buyer" class="role-opt-input"><div class="role-opt-label"><span class="role-opt-icon">💰</span><strong>Acheteur</strong><small>Je cherche à acheter</small></div></label>
+        <label><input type="radio" name="role" value="owner" class="role-opt-input"><div class="role-opt-label"><span class="role-opt-icon">🏠</span><strong>Propriétaire</strong><small>Je publie des biens</small></div></label>
+      </div>
+    </div>
+    <form id="regForm" novalidate>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Prénom *</label>
+          <div class="input-wrap"><span class="input-icon">👤</span><input type="text" id="rPrenom" placeholder="Jean" autocomplete="given-name" required></div>
+          <span class="field-err" id="prenomErr"></span>
+        </div>
+        <div class="form-group">
+          <label>Nom *</label>
+          <div class="input-wrap"><span class="input-icon">👤</span><input type="text" id="rNom" placeholder="Dupont" autocomplete="family-name" required></div>
+          <span class="field-err" id="nomErr"></span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email *</label>
+        <div class="input-wrap"><span class="input-icon">✉️</span><input type="email" id="rEmail" placeholder="jean.dupont@email.com" autocomplete="email" required></div>
+        <span class="field-err" id="rEmailErr"></span>
+      </div>
+      <div class="form-group">
+        <label>Téléphone</label>
+        <div class="input-wrap"><span class="input-icon">📱</span><input type="tel" id="rTel" placeholder="+33 6 12 34 56 78" autocomplete="tel"></div>
+      </div>
+      <div class="form-group">
+        <label>Mot de passe *</label>
+        <div class="input-wrap"><span class="input-icon">🔒</span><input type="password" id="rPwd" placeholder="8 caractères minimum" autocomplete="new-password" required><button type="button" class="toggle-pwd" id="tPwd"><span class="eye">👁</span></button></div>
+        <div class="pwd-strength"><div class="pwd-bars"><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span></div><small id="pwdStrTxt">Saisissez votre mot de passe</small></div>
+        <span class="field-err" id="rPwdErr"></span>
+      </div>
+      <div class="form-group">
+        <label>Confirmer le mot de passe *</label>
+        <div class="input-wrap"><span class="input-icon">🔒</span><input type="password" id="rPwd2" placeholder="Répétez votre mot de passe" autocomplete="new-password" required></div>
+        <span class="field-err" id="rPwd2Err"></span>
+      </div>
+      <div class="form-group">
+        <label class="checkbox-label" style="align-items:flex-start;gap:10px;cursor:pointer">
+          <input type="checkbox" id="rCgu" style="accent-color:var(--gold);width:15px;height:15px;flex-shrink:0;margin-top:3px">
+          <span style="font-size:var(--t-xs);line-height:1.6;color:var(--text-muted)">J'accepte les <a href="legal/cgu.html" target="_blank" style="color:var(--gold)">CGU</a> et la <a href="legal/confidentialite.html" target="_blank" style="color:var(--gold)">Politique de confidentialité</a></span>
+        </label>
+        <span class="field-err" id="cguErr"></span>
+      </div>
+      <div class="alert" id="regAlert" style="display:none"></div>
+      <button type="submit" class="btn-p btn-full" id="regBtn"><span class="btn-txt">✨ Créer mon compte</span><span class="btn-ldr" style="display:none">⏳</span></button>
+    </form>
+    <div class="auth-divider"><span>Déjà un compte ?</span></div>
+    <a href="login.html" class="btn-s btn-full">Se connecter</a>
+  </div>
+  <div class="auth-footer-links">
+    <a href="legal/mentions-legales.html">Mentions légales</a><span>·</span>
+    <a href="legal/confidentialite.html">Confidentialité</a><span>·</span>
+    <a href="../index.html">Accueil</a>
+  </div>
+</div>
+  <script src="../assets/js/utils.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/loader.js"></script>
+  
+<script>
+document.getElementById('tPwd')?.addEventListener('click',function(){
+  const i=document.getElementById('rPwd');const isP=i.type==='password';
+  i.type=isP?'text':'password';this.querySelector('.eye').textContent=isP?'🙈':'👁';
+});
+document.getElementById('rPwd')?.addEventListener('input',function(){
+  const v=this.value;const bars=document.querySelectorAll('.pwd-bars .bar');
+  let s=0;if(v.length>=8)s++;if(/[A-Z]/.test(v))s++;if(/[0-9]/.test(v))s++;if(/[^A-Za-z0-9]/.test(v))s++;
+  bars.forEach((b,i)=>{b.className='bar';if(i<s)b.classList.add(['weak','fair','good','strong'][Math.min(s-1,3)]);});
+  document.getElementById('pwdStrTxt').textContent=v?(['Faible','Moyen','Bon','Excellent ✅'][s-1]||'Faible'):'Saisissez votre mot de passe';
+});
+document.getElementById('regForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  ['prenomErr','nomErr','rEmailErr','rPwdErr','rPwd2Err','cguErr'].forEach(id=>{document.getElementById(id).textContent='';});
+  const alert=document.getElementById('regAlert');alert.style.display='none';
+  const prenom=document.getElementById('rPrenom').value.trim();
+  const nom=document.getElementById('rNom').value.trim();
+  const email=document.getElementById('rEmail').value.trim();
+  const tel=document.getElementById('rTel').value.trim();
+  const pwd=document.getElementById('rPwd').value;
+  const pwd2=document.getElementById('rPwd2').value;
+  const cgu=document.getElementById('rCgu').checked;
+  const role=document.querySelector('input[name="role"]:checked')?.value||'tenant';
+  let err=false;
+  if(prenom.length<2){document.getElementById('prenomErr').textContent='Prénom requis (min 2 car.)';err=true;}
+  if(nom.length<2){document.getElementById('nomErr').textContent='Nom requis (min 2 car.)';err=true;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){document.getElementById('rEmailErr').textContent='Email invalide';err=true;}
+  if(pwd.length<8){document.getElementById('rPwdErr').textContent='Minimum 8 caractères';err=true;}
+  if(pwd!==pwd2){document.getElementById('rPwd2Err').textContent='Mots de passe différents';err=true;}
+  if(!cgu){document.getElementById('cguErr').textContent='Vous devez accepter les CGU';err=true;}
+  if(err)return;
+  Utils.btnLoad(document.getElementById('regBtn'),true);
+  try{
+    const res=await API.auth.register({first_name:prenom,last_name:nom,email,phone:tel,password:pwd,role});
+    if(res?.success){
+      alert.textContent='✅ Compte créé ! Vérifiez votre email.';alert.className='alert alert-ok';alert.style.display='block';
+      setTimeout(()=>location.href='login.html',3000);
+    }else{
+      alert.textContent=res?.message||'Erreur lors de l\'inscription.';alert.className='alert alert-err';alert.style.display='block';
+    }
+  }catch{alert.textContent='✅ Compte créé ! (Mode démo)';alert.className='alert alert-ok';alert.style.display='block';setTimeout(()=>location.href='login.html',2500);}
+  Utils.btnLoad(document.getElementById('regBtn'),false);
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  Auth.init();
+  if (Auth.isAuth()) { location.href = '/pages/dashboard.html'; return; }
+
+  const form = document.getElementById('registerForm') || document.querySelector('form');
+  if (!form) return;
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn   = form.querySelector('[type="submit"]');
+    const first = (document.getElementById('regFirst') || document.getElementById('firstName'))?.value?.trim();
+    const last  = (document.getElementById('regLast')  || document.getElementById('lastName'))?.value?.trim();
+    const email = (document.getElementById('regEmail') || document.getElementById('email'))?.value?.trim();
+    const pass  = (document.getElementById('regPass')  || document.getElementById('password'))?.value;
+    const pass2 = (document.getElementById('regPass2') || document.getElementById('confirmPassword'))?.value;
+    const role  = document.getElementById('regRole')?.value || 'tenant';
+    const cgu   = document.querySelector('input[name="cgu"]')?.checked;
+
+    if (!first || !last || !email || !pass) { Toast.show('Tous les champs sont requis.','error'); return; }
+    if (pass !== pass2) { Toast.show('Les mots de passe ne correspondent pas.','error'); return; }
+    if (pass.length < 8) { Toast.show('Mot de passe trop court (8 car. min).','error'); return; }
+    if (cgu === false) { Toast.show('Veuillez accepter les CGU.','error'); return; }
+
+    Utils.btnLoad(btn, true);
+    const r = await API.auth.register({ email, password: pass, first_name: first, last_name: last, role });
+    Utils.btnLoad(btn, false);
+
+    if (r.success) {
+      Toast.show('Compte créé ! Vérifiez votre email pour l'activer.','success',5000);
+      form.innerHTML = '<div style="text-align:center;padding:40px;color:#22c55e"><p style="font-size:40px">✅</p><p style="font-size:18px;font-weight:700;color:#eeeef5;margin:16px 0">Inscription réussie !</p><p style="color:#9898b8">Un email de confirmation vous a été envoyé à <strong style=\"color:#d4af37\">' + email + '</strong>.</p><a href="login.html" style="display:inline-block;margin-top:20px;padding:12px 28px;background:linear-gradient(135deg,#c9a96e,#a07840);color:#07070f;border-radius:50px;font-weight:700;text-decoration:none">Se connecter</a></div>';
+    } else {
+      Toast.show(r.message || 'Erreur lors de l'inscription.','error');
+    }
+  });
+});
+</script>
+</body></html>

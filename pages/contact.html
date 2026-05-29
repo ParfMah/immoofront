@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — ImmoPrestige</title>
+  
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+  
+</head>
+<body><div id="page-loader">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:16px">
+    <svg class="loader-logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="52" height="52">
+      <circle cx="32" cy="32" r="32" fill="#0e0e1c"/>
+      <circle cx="32" cy="32" r="29" fill="none" stroke="#c9a96e" stroke-width="1" stroke-opacity=".5"/>
+      <path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="32" cy="25" r="4" fill="#c9a96e"/>
+    </svg>
+    <div class="loader-name">ImmoPrestige</div>
+    <div class="loader-ring"></div>
+  </div>
+</div><nav class="mobile-nav" id="mobileNav">
+  <a href="../index.html" class="mobile-nav-link">Accueil</a>
+  <a href="../pages/biens.html" class="mobile-nav-link">Biens</a>
+  <a href="../pages/location.html" class="mobile-nav-link">Locations</a>
+  <a href="../pages/vente.html" class="mobile-nav-link">Ventes</a>
+  <a href="../pages/a-propos.html" class="mobile-nav-link">À propos</a>
+  <a href="../pages/contact.html" class="mobile-nav-link active">Contact</a>
+  <div class="mobile-nav-divider"></div>
+  <div class="mobile-nav-actions">
+    <a href="../pages/login.html" class="btn-s">Connexion</a>
+    <a href="../pages/register.html" class="btn-p">S'inscrire</a>
+  </div>
+</nav><header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="../index.html" class="logo">
+      <svg class="logo-circle" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="32" r="32" fill="url(#lgBg)"/>
+  <circle cx="32" cy="32" r="29" fill="none" stroke="url(#lgRing)" stroke-width="1.2"/>
+  <path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="32" cy="25" r="4" fill="#c9a96e"/>
+  <rect x="27" y="38" width="10" height="13" rx="2" fill="#c9a96e" opacity=".5"/>
+  <defs>
+    <radialGradient id="lgBg" cx="50%" cy="30%" r="70%"><stop offset="0%" stop-color="#1a1a32"/><stop offset="100%" stop-color="#07070f"/></radialGradient>
+    <linearGradient id="lgRing" x1="0" y1="0" x2="64" y2="64"><stop offset="0%" stop-color="#e2c896" stop-opacity=".6"/><stop offset="100%" stop-color="#a07840" stop-opacity=".2"/></linearGradient>
+  </defs>
+</svg>
+      <div class="logo-texts">
+        <span class="logo-name">Immo<span>Prestige</span></span>
+        <span class="logo-tag">Immobilier Premium</span>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="../index.html" class="nav-a">Accueil</a>
+      <a href="../pages/a-propos.html" class="nav-a">À propos</a>
+      <a href="../pages/contact.html" class="nav-a active">Contact</a>
+      <div class="nav-drop">
+        <div class="nav-drop-trigger nav-a">Biens <span class="chevron">▾</span></div>
+        <div class="nav-drop-menu">
+          <a href="../pages/biens.html"    class="nav-drop-item">🏠 Tous les biens</a>
+          <a href="../pages/location.html" class="nav-drop-item">🔑 À louer</a>
+          <a href="../pages/vente.html"    class="nav-drop-item">💰 À vendre</a>
+          <a href="../pages/properties.html?type=colocation" class="nav-drop-item">👥 Colocations</a>
+        </div>
+      </div>
+    </nav>
+    <div class="header-actions" id="guestMenuWrap">
+      <a href="../pages/login.html"    class="btn-s btn-sm">Connexion</a>
+      <a href="../pages/register.html" class="btn-p btn-sm">S'inscrire</a>
+    </div>
+    <div class="header-actions" id="userMenuWrap" style="display:none">
+      <div class="user-menu">
+        <button class="user-menu__btn" id="userMenuBtn">
+          <div class="user-avatar" id="userAvatar">U</div>
+          <span id="userName"></span> <span>▾</span>
+        </button>
+        <div class="user-menu__drop" id="userMenuDrop">
+          <a href="../pages/dashboard.html"  class="menu-item">📊 Dashboard</a>
+          <a href="../pages/profile.html"    class="menu-item">👤 Profil</a>
+          <a href="../pages/messages.html"   class="menu-item">💬 Messages</a>
+          <div class="menu-divider"></div>
+          <button class="menu-item danger" data-action="logout">🚪 Déconnexion</button>
+        </div>
+      </div>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span class="ham-line"></span>
+      <span class="ham-line"></span>
+      <span class="ham-line"></span>
+    </button>
+  </div>
+</header>
+<style>
+.contact-layout{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(28px,5vw,56px);margin-top:var(--sp-2xl);align-items:start}
+.ci-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);padding:clamp(24px,4vw,36px)}
+.ci-card h2{font-family:var(--font-display);font-size:var(--t-2xl);color:var(--white);margin-bottom:8px}
+.ci-card>.sub{color:var(--text-muted);font-size:var(--t-sm);margin-bottom:clamp(20px,4vw,32px);line-height:1.7}
+.ci-item{display:flex;align-items:flex-start;gap:14px;padding:16px 0;border-bottom:1px solid var(--border)}
+.ci-item:last-of-type{border-bottom:none}
+.ci-icon{width:44px;height:44px;background:var(--gold-glow);border:1px solid rgba(201,169,110,.2);border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.ci-lbl{font-size:var(--t-xs);font-family:var(--font-ui);font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px}
+.ci-val{font-size:var(--t-md);color:var(--text);font-weight:500}
+.ci-val a{color:var(--gold);text-decoration:none}
+.horaires{margin-top:clamp(20px,4vw,28px);padding:clamp(16px,3vw,20px);background:var(--bg);border-radius:var(--r-lg);border:1px solid var(--border)}
+.h-title{font-size:var(--t-sm);font-weight:700;font-family:var(--font-ui);color:var(--gold);margin-bottom:12px}
+.h-row{display:flex;justify-content:space-between;font-size:var(--t-sm);padding:6px 0;border-bottom:1px solid var(--border-soft);color:var(--text-muted)}
+.h-row:last-child{border-bottom:none}
+.h-row span:last-child{color:var(--text);font-weight:500}
+.cf-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);padding:clamp(24px,4vw,40px)}
+.cf-card h2{font-family:var(--font-display);font-size:var(--t-2xl);color:var(--white);margin-bottom:6px}
+.cf-card>.sub{color:var(--text-muted);font-size:var(--t-sm);margin-bottom:clamp(20px,4vw,28px)}
+.cf-input{width:100%;padding:clamp(11px,2vw,13px) 14px;background:var(--bg);border:1px solid var(--border);border-radius:var(--r-md);color:var(--text);font-size:var(--t-md);font-family:var(--font-body);outline:none;transition:var(--ease);margin-bottom:14px;-webkit-appearance:none}
+.cf-input:focus{border-color:var(--gold);background:var(--bg-elevated);box-shadow:0 0 0 3px rgba(201,169,110,.1)}
+.cf-input::placeholder{color:var(--text-faint)}
+.cf-input option{background:var(--bg-elevated)}
+textarea.cf-input{resize:vertical;min-height:130px}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cf-label{display:block;font-size:var(--t-xs);font-weight:700;font-family:var(--font-ui);color:var(--text-muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.map-wrap{margin-top:var(--sp-2xl);background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);height:clamp(240px,35vw,380px);overflow:hidden;position:relative}
+.map-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:none;filter:invert(90%) hue-rotate(180deg);border-radius:var(--r-xl)}
+.c-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,2vw,20px);margin:var(--sp-xl) 0}
+.c-stat{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-lg);padding:clamp(16px,3vw,24px);text-align:center}
+.c-stat-num{font-family:var(--font-display);font-size:clamp(24px,5vw,36px);font-weight:700;color:var(--gold);display:block}
+.c-stat-lbl{font-size:var(--t-xs);color:var(--text-muted);font-family:var(--font-ui)}
+@media(max-width:900px){.contact-layout{grid-template-columns:1fr}.c-stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.cf-row{grid-template-columns:1fr}}
+</style>
+<div class="page-hero bg-overlay" style="--bg-img:url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=40')">
+  <div class="container">
+    <h1 style="font-family:var(--font-display);font-size:var(--t-4xl);color:var(--white);margin-bottom:8px">Contactez-nous</h1>
+    <p style="color:var(--text-muted);font-size:var(--t-lg);max-width:480px">Notre équipe répond sous 24h pour tous vos projets immobiliers.</p>
+  </div>
+</div>
+<main style="padding:var(--sp-2xl) 0 var(--sp-3xl)">
+  <div class="container">
+    <div class="c-stats anim">
+      <div class="c-stat"><span class="c-stat-num">&lt;2h</span><span class="c-stat-lbl">Temps de réponse</span></div>
+      <div class="c-stat"><span class="c-stat-num">98%</span><span class="c-stat-lbl">Satisfaction</span></div>
+      <div class="c-stat"><span class="c-stat-num">12</span><span class="c-stat-lbl">Conseillers experts</span></div>
+      <div class="c-stat"><span class="c-stat-num">6j/7</span><span class="c-stat-lbl">Disponibilité</span></div>
+    </div>
+    <div class="contact-layout">
+      <div class="ci-card anim">
+        <h2>Nos coordonnées</h2>
+        <p class="sub">Plusieurs canaux pour joindre notre équipe de conseillers spécialisés.</p>
+        <div class="ci-item"><div class="ci-icon">📍</div><div><div class="ci-lbl">Adresse</div><div class="ci-val">12 Avenue des Champs-Élysées<br>75008 Paris, France</div></div></div>
+        <div class="ci-item"><div class="ci-icon">📞</div><div><div class="ci-lbl">Téléphone</div><div class="ci-val"><a href="tel:+33123456789">+33 1 23 45 67 89</a></div></div></div>
+        <div class="ci-item"><div class="ci-icon">✉️</div><div><div class="ci-lbl">Email général</div><div class="ci-val"><a href="mailto:contact@immo-prestige.com">contact@immo-prestige.com</a></div></div></div>
+        <div class="ci-item"><div class="ci-icon">🔑</div><div><div class="ci-lbl">Service location</div><div class="ci-val"><a href="mailto:location@immo-prestige.com">location@immo-prestige.com</a></div></div></div>
+        <div class="ci-item"><div class="ci-icon">💰</div><div><div class="ci-lbl">Service vente</div><div class="ci-val"><a href="mailto:vente@immo-prestige.com">vente@immo-prestige.com</a></div></div></div>
+        <div class="horaires">
+          <div class="h-title">🕐 Horaires d'ouverture</div>
+          <div class="h-row"><span>Lundi — Vendredi</span><span>9h00 — 19h00</span></div>
+          <div class="h-row"><span>Samedi</span><span>9h00 — 17h00</span></div>
+          <div class="h-row"><span>Dimanche</span><span>Fermé</span></div>
+          <div class="h-row"><span>Urgences</span><span>24h/24 par email</span></div>
+        </div>
+      </div>
+      <div class="cf-card anim">
+        <h2>Envoyer un message</h2>
+        <p class="sub">Remplissez le formulaire, nous répondons sous 24h.</p>
+        <form id="cfForm" novalidate>
+          <div class="cf-row">
+            <div><label class="cf-label">Prénom *</label><input class="cf-input" id="cfPrenom" placeholder="Jean" required></div>
+            <div><label class="cf-label">Nom *</label><input class="cf-input" id="cfNom" placeholder="Dupont" required></div>
+          </div>
+          <label class="cf-label">Email *</label>
+          <input class="cf-input" type="email" id="cfEmail" placeholder="jean.dupont@email.com" required>
+          <label class="cf-label">Téléphone</label>
+          <input class="cf-input" type="tel" id="cfTel" placeholder="+33 6 12 34 56 78">
+          <label class="cf-label">Sujet *</label>
+          <select class="cf-input" id="cfSujet" required>
+            <option value="">Choisir un sujet…</option>
+            <option>Renseignement location</option>
+            <option>Renseignement achat</option>
+            <option>Mettre un bien en location</option>
+            <option>Mettre un bien en vente</option>
+            <option>Suivi de dossier</option>
+            <option>Problème technique</option>
+            <option>Autre</option>
+          </select>
+          <label class="cf-label">Message *</label>
+          <textarea class="cf-input" id="cfMsg" placeholder="Décrivez votre projet ou votre demande…" required></textarea>
+          <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:var(--t-xs);color:var(--text-muted);margin-bottom:16px;line-height:1.5">
+            <input type="checkbox" id="cfRgpd" style="accent-color:var(--gold);width:15px;height:15px;flex-shrink:0;margin-top:2px" required>
+            <span>J'accepte que mes données soient traitées conformément à la <a href="legal/confidentialite.html" style="color:var(--gold)">politique de confidentialité</a>.</span>
+          </label>
+          <div class="alert" id="cfAlert" style="display:none"></div>
+          <button type="submit" class="btn-p btn-full" id="cfBtn"><span class="btn-txt">📤 Envoyer le message</span><span class="btn-ldr" style="display:none">⏳</span></button>
+        </form>
+      </div>
+    </div>
+    <div class="map-wrap anim">
+      <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=2.2945%2C48.8698%2C2.3145%2C48.8798&layer=mapnik&marker=48.8748%2C2.3045" loading="lazy" title="Localisation ImmoPrestige"></iframe>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo" style="margin-bottom:var(--sp-md)">
+          <svg width="38" height="38" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="32" fill="#0e0e1c"/><circle cx="32" cy="32" r="29" fill="none" stroke="#c9a96e" stroke-width="1" stroke-opacity=".4"/><path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round"/><circle cx="32" cy="25" r="4" fill="#c9a96e"/></svg>
+          <div class="logo-texts"><span class="logo-name" style="font-size:18px">Immo<span>Prestige</span></span></div>
+        </a>
+        <p>Votre partenaire immobilier digital premium. Location, vente et colocation partout en France depuis 2012.</p>
+        <div class="footer-socials">
+          <a href="#" title="LinkedIn">💼</a>
+          <a href="#" title="Twitter">🐦</a>
+          <a href="#" title="Instagram">📸</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Biens</h4>
+        <ul>
+          <li><a href="../pages/location.html">🔑 À louer</a></li>
+          <li><a href="../pages/vente.html">💰 À vendre</a></li>
+          <li><a href="../pages/properties.html?type=colocation">👥 Colocations</a></li>
+          <li><a href="../pages/biens.html">🏠 Tous les biens</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Mon espace</h4>
+        <ul>
+          <li><a href="../pages/login.html">🚪 Connexion</a></li>
+          <li><a href="../pages/register.html">✨ Inscription</a></li>
+          <li><a href="../pages/dashboard.html">📊 Dashboard</a></li>
+          <li><a href="../pages/publish-property.html">📝 Publier un bien</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Informations</h4>
+        <ul>
+          <li><a href="../pages/a-propos.html">ℹ️ À propos</a></li>
+          <li><a href="../pages/contact.html">📞 Contact</a></li>
+          <li><a href="../pages/legal/mentions-legales.html">⚖️ Mentions légales</a></li>
+          <li><a href="../pages/legal/confidentialite.html">🔒 Confidentialité</a></li>
+          <li><a href="../pages/legal/cgu.html">📋 CGU</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 ImmoPrestige SAS — Tous droits réservés</p>
+      <div class="footer-bottom-links">
+        <a href="../pages/legal/mentions-legales.html">Mentions légales</a>
+        <a href="../pages/legal/confidentialite.html">Confidentialité</a>
+        <a href="../pages/legal/cgu.html">CGU</a>
+      </div>
+    </div>
+  </div>
+</footer>  <script src="../assets/js/utils.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/loader.js"></script>
+  
+<script>
+/* ================================================================
+   CONTACT.HTML — Formulaire connecté à l'API
+   ================================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  Auth.init();
+
+  const form  = document.getElementById('cfForm') || document.querySelector('form');
+  if (!form) return;
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('[type="submit"]') || form.querySelector('button');
+
+    const firstName = (document.getElementById('cfPrenom') || document.getElementById('firstName'))?.value?.trim() || '';
+    const lastName  = (document.getElementById('cfNom')    || document.getElementById('lastName'))?.value?.trim() || '';
+    const email     = (document.getElementById('cfEmail')  || document.getElementById('email'))?.value?.trim() || '';
+    const phone     = (document.getElementById('cfPhone')  || document.getElementById('phone'))?.value?.trim() || '';
+    const subject   = (document.getElementById('cfSujet')  || document.getElementById('subject'))?.value?.trim() || '';
+    const message   = (document.getElementById('cfMsg')    || document.getElementById('message'))?.value?.trim() || '';
+    const propId    = new URLSearchParams(location.search).get('property_id') || '';
+
+    if (!firstName || !email || !message) {
+      Toast.show('Veuillez remplir tous les champs obligatoires.', 'error'); return;
+    }
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRe.test(email)) { Toast.show('Email invalide.', 'error'); return; }
+
+    Utils.btnLoad(btn, true);
+
+    const r = await API.contact.send({
+      name: firstName + (lastName ? ' ' + lastName : ''),
+      email, phone, subject, message,
+      property_id: propId || undefined,
+    });
+
+    Utils.btnLoad(btn, false);
+
+    if (r.success) {
+      Toast.show('Message envoyé ! Nous vous répondrons sous 24h.', 'success', 5000);
+      form.reset();
+      // Afficher message de succès visuel si présent
+      const success = document.getElementById('cfSuccess') || document.getElementById('formSuccess');
+      if (success) { success.style.display = 'block'; form.style.display = 'none'; }
+    } else {
+      Toast.show(r.message || 'Erreur lors de l'envoi. Réessayez.', 'error');
+    }
+  });
+});
+</script>
+</body></html>

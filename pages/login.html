@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion — ImmoPrestige</title>
+  
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+  
+</head>
+<body><div id="page-loader">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:16px">
+    <svg class="loader-logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="52" height="52">
+      <circle cx="32" cy="32" r="32" fill="#0e0e1c"/>
+      <circle cx="32" cy="32" r="29" fill="none" stroke="#c9a96e" stroke-width="1" stroke-opacity=".5"/>
+      <path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="32" cy="25" r="4" fill="#c9a96e"/>
+    </svg>
+    <div class="loader-name">ImmoPrestige</div>
+    <div class="loader-ring"></div>
+  </div>
+</div>
+<div class="auth-bg"></div>
+<div class="auth-wrap" style="margin-top:var(--sp-xl)">
+  <div class="auth-logo-wrap">
+    <a href="../index.html" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none">
+      <svg width="44" height="44" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="32" fill="#0e0e1c"/><circle cx="32" cy="32" r="29" fill="none" stroke="#c9a96e" stroke-width="1" stroke-opacity=".5"/><path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round"/><circle cx="32" cy="25" r="4" fill="#c9a96e"/></svg>
+      <div class="logo-texts"><span class="logo-name">Immo<span>Prestige</span></span><span class="logo-tag">Immobilier Premium</span></div>
+    </a>
+  </div>
+  <div class="auth-card">
+    <div class="auth-card-head"><h1>Bon retour 👋</h1><p>Connectez-vous à votre espace personnel</p></div>
+    <form id="loginForm" novalidate>
+      <div class="form-group">
+        <label>Adresse email</label>
+        <div class="input-wrap"><span class="input-icon">✉️</span><input type="email" id="loginEmail" placeholder="votre@email.com" autocomplete="email" required></div>
+        <span class="field-err" id="emailErr"></span>
+      </div>
+      <div class="form-group">
+        <label>Mot de passe</label>
+        <div class="input-wrap"><span class="input-icon">🔒</span><input type="password" id="loginPwd" placeholder="Votre mot de passe" autocomplete="current-password" required><button type="button" class="toggle-pwd"><span class="eye">👁</span></button></div>
+        <span class="field-err" id="pwdErr"></span>
+      </div>
+      <div class="form-options">
+        <label class="checkbox-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:var(--t-sm);color:var(--text-muted)"><input type="checkbox" style="accent-color:var(--gold);width:15px;height:15px"> Se souvenir</label>
+        <a href="forgot-password.html" class="forgot-a">Mot de passe oublié ?</a>
+      </div>
+      <div class="alert" id="loginAlert" style="display:none"></div>
+      <button type="submit" class="btn-p btn-full" id="loginBtn"><span class="btn-txt">Se connecter</span><span class="btn-ldr" style="display:none">⏳</span></button>
+    </form>
+    <div class="auth-divider"><span>Nouveau sur ImmoPrestige ?</span></div>
+    <a href="register.html" class="btn-s btn-full">Créer un compte gratuitement</a>
+  </div>
+  <div class="auth-footer-links">
+    <a href="legal/mentions-legales.html">Mentions légales</a><span>·</span>
+    <a href="legal/confidentialite.html">Confidentialité</a><span>·</span>
+    <a href="../index.html">Accueil</a>
+  </div>
+</div>
+  <script src="../assets/js/utils.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/loader.js"></script>
+  
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  Auth.init();
+  if (Auth.isAuth()) { location.href = '/pages/dashboard.html'; return; }
+
+  const form = document.getElementById('loginForm') || document.querySelector('form');
+  if (!form) return;
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn   = form.querySelector('[type="submit"]') || form.querySelector('button');
+    const email = (document.getElementById('loginEmail') || document.getElementById('email'))?.value?.trim();
+    const pass  = (document.getElementById('loginPass')  || document.getElementById('password'))?.value;
+    if (!email || !pass) { Toast.show('Email et mot de passe requis.','error'); return; }
+    Utils.btnLoad(btn, true);
+    const r = await API.auth.login({ email, password: pass });
+    Utils.btnLoad(btn, false);
+    if (r.success) {
+      Auth.save(r.data);
+      Toast.show('Connexion réussie !','success',1500);
+      const redirect = new URLSearchParams(location.search).get('redirect') || '/pages/dashboard.html';
+      setTimeout(() => location.href = redirect, 800);
+    } else {
+      Toast.show(r.message || 'Identifiants incorrects.','error');
+    }
+  });
+});
+</script>
+</body></html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vérification email — ImmoPrestige</title>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+<div id="page-loader">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:16px">
+    <svg class="loader-logo-svg" viewBox="0 0 64 64" fill="none" width="52" height="52"><circle cx="32" cy="32" r="32" fill="#0e0e1c"/><path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round"/></svg>
+    <div class="loader-name">ImmoPrestige</div>
+    <div class="loader-ring"></div>
+  </div>
+</div>
+<div class="auth-bg"></div>
+<div class="auth-wrap" style="margin-top:var(--sp-xl)">
+  <div class="auth-logo-wrap">
+    <a href="../index.html" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none">
+      <svg width="44" height="44" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="32" fill="#0e0e1c"/><path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round"/><circle cx="32" cy="25" r="4" fill="#c9a96e"/></svg>
+      <div class="logo-texts"><span class="logo-name">Immo<span>Prestige</span></span><span class="logo-tag">Immobilier Premium</span></div>
+    </a>
+  </div>
+  <div class="auth-card">
+    <div style="text-align:center;padding:32px 20px">
+      <div id="veIcon" style="font-size:64px;margin-bottom:20px">⏳</div>
+      <h1 id="veTitle" style="font-size:22px;font-weight:800;color:#eeeef5;margin-bottom:12px">Vérification en cours…</h1>
+      <p id="veMsg" style="color:#9898b8;font-size:14px;line-height:1.6;margin-bottom:24px">Veuillez patienter, nous vérifions votre adresse email.</p>
+      <div id="veActions" style="display:none">
+        <a id="veLink" href="login.html" class="btn-p" style="display:inline-block;padding:12px 32px;border-radius:50px;text-decoration:none;font-weight:700">Se connecter →</a>
+        <p style="margin-top:16px;font-size:13px;color:#4a4a6a">
+          <a href="../index.html" style="color:#d4af37;text-decoration:none">← Retour à l'accueil</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/loader.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const params  = new URLSearchParams(location.search);
+  const token   = params.get('token');
+  const titleEl = document.getElementById('veTitle');
+  const msgEl   = document.getElementById('veMsg');
+  const iconEl  = document.getElementById('veIcon');
+  const actionsEl = document.getElementById('veActions');
+  const linkEl    = document.getElementById('veLink');
+
+  if (!token) {
+    titleEl.textContent = 'Lien invalide';
+    msgEl.textContent   = 'Ce lien de vérification est invalide ou a expiré.';
+    iconEl.textContent  = '❌';
+    linkEl.textContent  = 'Retour à l\'accueil';
+    linkEl.href = '../index.html';
+    actionsEl.style.display = 'block';
+    return;
+  }
+
+  const r = await API.auth.verifyEmail(token);
+
+  if (r.success) {
+    titleEl.textContent = 'Email vérifié ! ';
+    msgEl.textContent   = 'Votre adresse email a bien été confirmée. Vous pouvez maintenant vous connecter à votre espace.';
+    iconEl.textContent  = '✅';
+    linkEl.textContent  = 'Se connecter →';
+    linkEl.href = 'login.html';
+  } else {
+    titleEl.textContent = 'Vérification échouée';
+    msgEl.textContent   = r.message || 'Ce lien est invalide ou a déjà été utilisé. Réinscrivez-vous ou demandez un nouvel email.';
+    iconEl.textContent  = '❌';
+    linkEl.textContent  = 'Retour à la connexion';
+    linkEl.href = 'login.html';
+  }
+  actionsEl.style.display = 'block';
+});
+</script>
+</body>
+</html>

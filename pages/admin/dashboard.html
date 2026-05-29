@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration — ImmoPrestige</title>
+  
+  <link rel="stylesheet" href="../../assets/css/main.css">
+  <link rel="stylesheet" href="../../assets/css/pages.css">
+  
+</head>
+<body><div id="page-loader">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:16px">
+    <svg class="loader-logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="52" height="52">
+      <circle cx="32" cy="32" r="32" fill="#0e0e1c"/>
+      <circle cx="32" cy="32" r="29" fill="none" stroke="#c9a96e" stroke-width="1" stroke-opacity=".5"/>
+      <path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="32" cy="25" r="4" fill="#c9a96e"/>
+    </svg>
+    <div class="loader-name">ImmoPrestige</div>
+    <div class="loader-ring"></div>
+  </div>
+</div>
+<header class="site-header" id="siteHeader"><div class="header-inner">
+  <a href="../../index.html" class="logo">
+    <svg class="logo-circle" viewBox="0 0 64 64" fill="none" style="width:36px;height:36px"><circle cx="32" cy="32" r="32" fill="#0e0e1c"/><path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round"/><circle cx="32" cy="25" r="4" fill="#c9a96e"/></svg>
+    <div class="logo-texts"><span class="logo-name">Immo<span>Prestige</span></span><span class="logo-tag">Administration</span></div>
+  </a>
+  <nav class="nav-links">
+    <a href="dashboard.html" class="nav-a">Dashboard</a>
+    <a href="validate-properties.html" class="nav-a active">Annonces</a>
+    <a href="users.html" class="nav-a">Utilisateurs</a>
+  </nav>
+  <div style="margin-left:auto;display:flex;align-items:center;gap:10px">
+    <span style="font-size:var(--t-xs);color:var(--text-muted)">👤 Admin</span>
+    <a href="../login.html" class="btn-ghost btn-sm">Déconnexion</a>
+  </div>
+</div></header>
+<main class="dash-page">
+<div class="container">
+  <div class="dash-header">
+    <div><div class="dash-title">🛠 Administration</div><p class="dash-sub">Tableau de bord de gestion</p></div>
+    <div style="display:flex;gap:10px">
+      <a href="validate-properties.html" class="btn-s">📋 Valider biens</a>
+      <a href="../dashboard.html" class="btn-s">← Espace utilisateur</a>
+    </div>
+  </div>
+  <div id="adminStats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:28px"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+    <div style="background:#0e0e24;border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:24px">
+      <h3 style="font-size:15px;font-weight:700;color:#eeeef5;margin-bottom:16px">📋 Candidatures récentes</h3>
+      <div id="adminApps"></div>
+    </div>
+    <div style="background:#0e0e24;border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:24px">
+      <h3 style="font-size:15px;font-weight:700;color:#eeeef5;margin-bottom:16px">🏠 Biens en attente</h3>
+      <div id="adminPending"></div>
+    </div>
+  </div>
+  <div style="background:#0e0e24;border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:24px;margin-top:24px">
+    <h3 style="font-size:15px;font-weight:700;color:#eeeef5;margin-bottom:16px">📢 Notification globale</h3>
+    <div style="display:grid;grid-template-columns:1fr 200px auto;gap:12px;align-items:end">
+      <div><label class="form-label">Message</label><input id="broadcastMsg" class="form-input" placeholder="Message pour tous les utilisateurs…"></div>
+      <div><label class="form-label">Type</label>
+        <select id="broadcastType" class="form-input">
+          <option value="info">ℹ️ Info</option><option value="success">✅ Succès</option>
+          <option value="warning">⚠️ Avertissement</option><option value="error">❌ Urgent</option>
+        </select>
+      </div>
+      <button id="btnBroadcast" class="btn-p">Envoyer</button>
+    </div>
+  </div>
+</div>
+</main>
+  <script src="../../assets/js/utils.js"></script>
+  <script src="../../assets/js/api.js"></script>
+  <script src="../../assets/js/loader.js"></script>
+  
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  if (!Auth.requireAdmin()) return;
+  Auth.init();
+
+  const r = await API.admin.stats();
+  if (!r.success) { Toast.show('Erreur chargement stats: '+r.message,'error'); return; }
+  const d = r.data;
+
+  const statsEl = document.getElementById('adminStats');
+  if (statsEl) {
+    const cards = [
+      { icon:'👥', label:'Utilisateurs',  val: d.users?.total||0,              color:'#3b82f6' },
+      { icon:'🏠', label:'Biens actifs',  val: d.properties?.total||0,         color:'#22c55e' },
+      { icon:'📋', label:'Candidatures',  val: d.applications?.total||0,       color:'#f59e0b' },
+      { icon:'🔑', label:'Réservations',  val: d.reservations?.total||0,       color:'#d4af37' },
+      { icon:'📄', label:'Docs à vérifier',val:d.documents?.pending_verification||0, color:'#f97316' },
+      { icon:'💰', label:'CA estimé',     val: Utils.fmtPrice(d.revenue?.estimated||0), color:'#8b5cf6', noNum:true },
+    ];
+    statsEl.innerHTML = cards.map(c => `
+      <div style="background:#0e0e24;border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:20px">
+        <div style="font-size:26px;margin-bottom:6px">${c.icon}</div>
+        <div style="font-size:${c.noNum?'18':'26'}px;font-weight:800;color:${c.color};font-family:var(--font-display)">${c.val}</div>
+        <div style="font-size:12px;color:#9898b8;margin-top:4px">${c.label}</div>
+      </div>`).join('');
+  }
+
+  // Candidatures récentes (admin)
+  const appsEl = document.getElementById('adminApps');
+  if (appsEl) {
+    const ra = await API.applications.all({ limit:5 });
+    const apps = ra.data || [];
+    if (!apps.length) { appsEl.innerHTML='<p style="color:#9898b8;font-size:13px">Aucune candidature.</p>'; }
+    else appsEl.innerHTML = apps.map(a => {
+      const applicant = a.applicantId || {};
+      const prop = a.propertyId || {};
+      const statusColors = {pending:'#f59e0b',approved:'#22c55e',rejected:'#ef4444',under_review:'#3b82f6'};
+      const color = statusColors[a.status]||'#9898b8';
+      return `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.04)">
+        <div>
+          <p style="color:#eeeef5;font-size:13px;font-weight:600">${applicant.firstName||''} ${applicant.lastName||''}</p>
+          <p style="color:#9898b8;font-size:12px">${prop.title||''} · ${Utils.fmtDate(a.createdAt)}</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span style="font-size:11px;padding:3px 8px;border-radius:50px;background:${color}20;color:${color}">${a.status}</span>
+          <button onclick="updateAppStatus('${a._id}','approved',this)" style="font-size:11px;padding:4px 10px;border-radius:50px;background:rgba(34,197,94,.1);color:#22c55e;border:1px solid rgba(34,197,94,.2);cursor:pointer;font-family:inherit">✓</button>
+          <button onclick="updateAppStatus('${a._id}','rejected',this)" style="font-size:11px;padding:4px 10px;border-radius:50px;background:rgba(239,68,68,.1);color:#fc8181;border:1px solid rgba(239,68,68,.2);cursor:pointer;font-family:inherit">✗</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  // Biens en attente
+  const pendingEl = document.getElementById('adminPending');
+  if (pendingEl) {
+    const rp = await API.admin.pendingProps();
+    const pending = rp.data || [];
+    if (!pending.length) { pendingEl.innerHTML='<p style="color:#9898b8;font-size:13px">Aucun bien en attente.</p>'; }
+    else pendingEl.innerHTML = pending.slice(0,5).map(p => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.04)">
+        <div>
+          <p style="color:#eeeef5;font-size:13px;font-weight:600">${p.title}</p>
+          <p style="color:#9898b8;font-size:12px">📍 ${p.city} · ${Utils.fmtDate(p.createdAt)}</p>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button onclick="validateProp('${p._id}','approve',this)" style="font-size:11px;padding:4px 10px;border-radius:50px;background:rgba(34,197,94,.1);color:#22c55e;border:1px solid rgba(34,197,94,.2);cursor:pointer;font-family:inherit">Publier</button>
+          <button onclick="validateProp('${p._id}','reject',this)"  style="font-size:11px;padding:4px 10px;border-radius:50px;background:rgba(239,68,68,.1);color:#fc8181;border:1px solid rgba(239,68,68,.2);cursor:pointer;font-family:inherit">Refuser</button>
+        </div>
+      </div>`).join('');
+    if (pending.length>5) pendingEl.innerHTML += `<a href="validate-properties.html" style="display:block;text-align:center;color:#d4af37;font-size:13px;padding-top:12px">Voir tous (${pending.length}) →</a>`;
+  }
+
+  // Broadcast
+  document.getElementById('btnBroadcast')?.addEventListener('click', async () => {
+    const msg  = document.getElementById('broadcastMsg').value.trim();
+    const type = document.getElementById('broadcastType').value;
+    if (!msg) { Toast.show('Message requis.','error'); return; }
+    const btn = document.getElementById('btnBroadcast');
+    Utils.btnLoad(btn, true);
+    const r2 = await API.post('/notifications/broadcast', { title:'Message de l'équipe', message:msg, type });
+    Utils.btnLoad(btn, false);
+    if (r2.success) { Toast.show(`Envoyé à ${r2.data?.sent||0} utilisateurs.`,'success'); document.getElementById('broadcastMsg').value=''; }
+    else Toast.show(r2.message||'Erreur','error');
+  });
+
+  window.updateAppStatus = async (id, status, btn) => {
+    Utils.btnLoad(btn, true);
+    const r2 = await API.applications.updateStatus(id, { status });
+    if (r2.success) { Toast.show('Statut mis à jour.','success'); location.reload(); }
+    else { Utils.btnLoad(btn,false); Toast.show(r2.message,'error'); }
+  };
+
+  window.validateProp = async (id, action, btn) => {
+    Utils.btnLoad(btn, true);
+    const r2 = await API.admin.validateProp(id, { action });
+    if (r2.success) { Toast.show(action==='approve'?'Bien publié !':'Bien refusé.','success'); location.reload(); }
+    else { Utils.btnLoad(btn,false); Toast.show(r2.message,'error'); }
+  };
+});
+</script>
+</body></html>

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Détail du bien — ImmoPrestige</title>
+  
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body><div id="page-loader">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:16px">
+    <svg class="loader-logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="52" height="52">
+      <circle cx="32" cy="32" r="32" fill="#0e0e1c"/>
+      <circle cx="32" cy="32" r="29" fill="none" stroke="#c9a96e" stroke-width="1" stroke-opacity=".5"/>
+      <path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="32" cy="25" r="4" fill="#c9a96e"/>
+    </svg>
+    <div class="loader-name">ImmoPrestige</div>
+    <div class="loader-ring"></div>
+  </div>
+</div><nav class="mobile-nav" id="mobileNav">
+  <a href="../index.html" class="mobile-nav-link">Accueil</a>
+  <a href="../pages/biens.html" class="mobile-nav-link active">Biens</a>
+  <a href="../pages/location.html" class="mobile-nav-link">Locations</a>
+  <a href="../pages/vente.html" class="mobile-nav-link">Ventes</a>
+  <a href="../pages/a-propos.html" class="mobile-nav-link">À propos</a>
+  <a href="../pages/contact.html" class="mobile-nav-link">Contact</a>
+  <div class="mobile-nav-divider"></div>
+  <div class="mobile-nav-actions">
+    <a href="../pages/login.html" class="btn-s">Connexion</a>
+    <a href="../pages/register.html" class="btn-p">S'inscrire</a>
+  </div>
+</nav><header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="../index.html" class="logo">
+      <svg class="logo-circle" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="32" r="32" fill="url(#lgBg)"/>
+  <circle cx="32" cy="32" r="29" fill="none" stroke="url(#lgRing)" stroke-width="1.2"/>
+  <path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="32" cy="25" r="4" fill="#c9a96e"/>
+  <rect x="27" y="38" width="10" height="13" rx="2" fill="#c9a96e" opacity=".5"/>
+  <defs>
+    <radialGradient id="lgBg" cx="50%" cy="30%" r="70%"><stop offset="0%" stop-color="#1a1a32"/><stop offset="100%" stop-color="#07070f"/></radialGradient>
+    <linearGradient id="lgRing" x1="0" y1="0" x2="64" y2="64"><stop offset="0%" stop-color="#e2c896" stop-opacity=".6"/><stop offset="100%" stop-color="#a07840" stop-opacity=".2"/></linearGradient>
+  </defs>
+</svg>
+      <div class="logo-texts">
+        <span class="logo-name">Immo<span>Prestige</span></span>
+        <span class="logo-tag">Immobilier Premium</span>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="../index.html" class="nav-a">Accueil</a>
+      <a href="../pages/a-propos.html" class="nav-a">À propos</a>
+      <a href="../pages/contact.html" class="nav-a">Contact</a>
+      <div class="nav-drop">
+        <div class="nav-drop-trigger nav-a active">Biens <span class="chevron">▾</span></div>
+        <div class="nav-drop-menu">
+          <a href="../pages/biens.html"    class="nav-drop-item">🏠 Tous les biens</a>
+          <a href="../pages/location.html" class="nav-drop-item">🔑 À louer</a>
+          <a href="../pages/vente.html"    class="nav-drop-item">💰 À vendre</a>
+          <a href="../pages/properties.html?type=colocation" class="nav-drop-item">👥 Colocations</a>
+        </div>
+      </div>
+    </nav>
+    <div class="header-actions" id="guestMenuWrap">
+      <a href="../pages/login.html"    class="btn-s btn-sm">Connexion</a>
+      <a href="../pages/register.html" class="btn-p btn-sm">S'inscrire</a>
+    </div>
+    <div class="header-actions" id="userMenuWrap" style="display:none">
+      <div class="user-menu">
+        <button class="user-menu__btn" id="userMenuBtn">
+          <div class="user-avatar" id="userAvatar">U</div>
+          <span id="userName"></span> <span>▾</span>
+        </button>
+        <div class="user-menu__drop" id="userMenuDrop">
+          <a href="../pages/dashboard.html"  class="menu-item">📊 Dashboard</a>
+          <a href="../pages/profile.html"    class="menu-item">👤 Profil</a>
+          <a href="../pages/messages.html"   class="menu-item">💬 Messages</a>
+          <div class="menu-divider"></div>
+          <button class="menu-item danger" data-action="logout">🚪 Déconnexion</button>
+        </div>
+      </div>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span class="ham-line"></span>
+      <span class="ham-line"></span>
+      <span class="ham-line"></span>
+    </button>
+  </div>
+</header>
+<div id="detailLoading" style="min-height:60vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;color:var(--text-muted)">
+  <div class="loader-ring"></div><p>Chargement du bien…</p>
+</div>
+
+<main id="detailMain" style="display:none">
+  <div class="container">
+    <div class="breadcrumb" id="detailBc">
+      <a href="../index.html">Accueil</a><span class="bc-sep">›</span>
+      <a href="biens.html">Biens</a><span class="bc-sep">›</span>
+      <span id="bcName">—</span>
+    </div>
+    <div class="detail-layout">
+      <div>
+        <!-- Galerie -->
+        <div class="gallery-wrap">
+          <div class="gallery-main" id="galMain">
+            <img id="galImg" src="" alt="" loading="eager">
+            <div class="gal-nav">
+              <button class="gal-btn" id="galPrev">‹</button>
+              <button class="gal-btn" id="galNext">›</button>
+            </div>
+            <div class="gal-count" id="galCount">1/1</div>
+          </div>
+          <div class="gal-thumbs" id="galThumbs"></div>
+        </div>
+
+        <!-- Badges & Titre -->
+        <div class="detail-badges" id="dBadges"></div>
+        <h1 class="detail-title" id="dTitle">—</h1>
+        <p class="detail-loc" id="dLoc"><span>📍</span><span>—</span></p>
+
+        <!-- Visite virtuelle (conditionnel) -->
+        <div id="vtWrap" style="display:none;margin-bottom:var(--sp-lg)">
+          <a href="#" id="vtBtn" target="_blank" class="vt-btn">🥽 Visite Virtuelle 360° <span style="font-size:12px;opacity:.6">↗</span></a>
+          <p style="font-size:var(--t-xs);color:var(--text-muted);margin-top:8px">Explorez ce bien en immersion totale depuis votre domicile.</p>
+        </div>
+
+        <!-- Caractéristiques -->
+        <div class="feat-chips" id="dFeats"></div>
+
+        <!-- Description -->
+        <div class="detail-sec">
+          <h3>📝 Description</h3>
+          <div class="detail-desc" id="dDesc"></div>
+        </div>
+
+        <!-- Équipements -->
+        <div class="detail-sec" id="dAmenSec" style="display:none">
+          <h3>✅ Équipements</h3>
+          <div class="amenities-grid" id="dAmens"></div>
+        </div>
+
+        <!-- Finances -->
+        <div class="detail-sec">
+          <h3>💶 Informations financières</h3>
+          <div class="fin-grid" id="dFin"></div>
+        </div>
+
+        <!-- Carte -->
+        <div class="detail-sec">
+          <h3>📍 Localisation</h3>
+          <div class="prop-map" id="propMap"></div>
+          <p id="mapNote" style="font-size:var(--t-xs);color:var(--text-faint);margin-top:8px"></p>
+        </div>
+
+        <!-- Similaires -->
+        <div class="detail-sec">
+          <h3>🏠 Biens similaires</h3>
+          <div class="similar-grid" id="dSimilar"></div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="detail-sidebar">
+        <div class="sidebar-card">
+          <div class="sc-head">
+            <div class="sc-price" id="scPrice">—</div>
+            <div class="sc-charges" id="scCharges"></div>
+            <div id="scStatus" style="margin-top:10px"></div>
+          </div>
+          <div class="sc-body">
+            <div id="notLoggedIn">
+              <p style="font-size:var(--t-sm);color:var(--text-muted);margin-bottom:14px;line-height:1.6">Connectez-vous pour candidater ou réserver.</p>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <a href="login.html" class="btn-p btn-full">Se connecter</a>
+                <a href="register.html" class="btn-s btn-full">Créer un compte</a>
+              </div>
+            </div>
+            <div id="loggedInForm" style="display:none">
+              <p style="font-size:var(--t-sm);font-weight:700;color:var(--text);margin-bottom:14px">Intéressé par ce bien ?</p>
+              <div class="sc-form">
+                <textarea class="sc-input" id="appMsg" rows="3" placeholder="Présentez-vous brièvement…"></textarea>
+                <input type="date" class="sc-input" id="appDate">
+                <button class="btn-p btn-full" id="btnApply">📋 Déposer ma candidature</button>
+                <button class="btn-s btn-full" id="btnReserve">🔑 Réserver ce bien</button>
+              </div>
+            </div>
+            <div class="sc-security">🔒 Échanges protégés et supervisés par ImmoPrestige.</div>
+            <div class="share-row">
+              <button class="share-btn" onclick="shareProp()">📤 Partager</button>
+              <button class="share-btn" id="favBtn" onclick="favProp()">🤍 Favoris</button>
+              <button class="share-btn" onclick="window.print()">🖨</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="detailError" style="display:none;min-height:60vh;display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;text-align:center;padding:40px">
+  <div style="font-size:48px">🏚</div>
+  <h2 style="font-family:var(--font-display);font-size:var(--t-2xl);color:var(--white)">Bien introuvable</h2>
+  <p style="color:var(--text-muted)">Ce bien n'existe pas ou a été retiré.</p>
+  <a href="biens.html" class="btn-p">← Voir tous les biens</a>
+</div>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo" style="margin-bottom:var(--sp-md)">
+          <svg width="38" height="38" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="32" fill="#0e0e1c"/><circle cx="32" cy="32" r="29" fill="none" stroke="#c9a96e" stroke-width="1" stroke-opacity=".4"/><path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round"/><circle cx="32" cy="25" r="4" fill="#c9a96e"/></svg>
+          <div class="logo-texts"><span class="logo-name" style="font-size:18px">Immo<span>Prestige</span></span></div>
+        </a>
+        <p>Votre partenaire immobilier digital premium. Location, vente et colocation partout en France depuis 2012.</p>
+        <div class="footer-socials">
+          <a href="#" title="LinkedIn">💼</a>
+          <a href="#" title="Twitter">🐦</a>
+          <a href="#" title="Instagram">📸</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Biens</h4>
+        <ul>
+          <li><a href="../pages/location.html">🔑 À louer</a></li>
+          <li><a href="../pages/vente.html">💰 À vendre</a></li>
+          <li><a href="../pages/properties.html?type=colocation">👥 Colocations</a></li>
+          <li><a href="../pages/biens.html">🏠 Tous les biens</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Mon espace</h4>
+        <ul>
+          <li><a href="../pages/login.html">🚪 Connexion</a></li>
+          <li><a href="../pages/register.html">✨ Inscription</a></li>
+          <li><a href="../pages/dashboard.html">📊 Dashboard</a></li>
+          <li><a href="../pages/publish-property.html">📝 Publier un bien</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Informations</h4>
+        <ul>
+          <li><a href="../pages/a-propos.html">ℹ️ À propos</a></li>
+          <li><a href="../pages/contact.html">📞 Contact</a></li>
+          <li><a href="../pages/legal/mentions-legales.html">⚖️ Mentions légales</a></li>
+          <li><a href="../pages/legal/confidentialite.html">🔒 Confidentialité</a></li>
+          <li><a href="../pages/legal/cgu.html">📋 CGU</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 ImmoPrestige SAS — Tous droits réservés</p>
+      <div class="footer-bottom-links">
+        <a href="../pages/legal/mentions-legales.html">Mentions légales</a>
+        <a href="../pages/legal/confidentialite.html">Confidentialité</a>
+        <a href="../pages/legal/cgu.html">CGU</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../assets/js/utils.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/loader.js"></script>
+  
+
+<script>
+/* ================================================================
+   PROPERTY-DETAIL.HTML — Fiche bien dynamique (API MongoDB)
+   ================================================================ */
+(function(){
+  const slug = new URLSearchParams(location.search).get('slug') || new URLSearchParams(location.search).get('id');
+  let currentProp = null;
+  let currentImgIdx = 0;
+
+  // Éléments DOM
+  const D = id => document.getElementById(id);
+  const loading  = D('detailLoading');
+  const mainEl   = D('detailMain');
+  const errorEl  = D('detailError');
+
+  /* ── Chargement bien ── */
+  async function loadProperty() {
+    if (!slug) { showError('Bien introuvable.'); return; }
+    if (loading) loading.style.display = 'flex';
+    if (mainEl)  mainEl.style.display  = 'none';
+
+    const r = await API.properties.getBySlug(slug);
+    if (!r.success || !r.data) { showError(r.message || 'Bien introuvable.'); return; }
+
+    currentProp = r.data;
+    if (loading) loading.style.display = 'none';
+    if (mainEl)  mainEl.style.display  = 'block';
+    renderProperty(currentProp);
+    loadSimilar(currentProp._id);
+  }
+
+  function showError(msg) {
+    if (loading) loading.style.display = 'none';
+    if (errorEl) { errorEl.style.display='flex'; errorEl.querySelector?.('p')?.textContent; }
+    if (mainEl)  mainEl.style.display  = 'none';
+    const e = D('detailError');
+    if (e) { e.style.display='flex'; e.innerHTML = `<p style="color:#fc8181;text-align:center;padding:60px 20px">${msg}<br><a href="../pages/biens.html" style="color:#d4af37;margin-top:12px;display:inline-block">← Retour aux biens</a></p>`; }
+  }
+
+  function renderProperty(p) {
+    document.title = (p.title || 'Bien') + ' — ImmoPrestige';
+
+    // Breadcrumb
+    const bcName = D('bcName'); if (bcName) bcName.textContent = p.title || '';
+
+    // Galerie
+    const images = p.images?.length ? p.images : (p.coverImage ? [p.coverImage] : ['https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800']);
+    renderGallery(images);
+
+    // Badges
+    const dBadges = D('dBadges');
+    if (dBadges) {
+      const txLabel = p.transactionType === 'sale' ? 'Vente' : p.transactionType === 'colocation' ? 'Colocation' : 'Location';
+      const txColor = p.transactionType === 'sale' ? '#d4af37' : p.transactionType === 'colocation' ? '#8b5cf6' : '#22c55e';
+      dBadges.innerHTML = `
+        <span class="badge" style="background:${txColor}20;color:${txColor};border:1px solid ${txColor}40">${txLabel}</span>
+        ${p.listingType === 'featured' || p.listingType === 'premium' ? '<span class="badge" style="background:#d4af3720;color:#d4af37;border:1px solid #d4af3740">⭐ Premium</span>' : ''}
+        ${p.furnished ? '<span class="badge badge-ok">🪑 Meublé</span>' : ''}
+        ${p.petsAllowed ? '<span class="badge badge-ok">🐾 Animaux OK</span>' : ''}
+        ${p.energyClass ? `<span class="badge" style="background:#1e1e3a;color:#9898b8">DPE ${p.energyClass}</span>` : ''}`;
+    }
+
+    // Titre & localisation
+    const dTitle = D('dTitle'); if (dTitle) dTitle.textContent = p.title || '';
+    const dLoc   = D('dLoc');
+    if (dLoc) dLoc.innerHTML = `📍 ${p.address ? p.address + ', ' : ''}${p.city || ''}${p.postalCode ? ' ('+p.postalCode+')' : ''}${p.neighborhood ? ' · ' + p.neighborhood : ''}`;
+
+    // Visite virtuelle
+    const vtWrap = D('vtWrap');
+    if (vtWrap) { if (p.virtualTourUrl) { vtWrap.style.display='block'; D('vtBtn').href=p.virtualTourUrl; } else vtWrap.style.display='none'; }
+
+    // Caractéristiques
+    const dFeats = D('dFeats');
+    if (dFeats) {
+      const feats = [
+        p.surface      && { icon:'📐', label: p.surface + ' m²' },
+        p.rooms        && { icon:'🏠', label: p.rooms + ' pièce' + (p.rooms>1?'s':'') },
+        p.bedrooms     && { icon:'🛏', label: p.bedrooms + ' chambre' + (p.bedrooms>1?'s':'') },
+        p.bathrooms    && { icon:'🚿', label: p.bathrooms + ' sdb' },
+        p.floor != null && p.floor >= 0 && { icon:'🏢', label: 'Étage ' + p.floor + (p.totalFloors ? '/'+p.totalFloors : '') },
+        p.parkingSpaces && { icon:'🅿️', label: p.parkingSpaces + ' parking' },
+        p.yearBuilt    && { icon:'📅', label: 'Construit en ' + p.yearBuilt },
+        p.heatingType  && { icon:'🔥', label: p.heatingType },
+        p.orientation  && { icon:'🧭', label: p.orientation },
+      ].filter(Boolean);
+      dFeats.innerHTML = feats.map(f => `<div class="feat-item"><span class="feat-icon">${f.icon}</span><span>${f.label}</span></div>`).join('');
+    }
+
+    // Description
+    const dDesc = D('dDesc');
+    if (dDesc) dDesc.innerHTML = (p.description || '').replace(/
+/g, '<br>');
+
+    // Équipements
+    const dAmens = D('dAmens');
+    const dAmenSec = D('dAmenSec');
+    const allAmenities = [...(p.amenities||[]), ...(p.appliances||[]), ...(p.securityFeatures||[])];
+    if (dAmenSec) dAmenSec.style.display = allAmenities.length ? 'block' : 'none';
+    if (dAmens)   dAmens.innerHTML = allAmenities.map(a => `<span class="amen-tag">✓ ${a}</span>`).join('');
+
+    // Finances
+    const dFin = D('dFin');
+    if (dFin) {
+      let html = '';
+      if (p.transactionType === 'sale') {
+        html += `<div class="fin-row"><span>Prix de vente</span><strong>${Utils.fmtPrice(p.salePrice)}</strong></div>`;
+        if (p.propertyTax) html += `<div class="fin-row"><span>Taxe foncière/an</span><strong>${Utils.fmtPrice(p.propertyTax)}</strong></div>`;
+        if (p.negotiable)  html += `<div class="fin-row"><span>Prix</span><strong style="color:#22c55e">Négociable</strong></div>`;
+      } else {
+        html += `<div class="fin-row"><span>Loyer mensuel</span><strong>${Utils.fmtPrice(p.rentPrice||p.colocRentPerPerson)}/mois</strong></div>`;
+        if (p.charges)  html += `<div class="fin-row"><span>Charges</span><strong>${Utils.fmtPrice(p.charges)}/mois</strong></div>`;
+        if (p.deposit)  html += `<div class="fin-row"><span>Dépôt de garantie</span><strong>${Utils.fmtPrice(p.deposit)}</strong></div>`;
+        if (p.agencyFees) html += `<div class="fin-row"><span>Frais d'agence</span><strong>${Utils.fmtPrice(p.agencyFees)}</strong></div>`;
+        if (p.transactionType === 'colocation') {
+          html += `<div class="fin-row"><span>Places disponibles</span><strong>${p.colocAvailableSpots||0} / ${p.colocTotalSpots||'?'}</strong></div>`;
+        }
+      }
+      if (p.availableFrom) html += `<div class="fin-row"><span>Disponible le</span><strong>${Utils.fmtDate(p.availableFrom)}</strong></div>`;
+      dFin.innerHTML = html;
+    }
+
+    // Carte
+    renderMap(p);
+
+    // Sidebar
+    renderSidebar(p);
+
+    // Favori
+    const favBtn = D('favBtn');
+    if (favBtn) {
+      favBtn.dataset.id = p._id;
+      if (p.is_favorite) favBtn.textContent = '❤️ Favori';
+      favBtn.addEventListener('click', async () => {
+        if (!Auth.isAuth()) { Toast.show('Connectez-vous pour ajouter aux favoris.','warning'); return; }
+        const r = await API.properties.toggleFav(p._id);
+        if (r.success) {
+          favBtn.textContent = r.data?.is_favorite ? '❤️ Retirer des favoris' : '🤍 Ajouter aux favoris';
+          Toast.show(r.data?.is_favorite ? 'Ajouté aux favoris' : 'Retiré des favoris', 'success', 2000);
+        }
+      });
+    }
+  }
+
+  /* ── Galerie ── */
+  function renderGallery(images) {
+    currentImgIdx = 0;
+    const galImg   = D('galImg');
+    const galCount = D('galCount');
+    const galThumbs= D('galThumbs');
+    if (galImg) galImg.src = images[0] || '';
+    if (galCount) galCount.textContent = `1 / ${images.length}`;
+    if (galThumbs) {
+      galThumbs.innerHTML = images.map((img,i) => `<img src="${img}" alt="" style="width:72px;height:52px;object-fit:cover;border-radius:6px;cursor:pointer;border:2px solid ${i===0?'#d4af37':'transparent'};opacity:${i===0?1:0.6};flex-shrink:0" onclick="galTo(${i})">`).join('');
+    }
+    const prev = D('galPrev'); const next = D('galNext');
+    if (prev) prev.onclick = () => galTo(currentImgIdx > 0 ? currentImgIdx-1 : images.length-1);
+    if (next) next.onclick = () => galTo(currentImgIdx < images.length-1 ? currentImgIdx+1 : 0);
+    window._galleryImages = images;
+  }
+
+  window.galTo = function(idx) {
+    const images = window._galleryImages || [];
+    currentImgIdx = idx;
+    const galImg   = D('galImg');
+    const galCount = D('galCount');
+    const galThumbs= D('galThumbs');
+    if (galImg) { galImg.style.opacity='0'; setTimeout(()=>{ galImg.src=images[idx]; galImg.style.opacity='1'; },120); }
+    if (galCount) galCount.textContent = `${idx+1} / ${images.length}`;
+    if (galThumbs) galThumbs.querySelectorAll('img').forEach((el,i) => {
+      el.style.border = i===idx ? '2px solid #d4af37' : '2px solid transparent';
+      el.style.opacity = i===idx ? '1' : '0.6';
+    });
+  };
+
+  /* ── Carte Leaflet (si dispo) ── */
+  function renderMap(p) {
+    const mapEl = D('propMap');
+    if (!mapEl) return;
+    const lat = p.latitude; const lng = p.longitude;
+    if (!lat || !lng) { mapEl.style.display='none'; return; }
+    mapEl.style.display = 'block';
+    if (typeof L !== 'undefined') {
+      const map = L.map(mapEl).setView([lat, lng], p.showExactAddress ? 16 : 14);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+      if (p.showExactAddress) {
+        L.marker([lat, lng]).addTo(map).bindPopup(p.address || p.title).openPopup();
+      } else {
+        L.circle([lat, lng], { radius: 300, color:'#d4af37', fillOpacity:0.1 }).addTo(map);
+      }
+    } else {
+      const mapNote = D('mapNote');
+      if (mapNote) mapNote.textContent = `📍 ${p.city}${p.neighborhood?' — '+p.neighborhood:''}`;
+    }
+  }
+
+  /* ── Biens similaires ── */
+  async function loadSimilar(propId) {
+    const dSimilar = D('dSimilar');
+    if (!dSimilar || !propId) return;
+    const r = await API.properties.similar(propId);
+    if (r.success && r.data?.length) {
+      dSimilar.innerHTML = r.data.map(p => Utils.propCard(p, '../pages/')).join('');
+    } else {
+      dSimilar.innerHTML = '<p style="color:#9898b8;text-align:center;padding:20px 0">Aucun bien similaire trouvé.</p>';
+    }
+  }
+
+  /* ── Sidebar (formulaire candidature/réservation) ── */
+  function renderSidebar(p) {
+    // Prix
+    const scPrice = D('scPrice');
+    if (scPrice) {
+      if (p.transactionType === 'sale') scPrice.textContent = Utils.fmtPrice(p.salePrice);
+      else scPrice.textContent = Utils.fmtPrice(p.rentPrice || p.colocRentPerPerson) + '/mois';
+    }
+    const scCharges = D('scCharges');
+    if (scCharges) {
+      if (p.charges) scCharges.textContent = '+' + Utils.fmtPrice(p.charges) + '/mois charges';
+      else scCharges.textContent = '';
+    }
+    const scStatus = D('scStatus');
+    if (scStatus) scStatus.textContent = '🟢 Disponible';
+
+    // Formulaire selon auth
+    const notLogged = D('notLoggedIn');
+    const loggedForm= D('loggedInForm');
+    if (Auth.isAuth()) {
+      if (notLogged)  notLogged.style.display  = 'none';
+      if (loggedForm) loggedForm.style.display  = 'block';
+    } else {
+      if (notLogged)  notLogged.style.display  = 'block';
+      if (loggedForm) loggedForm.style.display  = 'none';
+    }
+
+    // Bouton candidature
+    const btnApply = D('btnApply');
+    if (btnApply) {
+      btnApply.addEventListener('click', async () => {
+        if (!Auth.isAuth()) { Toast.show('Connectez-vous pour postuler.','warning'); return; }
+        const msg = D('appMsg')?.value?.trim() || '';
+        const date= D('appDate')?.value || null;
+        Utils.btnLoad(btnApply, true);
+        const r = await API.applications.create({
+          property_id: p._id,
+          message: msg,
+          move_in_date: date,
+          application_type: p.transactionType,
+        });
+        Utils.btnLoad(btnApply, false);
+        if (r.success) {
+          Toast.show('Candidature envoyée avec succès !','success');
+          btnApply.disabled = true;
+          btnApply.textContent = '✅ Candidature envoyée';
+        } else {
+          Toast.show(r.message || 'Erreur lors de la candidature.','error');
+        }
+      });
+    }
+
+    // Bouton réservation
+    const btnReserve = D('btnReserve');
+    if (btnReserve) {
+      btnReserve.addEventListener('click', () => {
+        if (!Auth.isAuth()) { Toast.show('Connectez-vous pour réserver.','warning'); return; }
+        location.href = `reservation.html?property_id=${p._id}&slug=${p.slug}`;
+      });
+    }
+  }
+
+  // Init
+  document.addEventListener('DOMContentLoaded', () => {
+    Auth.init();
+    loadProperty();
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valider les annonces — ImmoPrestige</title>
+  
+  <link rel="stylesheet" href="../../assets/css/main.css">
+  <link rel="stylesheet" href="../../assets/css/pages.css">
+  
+</head>
+<body><div id="page-loader">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:16px">
+    <svg class="loader-logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="52" height="52">
+      <circle cx="32" cy="32" r="32" fill="#0e0e1c"/>
+      <circle cx="32" cy="32" r="29" fill="none" stroke="#c9a96e" stroke-width="1" stroke-opacity=".5"/>
+      <path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="32" cy="25" r="4" fill="#c9a96e"/>
+    </svg>
+    <div class="loader-name">ImmoPrestige</div>
+    <div class="loader-ring"></div>
+  </div>
+</div>
+<style>
+.admin-layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - var(--header-h))}
+.admin-aside{background:var(--bg-card);border-right:1px solid var(--border);padding:var(--sp-xl) 0;position:sticky;top:var(--header-h);height:calc(100vh - var(--header-h));overflow-y:auto}
+.aside-title{font-size:var(--t-xs);font-weight:700;font-family:var(--font-ui);color:var(--text-faint);text-transform:uppercase;letter-spacing:2px;padding:0 20px 10px}
+.aside-link{display:flex;align-items:center;gap:10px;padding:11px 20px;font-size:var(--t-sm);color:var(--text-muted);cursor:pointer;transition:var(--ease-fast);text-decoration:none}
+.aside-link:hover{background:var(--bg-glass);color:var(--text)}
+.aside-link.active{background:var(--gold-glow);color:var(--gold);border-right:2px solid var(--gold);font-weight:600}
+.aside-badge{margin-left:auto;background:var(--orange-bg);color:var(--orange);font-size:10px;font-weight:800;padding:2px 8px;border-radius:var(--r-full);font-family:var(--font-ui)}
+.admin-main{padding:var(--sp-xl);overflow:auto}
+.rev-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden;margin-bottom:var(--sp-lg);transition:var(--ease)}
+.rev-card:hover{box-shadow:var(--shadow-md)}
+.rev-card.pending{border-left:3px solid var(--orange)}
+.rev-card.approved{border-left:3px solid var(--green)}
+.rev-card.rejected{border-left:3px solid var(--red)}
+.rev-head{display:grid;grid-template-columns:130px 1fr auto;gap:20px;padding:clamp(16px,3vw,22px);align-items:center}
+.rev-img{width:130px;height:90px;border-radius:var(--r-md);overflow:hidden;background:var(--bg-elevated);flex-shrink:0}
+.rev-img img{width:100%;height:100%;object-fit:cover}
+.rev-info h3{font-size:var(--t-lg);font-weight:700;color:var(--text);margin-bottom:5px}
+.rev-meta{display:flex;gap:12px;flex-wrap:wrap;font-size:var(--t-xs);color:var(--text-muted);font-family:var(--font-ui)}
+.rev-actions{display:flex;flex-direction:column;gap:8px;flex-shrink:0}
+.rev-body{border-top:1px solid var(--border);padding:clamp(16px,3vw,24px);display:none}
+.rev-body.open{display:block}
+.e-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+.e-field{display:flex;flex-direction:column;gap:6px}
+.e-lbl{font-size:var(--t-xs);font-weight:700;font-family:var(--font-ui);color:var(--text-muted);text-transform:uppercase;letter-spacing:.8px}
+.e-inp{padding:10px 13px;background:var(--bg);border:1px solid var(--border);border-radius:var(--r-md);color:var(--text);font-size:var(--t-sm);font-family:var(--font-body);outline:none;transition:var(--ease)}
+.e-inp:focus{border-color:var(--gold)}.e-inp option{background:var(--bg-elevated)}
+textarea.e-inp{resize:vertical;min-height:90px}
+.vt-section{background:var(--blue-bg);border:1px solid rgba(96,165,250,.2);border-radius:var(--r-lg);padding:16px 20px;margin-bottom:16px}
+.vt-section h4{font-size:var(--t-sm);font-weight:700;color:var(--blue);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.vt-section p{font-size:var(--t-xs);color:var(--text-muted);margin-bottom:12px;line-height:1.5}
+.panel-actions{display:flex;gap:12px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--border)}
+.rej-reason{background:var(--red-bg);border:1px solid rgba(239,68,68,.2);border-radius:var(--r-lg);padding:14px 16px;margin-bottom:14px;display:none}
+.rej-reason textarea{width:100%;padding:10px;background:transparent;border:1px solid rgba(239,68,68,.3);border-radius:var(--r-md);color:var(--red);font-size:var(--t-sm);resize:vertical;min-height:70px;outline:none;font-family:var(--font-body)}
+.a-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:var(--sp-xl)}
+.a-stat{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-lg);padding:20px;text-align:center}
+.a-stat-num{font-family:var(--font-display);font-size:clamp(24px,4vw,32px);font-weight:700;color:var(--gold);display:block}
+.a-stat-lbl{font-size:var(--t-xs);color:var(--text-muted);font-family:var(--font-ui)}
+.filter-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:var(--sp-lg)}
+.fchip{padding:8px 18px;border-radius:var(--r-full);border:1px solid var(--border);background:var(--bg-card);color:var(--text-muted);font-size:var(--t-xs);font-weight:700;font-family:var(--font-ui);cursor:pointer;transition:var(--ease)}
+.fchip:hover{border-color:var(--gold);color:var(--gold)}.fchip.active{background:var(--gold);color:#07070f;border-color:var(--gold)}
+@media(max-width:900px){.admin-layout{grid-template-columns:1fr}.admin-aside{display:none}.rev-head{grid-template-columns:1fr}.a-stats{grid-template-columns:repeat(2,1fr)}.e-grid{grid-template-columns:1fr}}
+</style>
+<header class="site-header" id="siteHeader"><div class="header-inner">
+  <a href="../../index.html" class="logo">
+    <svg class="logo-circle" viewBox="0 0 64 64" fill="none" style="width:36px;height:36px"><circle cx="32" cy="32" r="32" fill="#0e0e1c"/><circle cx="32" cy="32" r="29" fill="none" stroke="#c9a96e" stroke-width="1" stroke-opacity=".4"/><path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round"/><circle cx="32" cy="25" r="4" fill="#c9a96e"/></svg>
+    <div class="logo-texts"><span class="logo-name">Immo<span>Prestige</span></span><span class="logo-tag">Administration</span></div>
+  </a>
+  <div style="margin-left:auto;display:flex;align-items:center;gap:10px">
+    <span style="font-size:var(--t-xs);color:var(--text-muted)">👤 Admin</span>
+    <a href="../login.html" class="btn-ghost btn-sm">Déconnexion</a>
+  </div>
+</div></header>
+<div class="admin-layout">
+  <aside class="admin-aside">
+    <div class="aside-title">Navigation</div>
+    <a href="dashboard.html"           class="aside-link">📊 Dashboard</a>
+    <a href="validate-properties.html" class="aside-link active">🏠 Annonces <span class="aside-badge" id="pendBadge">0</span></a>
+    <a href="#"                        class="aside-link">👥 Utilisateurs</a>
+    <a href="#"                        class="aside-link">🔑 Réservations</a>
+    <a href="#"                        class="aside-link">💳 RIB</a>
+    <div style="height:1px;background:var(--border);margin:12px 20px"></div>
+    <a href="../../index.html"         class="aside-link">🌐 Voir le site</a>
+  </aside>
+  <main class="admin-main">
+<div class="container">
+  <div class="dash-header">
+    <div><div class="dash-title">📋 Validation des biens</div><p class="dash-sub" id="pendingCount">Chargement…</p></div>
+    <a href="dashboard.html" class="btn-s">← Admin</a>
+  </div>
+  <div id="validateList"></div>
+</div>
+</main>
+</div>
+  <script src="../../assets/js/utils.js"></script>
+  <script src="../../assets/js/api.js"></script>
+  <script src="../../assets/js/loader.js"></script>
+  
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  if (!Auth.requireAdmin()) return;
+  Auth.init();
+  const listEl  = document.getElementById('validateList');
+  const countEl = document.getElementById('pendingCount');
+  listEl.innerHTML = '<p style="color:#9898b8;padding:20px 0">Chargement…</p>';
+
+  const r = await API.admin.pendingProps();
+  if (!r.success) { listEl.innerHTML = '<p style="color:#fc8181">Erreur: '+r.message+'</p>'; return; }
+  const props = r.data || [];
+  if (countEl) countEl.textContent = props.length + ' bien' + (props.length>1?'s':'') + ' en attente de validation';
+
+  if (!props.length) { listEl.innerHTML = '<div style="text-align:center;padding:60px 0;color:#9898b8"><p style="font-size:40px">✅</p><p style="font-size:16px;margin-top:12px">Aucun bien en attente — tout est à jour !</p></div>'; return; }
+
+  listEl.innerHTML = props.map(p => {
+    const owner = p.ownerId || {};
+    const img   = p.coverImage || 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=200';
+    const price = p.transactionType==='sale' ? Utils.fmtPrice(p.salePrice) : Utils.fmtPrice(p.rentPrice)+'/mois';
+    return `<div style="background:#0e0e24;border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:24px;margin-bottom:16px">
+      <div style="display:flex;gap:16px;flex-wrap:wrap">
+        <img src="${img}" style="width:120px;height:88px;border-radius:12px;object-fit:cover;flex-shrink:0" onerror="this.src='https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=200'">
+        <div style="flex:1;min-width:200px">
+          <p style="color:#eeeef5;font-weight:700;font-size:16px;margin-bottom:6px">${p.title}</p>
+          <p style="color:#9898b8;font-size:13px;margin-bottom:4px">📍 ${p.address||''} ${p.city} ${p.postalCode||''}</p>
+          <p style="color:#d4af37;font-size:14px;font-weight:700;margin-bottom:8px">${price}</p>
+          <p style="color:#9898b8;font-size:12px">👤 ${owner.firstName||''} ${owner.lastName||''} · ${owner.email||''}</p>
+          <p style="color:#9898b8;font-size:12px">📅 Soumis le ${Utils.fmtDate(p.createdAt)}</p>
+          ${p.description ? `<p style="color:#9898b8;font-size:12px;margin-top:8px;max-width:500px">${p.description.substring(0,150)}…</p>` : ''}
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-end">
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            ${p.surface   ? `<span style="font-size:11px;padding:3px 8px;border-radius:50px;background:rgba(255,255,255,.06);color:#9898b8">📐 ${p.surface}m²</span>` : ''}
+            ${p.rooms     ? `<span style="font-size:11px;padding:3px 8px;border-radius:50px;background:rgba(255,255,255,.06);color:#9898b8">🏠 ${p.rooms}P</span>` : ''}
+            ${p.transactionType ? `<span style="font-size:11px;padding:3px 8px;border-radius:50px;background:rgba(212,175,55,.1);color:#d4af37">${p.transactionType}</span>` : ''}
+          </div>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button onclick="approveProp('${p._id}',this)" style="padding:8px 18px;border-radius:50px;background:rgba(34,197,94,.1);color:#22c55e;border:1px solid rgba(34,197,94,.3);cursor:pointer;font-family:inherit;font-size:13px;font-weight:600">✅ Approuver</button>
+            <button onclick="rejectProp('${p._id}',this)"  style="padding:8px 18px;border-radius:50px;background:rgba(239,68,68,.1);color:#fc8181;border:1px solid rgba(239,68,68,.3);cursor:pointer;font-family:inherit;font-size:13px;font-weight:600">❌ Refuser</button>
+          </div>
+          ${p.slug ? `<a href="../property-detail.html?slug=${p.slug}" target="_blank" style="font-size:12px;color:#d4af37;text-decoration:none">Voir la fiche →</a>` : ''}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  window.approveProp = async (id, btn) => {
+    if (!await Utils.confirm('Approuver ce bien ?','Il sera immédiatement publié et visible par tous.','Approuver')) return;
+    Utils.btnLoad(btn, true);
+    const r2 = await API.admin.validateProp(id, { action:'approve' });
+    if (r2.success) { Toast.show('Bien approuvé et publié !','success'); location.reload(); }
+    else { Utils.btnLoad(btn,false); Toast.show(r2.message,'error'); }
+  };
+  window.rejectProp = async (id, btn) => {
+    const reason = prompt('Motif du refus (optionnel) :');
+    if (reason === null) return;
+    Utils.btnLoad(btn, true);
+    const r2 = await API.admin.validateProp(id, { action:'reject', reason });
+    if (r2.success) { Toast.show('Bien refusé.','success'); location.reload(); }
+    else { Utils.btnLoad(btn,false); Toast.show(r2.message,'error'); }
+  };
+});
+</script>
+</body></html>

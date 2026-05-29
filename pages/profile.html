@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon profil — ImmoPrestige</title>
+  
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+  
+</head>
+<body><div id="page-loader">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:16px">
+    <svg class="loader-logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="52" height="52">
+      <circle cx="32" cy="32" r="32" fill="#0e0e1c"/>
+      <circle cx="32" cy="32" r="29" fill="none" stroke="#c9a96e" stroke-width="1" stroke-opacity=".5"/>
+      <path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="32" cy="25" r="4" fill="#c9a96e"/>
+    </svg>
+    <div class="loader-name">ImmoPrestige</div>
+    <div class="loader-ring"></div>
+  </div>
+</div><nav class="mobile-nav" id="mobileNav">
+  <a href="../index.html" class="mobile-nav-link">Accueil</a>
+  <a href="../pages/biens.html" class="mobile-nav-link">Biens</a>
+  <a href="../pages/location.html" class="mobile-nav-link">Locations</a>
+  <a href="../pages/vente.html" class="mobile-nav-link">Ventes</a>
+  <a href="../pages/a-propos.html" class="mobile-nav-link">À propos</a>
+  <a href="../pages/contact.html" class="mobile-nav-link">Contact</a>
+  <div class="mobile-nav-divider"></div>
+  <div class="mobile-nav-actions">
+    <a href="../pages/login.html" class="btn-s">Connexion</a>
+    <a href="../pages/register.html" class="btn-p">S'inscrire</a>
+  </div>
+</nav><header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="../index.html" class="logo">
+      <svg class="logo-circle" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="32" r="32" fill="url(#lgBg)"/>
+  <circle cx="32" cy="32" r="29" fill="none" stroke="url(#lgRing)" stroke-width="1.2"/>
+  <path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="32" cy="25" r="4" fill="#c9a96e"/>
+  <rect x="27" y="38" width="10" height="13" rx="2" fill="#c9a96e" opacity=".5"/>
+  <defs>
+    <radialGradient id="lgBg" cx="50%" cy="30%" r="70%"><stop offset="0%" stop-color="#1a1a32"/><stop offset="100%" stop-color="#07070f"/></radialGradient>
+    <linearGradient id="lgRing" x1="0" y1="0" x2="64" y2="64"><stop offset="0%" stop-color="#e2c896" stop-opacity=".6"/><stop offset="100%" stop-color="#a07840" stop-opacity=".2"/></linearGradient>
+  </defs>
+</svg>
+      <div class="logo-texts">
+        <span class="logo-name">Immo<span>Prestige</span></span>
+        <span class="logo-tag">Immobilier Premium</span>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="../index.html" class="nav-a">Accueil</a>
+      <a href="../pages/a-propos.html" class="nav-a">À propos</a>
+      <a href="../pages/contact.html" class="nav-a">Contact</a>
+      <div class="nav-drop">
+        <div class="nav-drop-trigger nav-a">Biens <span class="chevron">▾</span></div>
+        <div class="nav-drop-menu">
+          <a href="../pages/biens.html"    class="nav-drop-item">🏠 Tous les biens</a>
+          <a href="../pages/location.html" class="nav-drop-item">🔑 À louer</a>
+          <a href="../pages/vente.html"    class="nav-drop-item">💰 À vendre</a>
+          <a href="../pages/properties.html?type=colocation" class="nav-drop-item">👥 Colocations</a>
+        </div>
+      </div>
+    </nav>
+    <div class="header-actions" id="guestMenuWrap">
+      <a href="../pages/login.html"    class="btn-s btn-sm">Connexion</a>
+      <a href="../pages/register.html" class="btn-p btn-sm">S'inscrire</a>
+    </div>
+    <div class="header-actions" id="userMenuWrap" style="display:none">
+      <div class="user-menu">
+        <button class="user-menu__btn" id="userMenuBtn">
+          <div class="user-avatar" id="userAvatar">U</div>
+          <span id="userName"></span> <span>▾</span>
+        </button>
+        <div class="user-menu__drop" id="userMenuDrop">
+          <a href="../pages/dashboard.html"  class="menu-item">📊 Dashboard</a>
+          <a href="../pages/profile.html"    class="menu-item">👤 Profil</a>
+          <a href="../pages/messages.html"   class="menu-item">💬 Messages</a>
+          <div class="menu-divider"></div>
+          <button class="menu-item danger" data-action="logout">🚪 Déconnexion</button>
+        </div>
+      </div>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span class="ham-line"></span>
+      <span class="ham-line"></span>
+      <span class="ham-line"></span>
+    </button>
+  </div>
+</header>
+<main class="dash-page">
+<div class="container">
+  <div class="dash-header">
+    <div><div class="dash-title">👤 Mon profil</div><p class="dash-sub">Gérez vos informations personnelles</p></div>
+    <a href="dashboard.html" class="btn-s">← Dashboard</a>
+  </div>
+  <div style="display:grid;grid-template-columns:280px 1fr;gap:24px;align-items:start" class="profile-grid">
+    <div style="background:#0e0e24;border:1px solid rgba(255,255,255,.06);border-radius:20px;padding:28px;text-align:center">
+      <div id="profAvatar" style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#c9a96e,#a07840);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;color:#07070f;margin:0 auto 16px"></div>
+      <div id="profName" style="font-size:18px;font-weight:700;color:#eeeef5;margin-bottom:4px"></div>
+      <div id="profRole" style="font-size:13px;color:#9898b8;margin-bottom:16px"></div>
+      <div id="profTrust" style="font-size:12px;color:#d4af37;margin-bottom:20px"></div>
+      <label style="display:inline-block;padding:10px 20px;background:rgba(255,255,255,.06);border-radius:50px;cursor:pointer;font-size:13px;font-weight:600;color:#9898b8">
+        📷 Changer photo <input type="file" accept="image/*" id="avatarInput" style="display:none">
+      </label>
+    </div>
+    <div>
+      <form id="profileForm" style="background:#0e0e24;border:1px solid rgba(255,255,255,.06);border-radius:20px;padding:28px">
+        <h3 style="font-size:16px;font-weight:700;color:#eeeef5;margin-bottom:20px">Informations personnelles</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div><label class="form-label">Prénom *</label><input id="pfFirst" class="form-input" type="text" placeholder="Votre prénom"></div>
+          <div><label class="form-label">Nom *</label><input id="pfLast"  class="form-input" type="text" placeholder="Votre nom"></div>
+          <div><label class="form-label">Email</label><input id="pfEmail" class="form-input" type="email" disabled style="opacity:.5"></div>
+          <div><label class="form-label">Téléphone</label><input id="pfPhone" class="form-input" type="tel" placeholder="+33 6 00 00 00 00"></div>
+          <div><label class="form-label">Date de naissance</label><input id="pfDob" class="form-input" type="date"></div>
+          <div><label class="form-label">Nationalité</label><input id="pfNat" class="form-input" type="text" placeholder="Française"></div>
+          <div class="form-full"><label class="form-label">Adresse</label><input id="pfAddr" class="form-input" type="text" placeholder="1 rue de la Paix"></div>
+          <div><label class="form-label">Ville</label><input id="pfCity" class="form-input" type="text"></div>
+          <div><label class="form-label">Code postal</label><input id="pfZip" class="form-input" type="text"></div>
+          <div><label class="form-label">Profession</label><input id="pfProf" class="form-input" type="text"></div>
+          <div><label class="form-label">Employeur</label><input id="pfEmp" class="form-input" type="text"></div>
+          <div><label class="form-label">Revenus annuels (€)</label><input id="pfIncome" class="form-input" type="number"></div>
+          <div><label class="form-label">Type de contrat</label>
+            <select id="pfContract" class="form-input">
+              <option value="">— Sélectionner —</option>
+              <option value="CDI">CDI</option><option value="CDD">CDD</option>
+              <option value="Indépendant">Indépendant</option><option value="Retraité">Retraité</option>
+              <option value="Étudiant">Étudiant</option><option value="Autre">Autre</option>
+            </select>
+          </div>
+          <div class="form-full"><label class="form-label">Bio</label><textarea id="pfBio" class="form-input" rows="3" placeholder="Quelques mots sur vous…" style="resize:vertical"></textarea></div>
+        </div>
+        <div style="margin-top:24px;display:flex;gap:12px;justify-content:flex-end">
+          <button type="button" id="btnChangePwd" class="btn-s">🔒 Changer mot de passe</button>
+          <button type="submit" class="btn-p">Enregistrer les modifications</button>
+        </div>
+      </form>
+      <div id="pwdForm" style="display:none;background:#0e0e24;border:1px solid rgba(255,255,255,.06);border-radius:20px;padding:28px;margin-top:16px">
+        <h3 style="font-size:16px;font-weight:700;color:#eeeef5;margin-bottom:20px">🔒 Changer le mot de passe</h3>
+        <div style="display:grid;gap:16px;max-width:400px">
+          <div><label class="form-label">Mot de passe actuel</label><input id="pwdCurrent" class="form-input" type="password"></div>
+          <div><label class="form-label">Nouveau mot de passe</label><input id="pwdNew" class="form-input" type="password"></div>
+          <div><label class="form-label">Confirmer</label><input id="pwdConf" class="form-input" type="password"></div>
+          <button id="btnSavePwd" class="btn-p" style="max-width:200px">Changer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo" style="margin-bottom:var(--sp-md)">
+          <svg width="38" height="38" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="32" fill="#0e0e1c"/><circle cx="32" cy="32" r="29" fill="none" stroke="#c9a96e" stroke-width="1" stroke-opacity=".4"/><path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round"/><circle cx="32" cy="25" r="4" fill="#c9a96e"/></svg>
+          <div class="logo-texts"><span class="logo-name" style="font-size:18px">Immo<span>Prestige</span></span></div>
+        </a>
+        <p>Votre partenaire immobilier digital premium. Location, vente et colocation partout en France depuis 2012.</p>
+        <div class="footer-socials">
+          <a href="#" title="LinkedIn">💼</a>
+          <a href="#" title="Twitter">🐦</a>
+          <a href="#" title="Instagram">📸</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Biens</h4>
+        <ul>
+          <li><a href="../pages/location.html">🔑 À louer</a></li>
+          <li><a href="../pages/vente.html">💰 À vendre</a></li>
+          <li><a href="../pages/properties.html?type=colocation">👥 Colocations</a></li>
+          <li><a href="../pages/biens.html">🏠 Tous les biens</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Mon espace</h4>
+        <ul>
+          <li><a href="../pages/login.html">🚪 Connexion</a></li>
+          <li><a href="../pages/register.html">✨ Inscription</a></li>
+          <li><a href="../pages/dashboard.html">📊 Dashboard</a></li>
+          <li><a href="../pages/publish-property.html">📝 Publier un bien</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Informations</h4>
+        <ul>
+          <li><a href="../pages/a-propos.html">ℹ️ À propos</a></li>
+          <li><a href="../pages/contact.html">📞 Contact</a></li>
+          <li><a href="../pages/legal/mentions-legales.html">⚖️ Mentions légales</a></li>
+          <li><a href="../pages/legal/confidentialite.html">🔒 Confidentialité</a></li>
+          <li><a href="../pages/legal/cgu.html">📋 CGU</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 ImmoPrestige SAS — Tous droits réservés</p>
+      <div class="footer-bottom-links">
+        <a href="../pages/legal/mentions-legales.html">Mentions légales</a>
+        <a href="../pages/legal/confidentialite.html">Confidentialité</a>
+        <a href="../pages/legal/cgu.html">CGU</a>
+      </div>
+    </div>
+  </div>
+</footer>  <script src="../assets/js/utils.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/loader.js"></script>
+  
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  if (!Auth.requireAuth()) return;
+  Auth.init();
+  const r = await API.auth.me();
+  if (!r.success) { Toast.show('Erreur chargement profil','error'); return; }
+  const u = r.data;
+  localStorage.setItem('user', JSON.stringify(u));
+
+  const set = (id, val) => { const el = document.getElementById(id); if (el) el.value = val || ''; };
+  const txt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val || ''; };
+
+  const av = document.getElementById('profAvatar');
+  if (av) { if (u.avatar_url) av.innerHTML = `<img src="${u.avatar_url}" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`; else av.textContent = (u.first_name||'U')[0].toUpperCase(); }
+  txt('profName', (u.first_name||'')+' '+(u.last_name||''));
+  const roleMap = {admin:'Administrateur',manager:'Manager',owner:'Propriétaire',tenant:'Locataire',buyer:'Acheteur'};
+  txt('profRole', roleMap[u.role] || u.role);
+  txt('profTrust', u.trust_score ? '⭐ Score de confiance: '+u.trust_score+'/100' : '');
+  set('pfFirst',u.first_name); set('pfLast',u.last_name); set('pfEmail',u.email);
+  set('pfPhone',u.phone); set('pfDob',u.date_of_birth?.split('T')[0]);
+  set('pfNat',u.nationality); set('pfAddr',u.address); set('pfCity',u.city);
+  set('pfZip',u.postal_code); set('pfProf',u.profession); set('pfEmp',u.employer);
+  set('pfIncome',u.annual_income); set('pfContract',u.contract_type); set('pfBio',u.bio);
+
+  document.getElementById('profileForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = e.target.querySelector('[type="submit"]');
+    Utils.btnLoad(btn, true);
+    const r2 = await API.put('/users/me', {
+      first_name: document.getElementById('pfFirst').value.trim(),
+      last_name:  document.getElementById('pfLast').value.trim(),
+      phone:      document.getElementById('pfPhone').value,
+      date_of_birth: document.getElementById('pfDob').value || null,
+      nationality:   document.getElementById('pfNat').value,
+      address:    document.getElementById('pfAddr').value,
+      city:       document.getElementById('pfCity').value,
+      postal_code:document.getElementById('pfZip').value,
+      profession: document.getElementById('pfProf').value,
+      employer:   document.getElementById('pfEmp').value,
+      annual_income: document.getElementById('pfIncome').value ? +document.getElementById('pfIncome').value : null,
+      contract_type: document.getElementById('pfContract').value,
+      bio:        document.getElementById('pfBio').value,
+    });
+    Utils.btnLoad(btn, false);
+    Toast.show(r2.success ? 'Profil mis à jour !' : (r2.message||'Erreur'), r2.success ? 'success' : 'error');
+    if (r2.success) { const u2 = Auth.getUser(); if (u2) { u2.first_name=document.getElementById('pfFirst').value; u2.last_name=document.getElementById('pfLast').value; localStorage.setItem('user',JSON.stringify(u2)); Auth.init(); } }
+  });
+
+  document.getElementById('avatarInput').addEventListener('change', async e => {
+    const file = e.target.files[0]; if (!file) return;
+    const fd = new FormData(); fd.append('avatar', file);
+    const r3 = await API.upload('/users/me/avatar', fd);
+    if (r3.success) { Toast.show('Avatar mis à jour !','success'); setTimeout(()=>location.reload(),800); }
+    else Toast.show(r3.message||'Erreur upload','error');
+  });
+
+  document.getElementById('btnChangePwd').addEventListener('click', () => {
+    const f = document.getElementById('pwdForm'); f.style.display = f.style.display==='none' ? 'block' : 'none';
+  });
+  document.getElementById('btnSavePwd').addEventListener('click', async () => {
+    const cur = document.getElementById('pwdCurrent').value;
+    const nw  = document.getElementById('pwdNew').value;
+    const cf  = document.getElementById('pwdConf').value;
+    if (!cur||!nw||!cf) { Toast.show('Tous les champs sont requis.','error'); return; }
+    if (nw!==cf) { Toast.show('Les mots de passe ne correspondent pas.','error'); return; }
+    const btn = document.getElementById('btnSavePwd');
+    Utils.btnLoad(btn, true);
+    const r4 = await API.auth.changePassword({ current_password: cur, new_password: nw });
+    Utils.btnLoad(btn, false);
+    Toast.show(r4.success ? 'Mot de passe modifié !' : (r4.message||'Erreur'), r4.success ? 'success' : 'error');
+    if (r4.success) { document.getElementById('pwdForm').style.display='none'; ['pwdCurrent','pwdNew','pwdConf'].forEach(id=>document.getElementById(id).value=''); }
+  });
+});
+</script>
+</body></html>

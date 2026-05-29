@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Réservation — ImmoPrestige</title>
+  
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+  
+</head>
+<body><div id="page-loader">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:16px">
+    <svg class="loader-logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="52" height="52">
+      <circle cx="32" cy="32" r="32" fill="#0e0e1c"/>
+      <circle cx="32" cy="32" r="29" fill="none" stroke="#c9a96e" stroke-width="1" stroke-opacity=".5"/>
+      <path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="32" cy="25" r="4" fill="#c9a96e"/>
+    </svg>
+    <div class="loader-name">ImmoPrestige</div>
+    <div class="loader-ring"></div>
+  </div>
+</div><nav class="mobile-nav" id="mobileNav">
+  <a href="../index.html" class="mobile-nav-link">Accueil</a>
+  <a href="../pages/biens.html" class="mobile-nav-link">Biens</a>
+  <a href="../pages/location.html" class="mobile-nav-link">Locations</a>
+  <a href="../pages/vente.html" class="mobile-nav-link">Ventes</a>
+  <a href="../pages/a-propos.html" class="mobile-nav-link">À propos</a>
+  <a href="../pages/contact.html" class="mobile-nav-link">Contact</a>
+  <div class="mobile-nav-divider"></div>
+  <div class="mobile-nav-actions">
+    <a href="../pages/login.html" class="btn-s">Connexion</a>
+    <a href="../pages/register.html" class="btn-p">S'inscrire</a>
+  </div>
+</nav><header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="../index.html" class="logo">
+      <svg class="logo-circle" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="32" r="32" fill="url(#lgBg)"/>
+  <circle cx="32" cy="32" r="29" fill="none" stroke="url(#lgRing)" stroke-width="1.2"/>
+  <path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="32" cy="25" r="4" fill="#c9a96e"/>
+  <rect x="27" y="38" width="10" height="13" rx="2" fill="#c9a96e" opacity=".5"/>
+  <defs>
+    <radialGradient id="lgBg" cx="50%" cy="30%" r="70%"><stop offset="0%" stop-color="#1a1a32"/><stop offset="100%" stop-color="#07070f"/></radialGradient>
+    <linearGradient id="lgRing" x1="0" y1="0" x2="64" y2="64"><stop offset="0%" stop-color="#e2c896" stop-opacity=".6"/><stop offset="100%" stop-color="#a07840" stop-opacity=".2"/></linearGradient>
+  </defs>
+</svg>
+      <div class="logo-texts">
+        <span class="logo-name">Immo<span>Prestige</span></span>
+        <span class="logo-tag">Immobilier Premium</span>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="../index.html" class="nav-a">Accueil</a>
+      <a href="../pages/a-propos.html" class="nav-a">À propos</a>
+      <a href="../pages/contact.html" class="nav-a">Contact</a>
+      <div class="nav-drop">
+        <div class="nav-drop-trigger nav-a">Biens <span class="chevron">▾</span></div>
+        <div class="nav-drop-menu">
+          <a href="../pages/biens.html"    class="nav-drop-item">🏠 Tous les biens</a>
+          <a href="../pages/location.html" class="nav-drop-item">🔑 À louer</a>
+          <a href="../pages/vente.html"    class="nav-drop-item">💰 À vendre</a>
+          <a href="../pages/properties.html?type=colocation" class="nav-drop-item">👥 Colocations</a>
+        </div>
+      </div>
+    </nav>
+    <div class="header-actions" id="guestMenuWrap">
+      <a href="../pages/login.html"    class="btn-s btn-sm">Connexion</a>
+      <a href="../pages/register.html" class="btn-p btn-sm">S'inscrire</a>
+    </div>
+    <div class="header-actions" id="userMenuWrap" style="display:none">
+      <div class="user-menu">
+        <button class="user-menu__btn" id="userMenuBtn">
+          <div class="user-avatar" id="userAvatar">U</div>
+          <span id="userName"></span> <span>▾</span>
+        </button>
+        <div class="user-menu__drop" id="userMenuDrop">
+          <a href="../pages/dashboard.html"  class="menu-item">📊 Dashboard</a>
+          <a href="../pages/profile.html"    class="menu-item">👤 Profil</a>
+          <a href="../pages/messages.html"   class="menu-item">💬 Messages</a>
+          <div class="menu-divider"></div>
+          <button class="menu-item danger" data-action="logout">🚪 Déconnexion</button>
+        </div>
+      </div>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span class="ham-line"></span>
+      <span class="ham-line"></span>
+      <span class="ham-line"></span>
+    </button>
+  </div>
+</header>
+<main class="dash-page">
+<div class="container">
+  <div class="dash-header">
+    <div><div class="dash-title">🔑 Réservation</div><p class="dash-sub" id="resaSub">Finalisez votre dossier</p></div>
+    <a href="biens.html" class="btn-s">← Biens</a>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:start" class="resa-grid">
+    <div>
+      <div id="propPreview" style="background:#0e0e24;border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:20px;margin-bottom:20px;display:flex;gap:16px;align-items:center"></div>
+      <form id="resaForm" style="background:#0e0e24;border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:24px">
+        <h3 style="font-size:16px;font-weight:700;color:#eeeef5;margin-bottom:20px">Détails de la réservation</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div><label class="form-label">Date d'entrée souhaitée</label><input id="resaStart" class="form-input" type="date"></div>
+          <div><label class="form-label">Date de fin (si connue)</label><input id="resaEnd"   class="form-input" type="date"></div>
+          <div class="form-full"><label class="form-label">Message pour l'agence</label><textarea id="resaNotes" class="form-input" rows="4" placeholder="Précisez vos besoins, questions…" style="resize:vertical"></textarea></div>
+        </div>
+        <div style="margin-top:16px;padding:16px;background:rgba(212,175,55,.06);border:1px solid rgba(212,175,55,.15);border-radius:10px">
+          <p style="color:#d4af37;font-size:14px;font-weight:700;margin-bottom:8px">💰 Récapitulatif financier</p>
+          <div id="resaFinSummary"></div>
+        </div>
+        <button type="submit" id="btnResa" class="btn-p" style="margin-top:20px;width:100%">Confirmer la réservation</button>
+      </form>
+    </div>
+    <div style="background:#0e0e24;border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:24px;position:sticky;top:90px">
+      <h3 style="font-size:15px;font-weight:700;color:#eeeef5;margin-bottom:16px">ℹ️ Comment ça marche ?</h3>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;gap:12px"><span style="font-size:22px;flex-shrink:0">1️⃣</span><div><p style="color:#eeeef5;font-size:14px;font-weight:600">Confirmez la réservation</p><p style="color:#9898b8;font-size:13px">Votre demande est enregistrée dans notre système</p></div></div>
+        <div style="display:flex;gap:12px"><span style="font-size:22px;flex-shrink:0">2️⃣</span><div><p style="color:#eeeef5;font-size:14px;font-weight:600">Recevez notre RIB</p><p style="color:#9898b8;font-size:13px">Notre équipe vous envoie les coordonnées bancaires sous 24h</p></div></div>
+        <div style="display:flex;gap:12px"><span style="font-size:22px;flex-shrink:0">3️⃣</span><div><p style="color:#eeeef5;font-size:14px;font-weight:600">Effectuez le virement</p><p style="color:#9898b8;font-size:13px">Virement de l'acompte pour bloquer le bien</p></div></div>
+        <div style="display:flex;gap:12px"><span style="font-size:22px;flex-shrink:0">4️⃣</span><div><p style="color:#eeeef5;font-size:14px;font-weight:600">Réservation confirmée</p><p style="color:#9898b8;font-size:13px">Dès réception, votre réservation est officiellement confirmée</p></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo" style="margin-bottom:var(--sp-md)">
+          <svg width="38" height="38" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="32" fill="#0e0e1c"/><circle cx="32" cy="32" r="29" fill="none" stroke="#c9a96e" stroke-width="1" stroke-opacity=".4"/><path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round"/><circle cx="32" cy="25" r="4" fill="#c9a96e"/></svg>
+          <div class="logo-texts"><span class="logo-name" style="font-size:18px">Immo<span>Prestige</span></span></div>
+        </a>
+        <p>Votre partenaire immobilier digital premium. Location, vente et colocation partout en France depuis 2012.</p>
+        <div class="footer-socials">
+          <a href="#" title="LinkedIn">💼</a>
+          <a href="#" title="Twitter">🐦</a>
+          <a href="#" title="Instagram">📸</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Biens</h4>
+        <ul>
+          <li><a href="../pages/location.html">🔑 À louer</a></li>
+          <li><a href="../pages/vente.html">💰 À vendre</a></li>
+          <li><a href="../pages/properties.html?type=colocation">👥 Colocations</a></li>
+          <li><a href="../pages/biens.html">🏠 Tous les biens</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Mon espace</h4>
+        <ul>
+          <li><a href="../pages/login.html">🚪 Connexion</a></li>
+          <li><a href="../pages/register.html">✨ Inscription</a></li>
+          <li><a href="../pages/dashboard.html">📊 Dashboard</a></li>
+          <li><a href="../pages/publish-property.html">📝 Publier un bien</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Informations</h4>
+        <ul>
+          <li><a href="../pages/a-propos.html">ℹ️ À propos</a></li>
+          <li><a href="../pages/contact.html">📞 Contact</a></li>
+          <li><a href="../pages/legal/mentions-legales.html">⚖️ Mentions légales</a></li>
+          <li><a href="../pages/legal/confidentialite.html">🔒 Confidentialité</a></li>
+          <li><a href="../pages/legal/cgu.html">📋 CGU</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 ImmoPrestige SAS — Tous droits réservés</p>
+      <div class="footer-bottom-links">
+        <a href="../pages/legal/mentions-legales.html">Mentions légales</a>
+        <a href="../pages/legal/confidentialite.html">Confidentialité</a>
+        <a href="../pages/legal/cgu.html">CGU</a>
+      </div>
+    </div>
+  </div>
+</footer>  <script src="../assets/js/utils.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/loader.js"></script>
+  
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  if (!Auth.requireAuth()) return;
+  Auth.init();
+  const params = new URLSearchParams(location.search);
+  const propId = params.get('property_id');
+  const slug   = params.get('slug');
+  if (!propId && !slug) { Toast.show('Bien non trouvé.','error'); return; }
+
+  // Charger le bien
+  const r = slug ? await API.properties.getBySlug(slug) : await API.properties.get(propId);
+  if (!r.success || !r.data) { Toast.show('Bien introuvable.','error'); return; }
+  const prop = r.data;
+  const pid  = prop._id;
+
+  // Preview du bien
+  const preview = document.getElementById('propPreview');
+  if (preview) {
+    const img = prop.coverImage || 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=200';
+    const price = prop.transactionType==='sale' ? Utils.fmtPrice(prop.salePrice) : Utils.fmtPrice(prop.rentPrice||prop.colocRentPerPerson)+'/mois';
+    preview.innerHTML = `<img src="${img}" style="width:80px;height:60px;border-radius:10px;object-fit:cover;flex-shrink:0"><div><p style="color:#eeeef5;font-weight:700;font-size:15px">${prop.title}</p><p style="color:#9898b8;font-size:13px">📍 ${prop.city}</p><p style="color:#d4af37;font-size:16px;font-weight:700;margin-top:4px">${price}</p></div>`;
+  }
+
+  // Résumé financier
+  const totalAmount = prop.transactionType==='sale' ? (prop.salePrice||0) : (prop.rentPrice||prop.colocRentPerPerson||0);
+  const acompteRate = prop.transactionType==='sale' ? 0.10 : 0.20;
+  const acompte = Math.round(totalAmount * acompteRate * 100) / 100;
+  const finSummary = document.getElementById('resaFinSummary');
+  if (finSummary) finSummary.innerHTML = `
+    <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="color:#9898b8;font-size:13px">Montant total</span><span style="color:#eeeef5;font-size:13px;font-weight:600">${Utils.fmtPrice(totalAmount)}</span></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="color:#9898b8;font-size:13px">Taux acompte</span><span style="color:#eeeef5;font-size:13px">${acompteRate*100}%</span></div>
+    <div style="display:flex;justify-content:space-between;padding-top:8px;border-top:1px solid rgba(255,255,255,.1)"><span style="color:#d4af37;font-size:14px;font-weight:700">Acompte à verser</span><span style="color:#d4af37;font-size:16px;font-weight:800">${Utils.fmtPrice(acompte)}</span></div>`;
+
+  const sub = document.getElementById('resaSub');
+  if (sub) sub.textContent = prop.title;
+
+  // Soumission
+  document.getElementById('resaForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = document.getElementById('btnResa');
+    Utils.btnLoad(btn, true);
+    const r2 = await API.reservations.create({
+      property_id: pid,
+      start_date:  document.getElementById('resaStart').value || null,
+      end_date:    document.getElementById('resaEnd').value   || null,
+      notes:       document.getElementById('resaNotes').value,
+    });
+    Utils.btnLoad(btn, false);
+    if (r2.success) {
+      Toast.show('Réservation enregistrée ! Notre équipe vous contacte sous 24h.', 'success', 6000);
+      btn.disabled = true; btn.textContent = '✅ Réservation envoyée';
+      setTimeout(() => location.href = 'my-reservations.html', 2500);
+    } else Toast.show(r2.message || 'Erreur lors de la réservation.', 'error');
+  });
+});
+</script>
+</body></html>

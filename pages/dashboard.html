@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon espace — ImmoPrestige</title>
+  
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+  
+</head>
+<body><div id="page-loader">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:16px">
+    <svg class="loader-logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="52" height="52">
+      <circle cx="32" cy="32" r="32" fill="#0e0e1c"/>
+      <circle cx="32" cy="32" r="29" fill="none" stroke="#c9a96e" stroke-width="1" stroke-opacity=".5"/>
+      <path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="32" cy="25" r="4" fill="#c9a96e"/>
+    </svg>
+    <div class="loader-name">ImmoPrestige</div>
+    <div class="loader-ring"></div>
+  </div>
+</div><nav class="mobile-nav" id="mobileNav">
+  <a href="../index.html" class="mobile-nav-link">Accueil</a>
+  <a href="../pages/biens.html" class="mobile-nav-link">Biens</a>
+  <a href="../pages/location.html" class="mobile-nav-link">Locations</a>
+  <a href="../pages/vente.html" class="mobile-nav-link">Ventes</a>
+  <a href="../pages/a-propos.html" class="mobile-nav-link">À propos</a>
+  <a href="../pages/contact.html" class="mobile-nav-link">Contact</a>
+  <div class="mobile-nav-divider"></div>
+  <div class="mobile-nav-actions">
+    <a href="../pages/login.html" class="btn-s">Connexion</a>
+    <a href="../pages/register.html" class="btn-p">S'inscrire</a>
+  </div>
+</nav><header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="../index.html" class="logo">
+      <svg class="logo-circle" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="32" r="32" fill="url(#lgBg)"/>
+  <circle cx="32" cy="32" r="29" fill="none" stroke="url(#lgRing)" stroke-width="1.2"/>
+  <path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="32" cy="25" r="4" fill="#c9a96e"/>
+  <rect x="27" y="38" width="10" height="13" rx="2" fill="#c9a96e" opacity=".5"/>
+  <defs>
+    <radialGradient id="lgBg" cx="50%" cy="30%" r="70%"><stop offset="0%" stop-color="#1a1a32"/><stop offset="100%" stop-color="#07070f"/></radialGradient>
+    <linearGradient id="lgRing" x1="0" y1="0" x2="64" y2="64"><stop offset="0%" stop-color="#e2c896" stop-opacity=".6"/><stop offset="100%" stop-color="#a07840" stop-opacity=".2"/></linearGradient>
+  </defs>
+</svg>
+      <div class="logo-texts">
+        <span class="logo-name">Immo<span>Prestige</span></span>
+        <span class="logo-tag">Immobilier Premium</span>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="../index.html" class="nav-a">Accueil</a>
+      <a href="../pages/a-propos.html" class="nav-a">À propos</a>
+      <a href="../pages/contact.html" class="nav-a">Contact</a>
+      <div class="nav-drop">
+        <div class="nav-drop-trigger nav-a">Biens <span class="chevron">▾</span></div>
+        <div class="nav-drop-menu">
+          <a href="../pages/biens.html"    class="nav-drop-item">🏠 Tous les biens</a>
+          <a href="../pages/location.html" class="nav-drop-item">🔑 À louer</a>
+          <a href="../pages/vente.html"    class="nav-drop-item">💰 À vendre</a>
+          <a href="../pages/properties.html?type=colocation" class="nav-drop-item">👥 Colocations</a>
+        </div>
+      </div>
+    </nav>
+    <div class="header-actions" id="guestMenuWrap">
+      <a href="../pages/login.html"    class="btn-s btn-sm">Connexion</a>
+      <a href="../pages/register.html" class="btn-p btn-sm">S'inscrire</a>
+    </div>
+    <div class="header-actions" id="userMenuWrap" style="display:none">
+      <div class="user-menu">
+        <button class="user-menu__btn" id="userMenuBtn">
+          <div class="user-avatar" id="userAvatar">U</div>
+          <span id="userName"></span> <span>▾</span>
+        </button>
+        <div class="user-menu__drop" id="userMenuDrop">
+          <a href="../pages/dashboard.html"  class="menu-item">📊 Dashboard</a>
+          <a href="../pages/profile.html"    class="menu-item">👤 Profil</a>
+          <a href="../pages/messages.html"   class="menu-item">💬 Messages</a>
+          <div class="menu-divider"></div>
+          <button class="menu-item danger" data-action="logout">🚪 Déconnexion</button>
+        </div>
+      </div>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span class="ham-line"></span>
+      <span class="ham-line"></span>
+      <span class="ham-line"></span>
+    </button>
+  </div>
+</header>
+<style>
+.dash-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:var(--sp-xl)}
+.dash-nav a{padding:9px 18px;border:1px solid var(--border);border-radius:var(--r-full);font-size:var(--t-xs);font-weight:700;font-family:var(--font-ui);color:var(--text-muted);text-decoration:none;transition:var(--ease);white-space:nowrap}
+.dash-nav a:hover,.dash-nav a.active{background:var(--gold);color:#07070f;border-color:var(--gold)}
+</style>
+<main class="dash-page">
+<div class="container">
+  <div class="dash-header">
+    <div><div class="dash-title" id="dashGreet">Mon espace</div><p class="dash-sub" id="dashSub">Bienvenue sur votre tableau de bord ImmoPrestige</p></div>
+    <a href="biens.html" class="btn-p">🔍 Chercher un bien</a>
+  </div>
+  <div class="dash-nav">
+    <a href="dashboard.html" class="active">📊 Vue d'ensemble</a>
+    <a href="my-applications.html">📋 Candidatures</a>
+    <a href="my-reservations.html">🔑 Réservations</a>
+    <a href="messages.html">💬 Messages</a>
+    <a href="my-documents.html">📁 Documents</a>
+    <a href="my-ribs.html">💳 RIB reçus</a>
+    <a href="favorites.html">❤️ Favoris</a>
+    <a href="profile.html">👤 Profil</a>
+  </div>
+  <div id="dashStats" class="dash-stats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:24px 0"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px" class="dash-cols">
+    <div>
+      <h3 style="font-size:16px;font-weight:700;color:#eeeef5;margin-bottom:16px">Dernières candidatures</h3>
+      <div id="dashApps"></div>
+    </div>
+    <div>
+      <h3 style="font-size:16px;font-weight:700;color:#eeeef5;margin-bottom:16px">Notifications récentes</h3>
+      <div id="dashNotifs"></div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo" style="margin-bottom:var(--sp-md)">
+          <svg width="38" height="38" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="32" fill="#0e0e1c"/><circle cx="32" cy="32" r="29" fill="none" stroke="#c9a96e" stroke-width="1" stroke-opacity=".4"/><path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round"/><circle cx="32" cy="25" r="4" fill="#c9a96e"/></svg>
+          <div class="logo-texts"><span class="logo-name" style="font-size:18px">Immo<span>Prestige</span></span></div>
+        </a>
+        <p>Votre partenaire immobilier digital premium. Location, vente et colocation partout en France depuis 2012.</p>
+        <div class="footer-socials">
+          <a href="#" title="LinkedIn">💼</a>
+          <a href="#" title="Twitter">🐦</a>
+          <a href="#" title="Instagram">📸</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Biens</h4>
+        <ul>
+          <li><a href="../pages/location.html">🔑 À louer</a></li>
+          <li><a href="../pages/vente.html">💰 À vendre</a></li>
+          <li><a href="../pages/properties.html?type=colocation">👥 Colocations</a></li>
+          <li><a href="../pages/biens.html">🏠 Tous les biens</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Mon espace</h4>
+        <ul>
+          <li><a href="../pages/login.html">🚪 Connexion</a></li>
+          <li><a href="../pages/register.html">✨ Inscription</a></li>
+          <li><a href="../pages/dashboard.html">📊 Dashboard</a></li>
+          <li><a href="../pages/publish-property.html">📝 Publier un bien</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Informations</h4>
+        <ul>
+          <li><a href="../pages/a-propos.html">ℹ️ À propos</a></li>
+          <li><a href="../pages/contact.html">📞 Contact</a></li>
+          <li><a href="../pages/legal/mentions-legales.html">⚖️ Mentions légales</a></li>
+          <li><a href="../pages/legal/confidentialite.html">🔒 Confidentialité</a></li>
+          <li><a href="../pages/legal/cgu.html">📋 CGU</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 ImmoPrestige SAS — Tous droits réservés</p>
+      <div class="footer-bottom-links">
+        <a href="../pages/legal/mentions-legales.html">Mentions légales</a>
+        <a href="../pages/legal/confidentialite.html">Confidentialité</a>
+        <a href="../pages/legal/cgu.html">CGU</a>
+      </div>
+    </div>
+  </div>
+</footer>  <script src="../assets/js/utils.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/loader.js"></script>
+  
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  if (!Auth.requireAuth()) return;
+  Auth.init();
+  const user = Auth.getUser();
+  const greet = document.getElementById('dashGreet');
+  const sub   = document.getElementById('dashSub');
+  if (greet) greet.textContent = 'Bonjour ' + (user?.first_name || '') + ' 👋';
+  if (sub)   sub.textContent   = new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+  // Stats
+  const [apps, resas, favs, notifs] = await Promise.all([
+    API.applications.mine(), API.reservations.mine(),
+    API.properties.favorites(), API.notifications.list({limit:5}),
+  ]);
+  const statsEl = document.getElementById('dashStats');
+  if (statsEl) {
+    const cards = [
+      { icon:'📋', label:'Candidatures', val: apps.data?.length ?? 0, href:'my-applications.html', color:'#3b82f6' },
+      { icon:'🔑', label:'Réservations', val: resas.data?.length ?? 0, href:'my-reservations.html', color:'#d4af37' },
+      { icon:'❤️', label:'Favoris',       val: favs.data?.length  ?? 0, href:'favorites.html',       color:'#ef4444' },
+      { icon:'🔔', label:'Notifications', val: notifs.meta?.total  ?? 0, href:'#notifs',              color:'#8b5cf6' },
+    ];
+    statsEl.innerHTML = cards.map(c => `
+      <a href="${c.href}" style="background:#0e0e24;border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:20px;text-decoration:none;transition:.2s" onmouseover="this.style.borderColor='${c.color}40'" onmouseout="this.style.borderColor='rgba(255,255,255,.06)'">
+        <div style="font-size:28px;margin-bottom:8px">${c.icon}</div>
+        <div style="font-size:28px;font-weight:800;color:${c.color};font-family:var(--font-display)">${c.val}</div>
+        <div style="font-size:13px;color:#9898b8;margin-top:4px">${c.label}</div>
+      </a>`).join('');
+  }
+
+  // Candidatures récentes
+  const appsEl = document.getElementById('dashApps');
+  if (appsEl) {
+    const list = apps.data?.slice(0,3) || [];
+    if (!list.length) { appsEl.innerHTML = '<p style="color:#9898b8;font-size:14px">Aucune candidature pour l'instant.</p>'; }
+    else appsEl.innerHTML = list.map(a => {
+      const prop = a.propertyId;
+      const statusColors = {pending:'#f59e0b',approved:'#22c55e',rejected:'#ef4444',cancelled:'#6b7280',reserved:'#3b82f6'};
+      const color = statusColors[a.status] || '#9898b8';
+      return `<a href="my-applications.html" style="display:flex;align-items:center;gap:12px;padding:12px;background:#0e0e24;border-radius:12px;margin-bottom:8px;text-decoration:none;border:1px solid rgba(255,255,255,.04)">
+        <img src="${prop?.coverImage||'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=200'}" style="width:48px;height:48px;border-radius:8px;object-fit:cover;flex-shrink:0">
+        <div style="flex:1;min-width:0"><p style="color:#eeeef5;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${prop?.title||'Bien'}</p><p style="color:#9898b8;font-size:12px">${prop?.city||''}</p></div>
+        <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:50px;background:${color}20;color:${color}">${a.status}</span>
+      </a>`;
+    }).join('');
+  }
+
+  // Notifications
+  const notifsEl = document.getElementById('dashNotifs');
+  if (notifsEl) {
+    const list = notifs.data?.slice(0,5) || [];
+    if (!list.length) { notifsEl.innerHTML = '<p style="color:#9898b8;font-size:14px">Aucune notification.</p>'; }
+    else notifsEl.innerHTML = list.map(n => `
+      <div style="padding:12px;background:#0e0e24;border-radius:12px;margin-bottom:8px;border-left:3px solid ${n.isRead?'rgba(255,255,255,.08)':'#d4af37'}">
+        <p style="color:${n.isRead?'#9898b8':'#eeeef5'};font-size:13px;font-weight:${n.isRead?400:600}">${n.title}</p>
+        <p style="color:#9898b8;font-size:12px;margin-top:4px">${n.message?.substring(0,80)}${(n.message?.length||0)>80?'…':''}</p>
+        <p style="color:#4a4a6a;font-size:11px;margin-top:4px">${Utils.relativeDate(n.createdAt)}</p>
+      </div>`).join('');
+  }
+});
+</script>
+</body></html>

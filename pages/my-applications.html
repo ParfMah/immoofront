@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mes candidatures — ImmoPrestige</title>
+  
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+  
+</head>
+<body><div id="page-loader">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:16px">
+    <svg class="loader-logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="52" height="52">
+      <circle cx="32" cy="32" r="32" fill="#0e0e1c"/>
+      <circle cx="32" cy="32" r="29" fill="none" stroke="#c9a96e" stroke-width="1" stroke-opacity=".5"/>
+      <path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="32" cy="25" r="4" fill="#c9a96e"/>
+    </svg>
+    <div class="loader-name">ImmoPrestige</div>
+    <div class="loader-ring"></div>
+  </div>
+</div><nav class="mobile-nav" id="mobileNav">
+  <a href="../index.html" class="mobile-nav-link">Accueil</a>
+  <a href="../pages/biens.html" class="mobile-nav-link">Biens</a>
+  <a href="../pages/location.html" class="mobile-nav-link">Locations</a>
+  <a href="../pages/vente.html" class="mobile-nav-link">Ventes</a>
+  <a href="../pages/a-propos.html" class="mobile-nav-link">À propos</a>
+  <a href="../pages/contact.html" class="mobile-nav-link">Contact</a>
+  <div class="mobile-nav-divider"></div>
+  <div class="mobile-nav-actions">
+    <a href="../pages/login.html" class="btn-s">Connexion</a>
+    <a href="../pages/register.html" class="btn-p">S'inscrire</a>
+  </div>
+</nav><header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="../index.html" class="logo">
+      <svg class="logo-circle" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="32" r="32" fill="url(#lgBg)"/>
+  <circle cx="32" cy="32" r="29" fill="none" stroke="url(#lgRing)" stroke-width="1.2"/>
+  <path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="32" cy="25" r="4" fill="#c9a96e"/>
+  <rect x="27" y="38" width="10" height="13" rx="2" fill="#c9a96e" opacity=".5"/>
+  <defs>
+    <radialGradient id="lgBg" cx="50%" cy="30%" r="70%"><stop offset="0%" stop-color="#1a1a32"/><stop offset="100%" stop-color="#07070f"/></radialGradient>
+    <linearGradient id="lgRing" x1="0" y1="0" x2="64" y2="64"><stop offset="0%" stop-color="#e2c896" stop-opacity=".6"/><stop offset="100%" stop-color="#a07840" stop-opacity=".2"/></linearGradient>
+  </defs>
+</svg>
+      <div class="logo-texts">
+        <span class="logo-name">Immo<span>Prestige</span></span>
+        <span class="logo-tag">Immobilier Premium</span>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="../index.html" class="nav-a">Accueil</a>
+      <a href="../pages/a-propos.html" class="nav-a">À propos</a>
+      <a href="../pages/contact.html" class="nav-a">Contact</a>
+      <div class="nav-drop">
+        <div class="nav-drop-trigger nav-a">Biens <span class="chevron">▾</span></div>
+        <div class="nav-drop-menu">
+          <a href="../pages/biens.html"    class="nav-drop-item">🏠 Tous les biens</a>
+          <a href="../pages/location.html" class="nav-drop-item">🔑 À louer</a>
+          <a href="../pages/vente.html"    class="nav-drop-item">💰 À vendre</a>
+          <a href="../pages/properties.html?type=colocation" class="nav-drop-item">👥 Colocations</a>
+        </div>
+      </div>
+    </nav>
+    <div class="header-actions" id="guestMenuWrap">
+      <a href="../pages/login.html"    class="btn-s btn-sm">Connexion</a>
+      <a href="../pages/register.html" class="btn-p btn-sm">S'inscrire</a>
+    </div>
+    <div class="header-actions" id="userMenuWrap" style="display:none">
+      <div class="user-menu">
+        <button class="user-menu__btn" id="userMenuBtn">
+          <div class="user-avatar" id="userAvatar">U</div>
+          <span id="userName"></span> <span>▾</span>
+        </button>
+        <div class="user-menu__drop" id="userMenuDrop">
+          <a href="../pages/dashboard.html"  class="menu-item">📊 Dashboard</a>
+          <a href="../pages/profile.html"    class="menu-item">👤 Profil</a>
+          <a href="../pages/messages.html"   class="menu-item">💬 Messages</a>
+          <div class="menu-divider"></div>
+          <button class="menu-item danger" data-action="logout">🚪 Déconnexion</button>
+        </div>
+      </div>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span class="ham-line"></span>
+      <span class="ham-line"></span>
+      <span class="ham-line"></span>
+    </button>
+  </div>
+</header>
+<main class="dash-page">
+<div class="container">
+  <div class="dash-header">
+    <div><div class="dash-title">📋 Mes candidatures</div><p class="dash-sub" id="appCount">Chargement…</p></div>
+    <a href="dashboard.html" class="btn-s">← Dashboard</a>
+  </div>
+  <div style="display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap">
+    <button class="filter-btn active" data-status="">Toutes</button>
+    <button class="filter-btn" data-status="pending">En attente</button>
+    <button class="filter-btn" data-status="under_review">En cours</button>
+    <button class="filter-btn" data-status="approved">Approuvées</button>
+    <button class="filter-btn" data-status="rejected">Refusées</button>
+    <button class="filter-btn" data-status="cancelled">Annulées</button>
+  </div>
+  <div id="appList"></div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo" style="margin-bottom:var(--sp-md)">
+          <svg width="38" height="38" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="32" fill="#0e0e1c"/><circle cx="32" cy="32" r="29" fill="none" stroke="#c9a96e" stroke-width="1" stroke-opacity=".4"/><path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round"/><circle cx="32" cy="25" r="4" fill="#c9a96e"/></svg>
+          <div class="logo-texts"><span class="logo-name" style="font-size:18px">Immo<span>Prestige</span></span></div>
+        </a>
+        <p>Votre partenaire immobilier digital premium. Location, vente et colocation partout en France depuis 2012.</p>
+        <div class="footer-socials">
+          <a href="#" title="LinkedIn">💼</a>
+          <a href="#" title="Twitter">🐦</a>
+          <a href="#" title="Instagram">📸</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Biens</h4>
+        <ul>
+          <li><a href="../pages/location.html">🔑 À louer</a></li>
+          <li><a href="../pages/vente.html">💰 À vendre</a></li>
+          <li><a href="../pages/properties.html?type=colocation">👥 Colocations</a></li>
+          <li><a href="../pages/biens.html">🏠 Tous les biens</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Mon espace</h4>
+        <ul>
+          <li><a href="../pages/login.html">🚪 Connexion</a></li>
+          <li><a href="../pages/register.html">✨ Inscription</a></li>
+          <li><a href="../pages/dashboard.html">📊 Dashboard</a></li>
+          <li><a href="../pages/publish-property.html">📝 Publier un bien</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Informations</h4>
+        <ul>
+          <li><a href="../pages/a-propos.html">ℹ️ À propos</a></li>
+          <li><a href="../pages/contact.html">📞 Contact</a></li>
+          <li><a href="../pages/legal/mentions-legales.html">⚖️ Mentions légales</a></li>
+          <li><a href="../pages/legal/confidentialite.html">🔒 Confidentialité</a></li>
+          <li><a href="../pages/legal/cgu.html">📋 CGU</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 ImmoPrestige SAS — Tous droits réservés</p>
+      <div class="footer-bottom-links">
+        <a href="../pages/legal/mentions-legales.html">Mentions légales</a>
+        <a href="../pages/legal/confidentialite.html">Confidentialité</a>
+        <a href="../pages/legal/cgu.html">CGU</a>
+      </div>
+    </div>
+  </div>
+</footer>  <script src="../assets/js/utils.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/loader.js"></script>
+  
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  if (!Auth.requireAuth()) return;
+  Auth.init();
+  let allApps = [];
+  const listEl  = document.getElementById('appList');
+  const countEl = document.getElementById('appCount');
+
+  const statusInfo = {
+    pending:             { label:'En attente',         color:'#f59e0b' },
+    under_review:        { label:'En cours d'examen', color:'#3b82f6' },
+    documents_requested: { label:'Docs requis',        color:'#f97316' },
+    documents_submitted: { label:'Docs soumis',        color:'#8b5cf6' },
+    approved:            { label:'Approuvée',          color:'#22c55e' },
+    rejected:            { label:'Refusée',            color:'#ef4444' },
+    reserved:            { label:'Réservée',           color:'#d4af37' },
+    cancelled:           { label:'Annulée',            color:'#6b7280' },
+    completed:           { label:'Terminée',           color:'#22c55e' },
+  };
+
+  async function load() {
+    listEl.innerHTML = '<p style="color:#9898b8;padding:20px 0">Chargement…</p>';
+    const r = await API.applications.mine();
+    if (!r.success) { listEl.innerHTML = '<p style="color:#fc8181">Erreur: '+r.message+'</p>'; return; }
+    allApps = r.data || [];
+    if (countEl) countEl.textContent = allApps.length + ' candidature' + (allApps.length>1?'s':'');
+    render(allApps);
+  }
+
+  function render(apps) {
+    if (!apps.length) { listEl.innerHTML = '<div style="text-align:center;padding:60px 0;color:#9898b8"><p style="font-size:40px">📋</p><p style="font-size:16px;margin-top:12px">Aucune candidature pour l'instant.</p><a href="biens.html" class="btn-p" style="display:inline-block;margin-top:20px">Chercher un bien</a></div>'; return; }
+    listEl.innerHTML = apps.map(a => {
+      const prop = a.propertyId || {};
+      const si   = statusInfo[a.status] || { label:a.status, color:'#9898b8' };
+      const img  = prop.coverImage || 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=200';
+      return `<div style="background:#0e0e24;border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:20px;margin-bottom:12px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+        <img src="${img}" style="width:80px;height:60px;border-radius:10px;object-fit:cover;flex-shrink:0" onerror="this.src='https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=200'">
+        <div style="flex:1;min-width:200px">
+          <p style="color:#eeeef5;font-weight:700;font-size:15px;margin-bottom:4px">${prop.title||'Bien supprimé'}</p>
+          <p style="color:#9898b8;font-size:13px">📍 ${prop.city||''} · Réf: ${a.reference||''}</p>
+          <p style="color:#9898b8;font-size:12px;margin-top:4px">Déposée le ${Utils.fmtDate(a.createdAt)}</p>
+          ${a.adminNotes ? `<p style="color:#d4af37;font-size:12px;margin-top:6px">💬 ${a.adminNotes}</p>` : ''}
+          ${a.rejectionReason ? `<p style="color:#fc8181;font-size:12px;margin-top:4px">❌ Motif: ${a.rejectionReason}</p>` : ''}
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px">
+          <span style="font-size:12px;font-weight:700;padding:4px 12px;border-radius:50px;background:${si.color}20;color:${si.color}">${si.label}</span>
+          ${['pending','under_review','documents_requested'].includes(a.status) ? `<button onclick="cancelApp('${a._id}',this)" style="font-size:12px;padding:6px 14px;border-radius:50px;border:1px solid rgba(239,68,68,.3);background:rgba(239,68,68,.08);color:#fc8181;cursor:pointer;font-family:inherit">Annuler</button>` : ''}
+          ${prop.slug ? `<a href="property-detail.html?slug=${prop.slug}" style="font-size:12px;color:#d4af37;text-decoration:none">Voir le bien →</a>` : ''}
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  window.cancelApp = async (id, btn) => {
+    if (!await Utils.confirm('Annuler la candidature ?','Cette action est irréversible.','Annuler la candidature',true)) return;
+    Utils.btnLoad(btn, true);
+    const r = await API.applications.cancel(id);
+    if (r.success) { Toast.show('Candidature annulée.','success'); load(); } else Toast.show(r.message,'error');
+  };
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const s = btn.dataset.status;
+      render(s ? allApps.filter(a => a.status === s) : allApps);
+    });
+  });
+
+  load();
+});
+</script>
+</body></html>

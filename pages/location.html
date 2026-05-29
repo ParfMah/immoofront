@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biens à louer — ImmoPrestige</title>
+  
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+  
+</head>
+<body><div id="page-loader">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:16px">
+    <svg class="loader-logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="52" height="52">
+      <circle cx="32" cy="32" r="32" fill="#0e0e1c"/>
+      <circle cx="32" cy="32" r="29" fill="none" stroke="#c9a96e" stroke-width="1" stroke-opacity=".5"/>
+      <path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="32" cy="25" r="4" fill="#c9a96e"/>
+    </svg>
+    <div class="loader-name">ImmoPrestige</div>
+    <div class="loader-ring"></div>
+  </div>
+</div><nav class="mobile-nav" id="mobileNav">
+  <a href="../index.html" class="mobile-nav-link">Accueil</a>
+  <a href="../pages/biens.html" class="mobile-nav-link">Biens</a>
+  <a href="../pages/location.html" class="mobile-nav-link active">Locations</a>
+  <a href="../pages/vente.html" class="mobile-nav-link">Ventes</a>
+  <a href="../pages/a-propos.html" class="mobile-nav-link">À propos</a>
+  <a href="../pages/contact.html" class="mobile-nav-link">Contact</a>
+  <div class="mobile-nav-divider"></div>
+  <div class="mobile-nav-actions">
+    <a href="../pages/login.html" class="btn-s">Connexion</a>
+    <a href="../pages/register.html" class="btn-p">S'inscrire</a>
+  </div>
+</nav><header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="../index.html" class="logo">
+      <svg class="logo-circle" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="32" r="32" fill="url(#lgBg)"/>
+  <circle cx="32" cy="32" r="29" fill="none" stroke="url(#lgRing)" stroke-width="1.2"/>
+  <path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="32" cy="25" r="4" fill="#c9a96e"/>
+  <rect x="27" y="38" width="10" height="13" rx="2" fill="#c9a96e" opacity=".5"/>
+  <defs>
+    <radialGradient id="lgBg" cx="50%" cy="30%" r="70%"><stop offset="0%" stop-color="#1a1a32"/><stop offset="100%" stop-color="#07070f"/></radialGradient>
+    <linearGradient id="lgRing" x1="0" y1="0" x2="64" y2="64"><stop offset="0%" stop-color="#e2c896" stop-opacity=".6"/><stop offset="100%" stop-color="#a07840" stop-opacity=".2"/></linearGradient>
+  </defs>
+</svg>
+      <div class="logo-texts">
+        <span class="logo-name">Immo<span>Prestige</span></span>
+        <span class="logo-tag">Immobilier Premium</span>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="../index.html" class="nav-a">Accueil</a>
+      <a href="../pages/a-propos.html" class="nav-a">À propos</a>
+      <a href="../pages/contact.html" class="nav-a">Contact</a>
+      <div class="nav-drop">
+        <div class="nav-drop-trigger nav-a active">Biens <span class="chevron">▾</span></div>
+        <div class="nav-drop-menu">
+          <a href="../pages/biens.html"    class="nav-drop-item">🏠 Tous les biens</a>
+          <a href="../pages/location.html" class="nav-drop-item">🔑 À louer</a>
+          <a href="../pages/vente.html"    class="nav-drop-item">💰 À vendre</a>
+          <a href="../pages/properties.html?type=colocation" class="nav-drop-item">👥 Colocations</a>
+        </div>
+      </div>
+    </nav>
+    <div class="header-actions" id="guestMenuWrap">
+      <a href="../pages/login.html"    class="btn-s btn-sm">Connexion</a>
+      <a href="../pages/register.html" class="btn-p btn-sm">S'inscrire</a>
+    </div>
+    <div class="header-actions" id="userMenuWrap" style="display:none">
+      <div class="user-menu">
+        <button class="user-menu__btn" id="userMenuBtn">
+          <div class="user-avatar" id="userAvatar">U</div>
+          <span id="userName"></span> <span>▾</span>
+        </button>
+        <div class="user-menu__drop" id="userMenuDrop">
+          <a href="../pages/dashboard.html"  class="menu-item">📊 Dashboard</a>
+          <a href="../pages/profile.html"    class="menu-item">👤 Profil</a>
+          <a href="../pages/messages.html"   class="menu-item">💬 Messages</a>
+          <div class="menu-divider"></div>
+          <button class="menu-item danger" data-action="logout">🚪 Déconnexion</button>
+        </div>
+      </div>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span class="ham-line"></span>
+      <span class="ham-line"></span>
+      <span class="ham-line"></span>
+    </button>
+  </div>
+</header>
+<div class="page-hero bg-overlay" style="--bg-img:url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&q=40')">
+  <div class="container">
+    <div class="page-hero-inner">
+      <div>
+        <h1 style="font-family:var(--font-display);font-size:var(--t-4xl);color:var(--white);margin-bottom:8px">🔑 Biens à louer</h1>
+        <p style="color:var(--text-muted);font-size:var(--t-lg);max-width:520px">Appartements, studios et maisons disponibles à la location partout en France.</p>
+      </div>
+      <div class="page-hero-emoji">🏠</div>
+    </div>
+    <div class="sub-tabs">
+      <button class="sub-tab active" data-filter="">Tous</button>
+      <button class="sub-tab" data-filter="Studio">Studios</button>
+      <button class="sub-tab" data-filter="Paris">Paris</button>
+      <button class="sub-tab" data-filter="Lyon">Lyon</button>
+      <a href="properties.html?type=rent" class="sub-tab">🔍 Recherche avancée</a>
+    </div>
+  </div>
+</div>
+<main style="padding:var(--sp-2xl) 0 var(--sp-3xl)">
+  <div class="container">
+    <div class="filter-bar-wrap">
+      <input class="fb-input" type="text" id="locCity" placeholder="📍 Ville…" oninput="filterLoc()">
+      <select class="fb-input" id="locBudget" onchange="filterLoc()">
+        <option value="">Budget max</option>
+        <option value="800">800 €/mois</option>
+        <option value="1200">1 200 €/mois</option>
+        <option value="2000">2 000 €/mois</option>
+        <option value="3500">3 500 €/mois</option>
+      </select>
+      <button class="btn-p btn-sm" onclick="filterLoc()">Filtrer</button>
+      <span class="fb-count" id="locCount">15 biens</span>
+    </div>
+    <div class="props-grid" id="locGrid">
+<a href="../pages/property-detail.html?slug=appt-louer-1" class="prop-card">
+  <div class="prop-card__img">
+    <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&q=80" alt="Studio lumineux Marais" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80'">
+    <div class="prop-card__badge"><span class="badge badge-ok">🟢 Disponible</span></div>
+    <div class="prop-card__type">Location</div>
+    <button class="prop-card__fav" onclick="event.preventDefault()">🤍</button>
+  </div>
+  <div class="prop-card__body">
+    <div class="prop-card__price">1 200 €/mois</div>
+    <h3 class="prop-card__title">Studio lumineux Marais</h3>
+    <p class="prop-card__loc">📍 Paris 4e</p>
+    <div class="prop-card__feats">
+      <span class="prop-card__feat">📐 28m²</span>
+      <span class="prop-card__feat">🏠 1 pièce</span>
+    </div>
+    <div class="prop-card__cta"><span class="prop-card__cta-lbl">Voir le bien →</span></div>
+  </div>
+</a>
+<a href="../pages/property-detail.html?slug=appt-louer-2" class="prop-card">
+  <div class="prop-card__img">
+    <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80" alt="T2 Montmartre" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80'">
+    <div class="prop-card__badge"><span class="badge badge-ok">🟢 Disponible</span></div>
+    <div class="prop-card__type">Location</div>
+    <button class="prop-card__fav" onclick="event.preventDefault()">🤍</button>
+  </div>
+  <div class="prop-card__body">
+    <div class="prop-card__price">1 650 €/mois</div>
+    <h3 class="prop-card__title">T2 Montmartre</h3>
+    <p class="prop-card__loc">📍 Paris 18e</p>
+    <div class="prop-card__feats">
+      <span class="prop-card__feat">📐 42m²</span>
+      <span class="prop-card__feat">🏠 2 pièces</span>
+    </div>
+    <div class="prop-card__cta"><span class="prop-card__cta-lbl">Voir le bien →</span></div>
+  </div>
+</a>
+<a href="../pages/property-detail.html?slug=appt-louer-3" class="prop-card">
+  <div class="prop-card__img">
+    <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80" alt="T3 balcon Bellecour" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80'">
+    <div class="prop-card__badge"><span class="badge badge-ok">🟢 Disponible</span></div>
+    <div class="prop-card__type">Location</div>
+    <button class="prop-card__fav" onclick="event.preventDefault()">🤍</button>
+  </div>
+  <div class="prop-card__body">
+    <div class="prop-card__price">1 400 €/mois</div>
+    <h3 class="prop-card__title">T3 balcon Bellecour</h3>
+    <p class="prop-card__loc">📍 Lyon 2e</p>
+    <div class="prop-card__feats">
+      <span class="prop-card__feat">📐 68m²</span>
+      <span class="prop-card__feat">🏠 3 pièces</span>
+    </div>
+    <div class="prop-card__cta"><span class="prop-card__cta-lbl">Voir le bien →</span></div>
+  </div>
+</a>
+<a href="../pages/property-detail.html?slug=appt-louer-4" class="prop-card">
+  <div class="prop-card__img">
+    <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=600&q=80" alt="Appt design Part-Dieu" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80'">
+    <div class="prop-card__badge"><span class="badge badge-ok">🟢 Disponible</span></div>
+    <div class="prop-card__type">Location</div>
+    <button class="prop-card__fav" onclick="event.preventDefault()">🤍</button>
+  </div>
+  <div class="prop-card__body">
+    <div class="prop-card__price">1 180 €/mois</div>
+    <h3 class="prop-card__title">Appt design Part-Dieu</h3>
+    <p class="prop-card__loc">📍 Lyon 3e</p>
+    <div class="prop-card__feats">
+      <span class="prop-card__feat">📐 55m²</span>
+      <span class="prop-card__feat">🏠 2 pièces</span>
+    </div>
+    <div class="prop-card__cta"><span class="prop-card__cta-lbl">Voir le bien →</span></div>
+  </div>
+</a>
+<a href="../pages/property-detail.html?slug=appt-louer-5" class="prop-card">
+  <div class="prop-card__img">
+    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80" alt="T4 Prado" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80'">
+    <div class="prop-card__badge"><span class="badge badge-ok">🟢 Disponible</span></div>
+    <div class="prop-card__type">Location</div>
+    <button class="prop-card__fav" onclick="event.preventDefault()">🤍</button>
+  </div>
+  <div class="prop-card__body">
+    <div class="prop-card__price">1 800 €/mois</div>
+    <h3 class="prop-card__title">T4 Prado</h3>
+    <p class="prop-card__loc">📍 Marseille 8e</p>
+    <div class="prop-card__feats">
+      <span class="prop-card__feat">📐 90m²</span>
+      <span class="prop-card__feat">🏠 4 pièces</span>
+    </div>
+    <div class="prop-card__cta"><span class="prop-card__cta-lbl">Voir le bien →</span></div>
+  </div>
+</a>
+<a href="../pages/property-detail.html?slug=appt-louer-6" class="prop-card">
+  <div class="prop-card__img">
+    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80" alt="Loft Chartrons" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80'">
+    <div class="prop-card__badge"><span class="badge badge-ok">🟢 Disponible</span></div>
+    <div class="prop-card__type">Location</div>
+    <button class="prop-card__fav" onclick="event.preventDefault()">🤍</button>
+  </div>
+  <div class="prop-card__body">
+    <div class="prop-card__price">1 550 €/mois</div>
+    <h3 class="prop-card__title">Loft Chartrons</h3>
+    <p class="prop-card__loc">📍 Bordeaux</p>
+    <div class="prop-card__feats">
+      <span class="prop-card__feat">📐 85m²</span>
+      <span class="prop-card__feat">🏠 3 pièces</span>
+    </div>
+    <div class="prop-card__cta"><span class="prop-card__cta-lbl">Voir le bien →</span></div>
+  </div>
+</a>
+<a href="../pages/property-detail.html?slug=appt-louer-7" class="prop-card">
+  <div class="prop-card__img">
+    <img src="https://images.unsplash.com/photo-1574362848149-11496d93a7c7?w=600&q=80" alt="Studio Capitole" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80'">
+    <div class="prop-card__badge"><span class="badge badge-ok">🟢 Disponible</span></div>
+    <div class="prop-card__type">Location</div>
+    <button class="prop-card__fav" onclick="event.preventDefault()">🤍</button>
+  </div>
+  <div class="prop-card__body">
+    <div class="prop-card__price">750 €/mois</div>
+    <h3 class="prop-card__title">Studio Capitole</h3>
+    <p class="prop-card__loc">📍 Toulouse</p>
+    <div class="prop-card__feats">
+      <span class="prop-card__feat">📐 30m²</span>
+      <span class="prop-card__feat">🏠 1 pièce</span>
+    </div>
+    <div class="prop-card__cta"><span class="prop-card__cta-lbl">Voir le bien →</span></div>
+  </div>
+</a>
+<a href="../pages/property-detail.html?slug=appt-louer-8" class="prop-card">
+  <div class="prop-card__img">
+    <img src="https://images.unsplash.com/photo-1560184897-ae75f418493e?w=600&q=80" alt="T2 Promenade" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80'">
+    <div class="prop-card__badge"><span class="badge badge-ok">🟢 Disponible</span></div>
+    <div class="prop-card__type">Location</div>
+    <button class="prop-card__fav" onclick="event.preventDefault()">🤍</button>
+  </div>
+  <div class="prop-card__body">
+    <div class="prop-card__price">1 900 €/mois</div>
+    <h3 class="prop-card__title">T2 Promenade</h3>
+    <p class="prop-card__loc">📍 Nice</p>
+    <div class="prop-card__feats">
+      <span class="prop-card__feat">📐 45m²</span>
+      <span class="prop-card__feat">🏠 2 pièces</span>
+    </div>
+    <div class="prop-card__cta"><span class="prop-card__cta-lbl">Voir le bien →</span></div>
+  </div>
+</a>
+<a href="../pages/property-detail.html?slug=appt-louer-9" class="prop-card">
+  <div class="prop-card__img">
+    <img src="https://images.unsplash.com/photo-1484101403633-562f891dc89a?w=600&q=80" alt="T3 centre" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80'">
+    <div class="prop-card__badge"><span class="badge badge-ok">🟢 Disponible</span></div>
+    <div class="prop-card__type">Location</div>
+    <button class="prop-card__fav" onclick="event.preventDefault()">🤍</button>
+  </div>
+  <div class="prop-card__body">
+    <div class="prop-card__price">1 200 €/mois</div>
+    <h3 class="prop-card__title">T3 centre</h3>
+    <p class="prop-card__loc">📍 Nantes</p>
+    <div class="prop-card__feats">
+      <span class="prop-card__feat">📐 72m²</span>
+      <span class="prop-card__feat">🏠 3 pièces</span>
+    </div>
+    <div class="prop-card__cta"><span class="prop-card__cta-lbl">Voir le bien →</span></div>
+  </div>
+</a>
+<a href="../pages/property-detail.html?slug=appt-louer-10" class="prop-card">
+  <div class="prop-card__img">
+    <img src="https://images.unsplash.com/photo-1615873968403-89e068629265?w=600&q=80" alt="Haussmannien Paris 8e" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80'">
+    <div class="prop-card__badge"><span class="badge badge-ok">🟢 Disponible</span></div>
+    <div class="prop-card__type">Location</div>
+    <button class="prop-card__fav" onclick="event.preventDefault()">🤍</button>
+  </div>
+  <div class="prop-card__body">
+    <div class="prop-card__price">3 500 €/mois</div>
+    <h3 class="prop-card__title">Haussmannien Paris 8e</h3>
+    <p class="prop-card__loc">📍 Paris 8e</p>
+    <div class="prop-card__feats">
+      <span class="prop-card__feat">📐 110m²</span>
+      <span class="prop-card__feat">🏠 4 pièces</span>
+    </div>
+    <div class="prop-card__cta"><span class="prop-card__cta-lbl">Voir le bien →</span></div>
+  </div>
+</a>
+<a href="../pages/property-detail.html?slug=maison-louer-1" class="prop-card">
+  <div class="prop-card__img">
+    <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&q=80" alt="Maison jardin Paris Ouest" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80'">
+    <div class="prop-card__badge"><span class="badge badge-ok">🟢 Disponible</span></div>
+    <div class="prop-card__type">Location</div>
+    <button class="prop-card__fav" onclick="event.preventDefault()">🤍</button>
+  </div>
+  <div class="prop-card__body">
+    <div class="prop-card__price">3 200 €/mois</div>
+    <h3 class="prop-card__title">Maison jardin Paris Ouest</h3>
+    <p class="prop-card__loc">📍 Boulogne</p>
+    <div class="prop-card__feats">
+      <span class="prop-card__feat">📐 140m²</span>
+      <span class="prop-card__feat">🏠 5 pièces</span>
+    </div>
+    <div class="prop-card__cta"><span class="prop-card__cta-lbl">Voir le bien →</span></div>
+  </div>
+</a>
+<a href="../pages/property-detail.html?slug=maison-louer-2" class="prop-card">
+  <div class="prop-card__img">
+    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80" alt="Villa provençale piscine" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80'">
+    <div class="prop-card__badge"><span class="badge badge-ok">🟢 Disponible</span></div>
+    <div class="prop-card__type">Location</div>
+    <button class="prop-card__fav" onclick="event.preventDefault()">🤍</button>
+  </div>
+  <div class="prop-card__body">
+    <div class="prop-card__price">4 500 €/mois</div>
+    <h3 class="prop-card__title">Villa provençale piscine</h3>
+    <p class="prop-card__loc">📍 Aix-en-Provence</p>
+    <div class="prop-card__feats">
+      <span class="prop-card__feat">📐 200m²</span>
+      <span class="prop-card__feat">🏠 7 pièces</span>
+    </div>
+    <div class="prop-card__cta"><span class="prop-card__cta-lbl">Voir le bien →</span></div>
+  </div>
+</a>
+<a href="../pages/property-detail.html?slug=maison-louer-3" class="prop-card">
+  <div class="prop-card__img">
+    <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&q=80" alt="Maison de ville Lyon" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80'">
+    <div class="prop-card__badge"><span class="badge badge-ok">🟢 Disponible</span></div>
+    <div class="prop-card__type">Location</div>
+    <button class="prop-card__fav" onclick="event.preventDefault()">🤍</button>
+  </div>
+  <div class="prop-card__body">
+    <div class="prop-card__price">2 200 €/mois</div>
+    <h3 class="prop-card__title">Maison de ville Lyon</h3>
+    <p class="prop-card__loc">📍 Lyon</p>
+    <div class="prop-card__feats">
+      <span class="prop-card__feat">📐 110m²</span>
+      <span class="prop-card__feat">🏠 4 pièces</span>
+    </div>
+    <div class="prop-card__cta"><span class="prop-card__cta-lbl">Voir le bien →</span></div>
+  </div>
+</a>
+<a href="../pages/property-detail.html?slug=maison-louer-4" class="prop-card">
+  <div class="prop-card__img">
+    <img src="https://images.unsplash.com/photo-1576941089067-2de3c901e126?w=600&q=80" alt="Pavillon jardin Nantes" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80'">
+    <div class="prop-card__badge"><span class="badge badge-ok">🟢 Disponible</span></div>
+    <div class="prop-card__type">Location</div>
+    <button class="prop-card__fav" onclick="event.preventDefault()">🤍</button>
+  </div>
+  <div class="prop-card__body">
+    <div class="prop-card__price">1 900 €/mois</div>
+    <h3 class="prop-card__title">Pavillon jardin Nantes</h3>
+    <p class="prop-card__loc">📍 Nantes</p>
+    <div class="prop-card__feats">
+      <span class="prop-card__feat">📐 120m²</span>
+      <span class="prop-card__feat">🏠 5 pièces</span>
+    </div>
+    <div class="prop-card__cta"><span class="prop-card__cta-lbl">Voir le bien →</span></div>
+  </div>
+</a>
+<a href="../pages/property-detail.html?slug=maison-louer-5" class="prop-card">
+  <div class="prop-card__img">
+    <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=600&q=80" alt="Villa bord de mer Nice" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80'">
+    <div class="prop-card__badge"><span class="badge badge-ok">🟢 Disponible</span></div>
+    <div class="prop-card__type">Location</div>
+    <button class="prop-card__fav" onclick="event.preventDefault()">🤍</button>
+  </div>
+  <div class="prop-card__body">
+    <div class="prop-card__price">5 500 €/mois</div>
+    <h3 class="prop-card__title">Villa bord de mer Nice</h3>
+    <p class="prop-card__loc">📍 Nice</p>
+    <div class="prop-card__feats">
+      <span class="prop-card__feat">📐 220m²</span>
+      <span class="prop-card__feat">🏠 7 pièces</span>
+    </div>
+    <div class="prop-card__cta"><span class="prop-card__cta-lbl">Voir le bien →</span></div>
+  </div>
+</a>
+    </div>
+    <div class="avantages">
+      <div class="avantage anim"><span class="avantage-icon">📋</span><h4>Dossier en ligne</h4><p>Candidatez sans vous déplacer depuis votre espace.</p></div>
+      <div class="avantage anim"><span class="avantage-icon">⚡</span><h4>Réponse rapide</h4><p>Dossier examiné sous 48h par un conseiller dédié.</p></div>
+      <div class="avantage anim"><span class="avantage-icon">✍️</span><h4>Signature électronique</h4><p>Signez votre bail en ligne, sans vous déplacer.</p></div>
+      <div class="avantage anim"><span class="avantage-icon">🛡</span><h4>Paiement sécurisé</h4><p>Acompte versé sur compte bancaire officiel vérifié.</p></div>
+    </div>
+    <div class="cta-banner anim">
+      <div><h3>Vous êtes propriétaire ?</h3><p>Confiez-nous la gestion locative de votre bien. Nos conseillers s'occupent de tout.</p></div>
+      <div class="cta-btns"><a href="contact.html" class="btn-p">Nous contacter</a><a href="register.html" class="btn-s">Créer un compte</a></div>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo" style="margin-bottom:var(--sp-md)">
+          <svg width="38" height="38" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="32" fill="#0e0e1c"/><circle cx="32" cy="32" r="29" fill="none" stroke="#c9a96e" stroke-width="1" stroke-opacity=".4"/><path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round"/><circle cx="32" cy="25" r="4" fill="#c9a96e"/></svg>
+          <div class="logo-texts"><span class="logo-name" style="font-size:18px">Immo<span>Prestige</span></span></div>
+        </a>
+        <p>Votre partenaire immobilier digital premium. Location, vente et colocation partout en France depuis 2012.</p>
+        <div class="footer-socials">
+          <a href="#" title="LinkedIn">💼</a>
+          <a href="#" title="Twitter">🐦</a>
+          <a href="#" title="Instagram">📸</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Biens</h4>
+        <ul>
+          <li><a href="../pages/location.html">🔑 À louer</a></li>
+          <li><a href="../pages/vente.html">💰 À vendre</a></li>
+          <li><a href="../pages/properties.html?type=colocation">👥 Colocations</a></li>
+          <li><a href="../pages/biens.html">🏠 Tous les biens</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Mon espace</h4>
+        <ul>
+          <li><a href="../pages/login.html">🚪 Connexion</a></li>
+          <li><a href="../pages/register.html">✨ Inscription</a></li>
+          <li><a href="../pages/dashboard.html">📊 Dashboard</a></li>
+          <li><a href="../pages/publish-property.html">📝 Publier un bien</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Informations</h4>
+        <ul>
+          <li><a href="../pages/a-propos.html">ℹ️ À propos</a></li>
+          <li><a href="../pages/contact.html">📞 Contact</a></li>
+          <li><a href="../pages/legal/mentions-legales.html">⚖️ Mentions légales</a></li>
+          <li><a href="../pages/legal/confidentialite.html">🔒 Confidentialité</a></li>
+          <li><a href="../pages/legal/cgu.html">📋 CGU</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 ImmoPrestige SAS — Tous droits réservés</p>
+      <div class="footer-bottom-links">
+        <a href="../pages/legal/mentions-legales.html">Mentions légales</a>
+        <a href="../pages/legal/confidentialite.html">Confidentialité</a>
+        <a href="../pages/legal/cgu.html">CGU</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+const locCards = Array.from(document.querySelectorAll('#locGrid .prop-card'));
+function filterLoc(){
+  const city=document.getElementById('locCity').value.toLowerCase();
+  const budget=parseInt(document.getElementById('locBudget').value)||Infinity;
+  let shown=0;
+  locCards.forEach(c=>{
+    const loc=c.querySelector('.prop-card__loc')?.textContent.toLowerCase()||'';
+    const price=parseInt((c.querySelector('.prop-card__price')?.textContent||'').replace(/[^\d]/g,''))||0;
+    const show=(!city||loc.includes(city))&&price<=budget;
+    c.style.display=show?'':'none';
+    if(show)shown++;
+  });
+  document.getElementById('locCount').textContent=shown+' bien'+(shown>1?'s':'');
+}
+document.querySelectorAll('.sub-tab[data-filter]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.sub-tab').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const f=btn.dataset.filter.toLowerCase();
+    let shown=0;
+    locCards.forEach(c=>{
+      const loc=c.querySelector('.prop-card__loc')?.textContent.toLowerCase()||'';
+      const title=c.querySelector('.prop-card__title')?.textContent.toLowerCase()||'';
+      const show=!f||(loc.includes(f)||title.includes(f));
+      c.style.display=show?'':'none';
+      if(show)shown++;
+    });
+    document.getElementById('locCount').textContent=shown+' bien'+(shown>1?'s':'');
+  });
+});
+</script>
+  <script src="../assets/js/utils.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/loader.js"></script>
+  
+
+<script>
+/* ================================================================
+   BIENS.HTML / LOCATION.HTML / VENTE.HTML — Listing dynamique
+   ================================================================ */
+(function(){
+  // Config selon la page
+  const PAGE = location.pathname.split('/').pop().replace('.html','');
+  const TX_MAP = { 'location':'rent', 'vente':'sale', 'biens': null };
+  let defaultTx = TX_MAP[PAGE] ?? null;
+
+  // State
+  let allProps = [], filtered = [], page = 1;
+  const LIMIT = 12;
+  const grid = document.getElementById('biensGrid') || document.getElementById('searchGrid') || document.getElementById('propsGrid');
+  const countEl = document.getElementById('fbCount') || document.getElementById('resultsCount') || document.getElementById('propsCount');
+
+  // Lecture des filtres
+  function getFilters() {
+    const city   = (document.getElementById('fbCity') || document.getElementById('sCity'))?.value?.trim() || '';
+    const budget = (document.getElementById('fbBudget') || document.getElementById('sBudget'))?.value || '';
+    const propType = document.getElementById('sPropType')?.value || '';
+    const pmin   = document.getElementById('fPMin')?.value || '';
+    const pmax   = document.getElementById('fPMax')?.value || '';
+    const smin   = document.getElementById('fSMin')?.value || '';
+    const smax   = document.getElementById('fSMax')?.value || '';
+    const furnished = document.querySelector('input[name="furnished"]')?.checked || false;
+    const pets   = document.querySelector('input[name="pets"]')?.checked || false;
+    const sort   = document.getElementById('sortSel')?.value || 'newest';
+    const tabTx  = document.querySelector('.sub-tab.active')?.dataset?.filter || '';
+    return { city, budget, propType, pmin, pmax, smin, smax, furnished, pets, sort, tabTx };
+  }
+
+  // Appel API avec filtres
+  async function loadFromAPI(params = {}) {
+    if (!grid) return;
+    grid.innerHTML = Utils.skeleton(6);
+    const q = {};
+    if (defaultTx)      q.transaction_type = defaultTx;
+    if (params.tabTx && params.tabTx !== 'all' && params.tabTx !== 'Location' && params.tabTx !== 'Vente') {
+      // colocation ou autre
+    } else if (params.tabTx === 'Location') q.transaction_type = 'rent';
+    else if (params.tabTx === 'Vente')   q.transaction_type = 'sale';
+
+    if (params.city)     q.city = params.city;
+    if (params.propType) q.property_type = params.propType;
+    if (params.budget)   q.max_price = params.budget;
+    if (params.pmin)     q.min_price = params.pmin;
+    if (params.pmax)     q.max_price = params.pmax;
+    if (params.smin)     q.min_surface = params.smin;
+    if (params.smax)     q.max_surface = params.smax;
+    if (params.furnished) q.furnished = true;
+    if (params.pets)      q.pets_allowed = true;
+    if (params.sort)      q.sort = params.sort;
+    q.page  = params.page || 1;
+    q.limit = LIMIT;
+
+    const r = await API.properties.list(q);
+    if (r.success) {
+      renderProps(r.data, r.meta);
+    } else {
+      grid.innerHTML = Utils.emptyState('Impossible de charger les biens', r.message);
+    }
+  }
+
+  function renderProps(props, meta) {
+    if (!grid) return;
+    if (!props || props.length === 0) {
+      grid.innerHTML = Utils.emptyState('Aucun bien ne correspond à vos critères', 'Modifiez vos filtres pour élargir la recherche.');
+      if (countEl) countEl.textContent = '0 bien';
+      renderPagination(meta);
+      return;
+    }
+    const basePath = location.pathname.includes('/admin/') ? '../' : '';
+    grid.innerHTML = props.map(p => Utils.propCard(p, basePath)).join('');
+    if (countEl) {
+      const total = meta?.total ?? props.length;
+      countEl.textContent = `${total} bien${total > 1 ? 's' : ''}`;
+    }
+    renderPagination(meta);
+  }
+
+  function renderPagination(meta) {
+    let pag = document.getElementById('pagination');
+    if (!pag) {
+      pag = document.createElement('div');
+      pag.id = 'pagination';
+      pag.style.cssText = 'display:flex;justify-content:center;gap:8px;margin-top:32px;flex-wrap:wrap;grid-column:1/-1;';
+      grid.parentNode.appendChild(pag);
+    }
+    if (!meta || meta.totalPages <= 1) { pag.innerHTML = ''; return; }
+    let html = '';
+    const btnStyle = (active) => `style="padding:8px 16px;border-radius:50px;border:1px solid rgba(255,255,255,.08);background:${active?'linear-gradient(135deg,#c9a96e,#a07840)':'transparent'};color:${active?'#07070f':'#9898b8'};cursor:pointer;font-size:14px;font-weight:600;font-family:inherit"`;
+    if (meta.hasPrev) html += `<button ${btnStyle(false)} onclick="window._goPage(${meta.page-1})">‹ Préc.</button>`;
+    for (let i=1;i<=meta.totalPages;i++) {
+      if (i===1||i===meta.totalPages||Math.abs(i-meta.page)<=1) html+=`<button ${btnStyle(i===meta.page)} onclick="window._goPage(${i})">${i}</button>`;
+      else if (Math.abs(i-meta.page)===2) html+='<span style="color:#9898b8;padding:8px 4px">…</span>';
+    }
+    if (meta.hasNext) html += `<button ${btnStyle(false)} onclick="window._goPage(${meta.page+1})">Suiv. ›</button>`;
+    pag.innerHTML = html;
+  }
+
+  window._goPage = (p) => { page = p; runSearch(); window.scrollTo({top:0,behavior:'smooth'}); };
+
+  // Fonction publique appelée par les filtres
+  window.filterBiens = window.runSearch = function() {
+    page = 1;
+    const f = getFilters();
+    f.page = page;
+    loadFromAPI(f);
+  };
+
+  // Sub-tabs (Tous / Louer / Vendre)
+  document.querySelectorAll('.sub-tab[data-filter]').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.sub-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      runSearch();
+    });
+  });
+
+  // Params URL
+  const urlParams = new URLSearchParams(location.search);
+  const urlTx   = urlParams.get('tx') || urlParams.get('type');
+  const urlCity  = urlParams.get('city');
+  const urlSearch = urlParams.get('search');
+  if (urlCity) { const el = document.getElementById('fbCity')||document.getElementById('sCity'); if(el) el.value = urlCity; }
+  if (urlTx === 'colocation') { const el = document.getElementById('sPropType'); if(el) el.value = 'colocation'; }
+  if (urlSearch) { const el = document.getElementById('fbCity')||document.getElementById('sCity'); if(el) el.value = urlSearch; }
+
+  // Init
+  document.addEventListener('DOMContentLoaded', () => {
+    Auth.init();
+    loadFromAPI({ page:1, ...( defaultTx ? { transaction_type: defaultTx } : {} ) });
+  });
+})();
+</script>
+
+</body>
+</html>

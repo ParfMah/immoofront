@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mes documents — ImmoPrestige</title>
+  
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+  
+</head>
+<body><div id="page-loader">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:16px">
+    <svg class="loader-logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="52" height="52">
+      <circle cx="32" cy="32" r="32" fill="#0e0e1c"/>
+      <circle cx="32" cy="32" r="29" fill="none" stroke="#c9a96e" stroke-width="1" stroke-opacity=".5"/>
+      <path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="32" cy="25" r="4" fill="#c9a96e"/>
+    </svg>
+    <div class="loader-name">ImmoPrestige</div>
+    <div class="loader-ring"></div>
+  </div>
+</div><nav class="mobile-nav" id="mobileNav">
+  <a href="../index.html" class="mobile-nav-link">Accueil</a>
+  <a href="../pages/biens.html" class="mobile-nav-link">Biens</a>
+  <a href="../pages/location.html" class="mobile-nav-link">Locations</a>
+  <a href="../pages/vente.html" class="mobile-nav-link">Ventes</a>
+  <a href="../pages/a-propos.html" class="mobile-nav-link">À propos</a>
+  <a href="../pages/contact.html" class="mobile-nav-link">Contact</a>
+  <div class="mobile-nav-divider"></div>
+  <div class="mobile-nav-actions">
+    <a href="../pages/login.html" class="btn-s">Connexion</a>
+    <a href="../pages/register.html" class="btn-p">S'inscrire</a>
+  </div>
+</nav><header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="../index.html" class="logo">
+      <svg class="logo-circle" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="32" r="32" fill="url(#lgBg)"/>
+  <circle cx="32" cy="32" r="29" fill="none" stroke="url(#lgRing)" stroke-width="1.2"/>
+  <path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="32" cy="25" r="4" fill="#c9a96e"/>
+  <rect x="27" y="38" width="10" height="13" rx="2" fill="#c9a96e" opacity=".5"/>
+  <defs>
+    <radialGradient id="lgBg" cx="50%" cy="30%" r="70%"><stop offset="0%" stop-color="#1a1a32"/><stop offset="100%" stop-color="#07070f"/></radialGradient>
+    <linearGradient id="lgRing" x1="0" y1="0" x2="64" y2="64"><stop offset="0%" stop-color="#e2c896" stop-opacity=".6"/><stop offset="100%" stop-color="#a07840" stop-opacity=".2"/></linearGradient>
+  </defs>
+</svg>
+      <div class="logo-texts">
+        <span class="logo-name">Immo<span>Prestige</span></span>
+        <span class="logo-tag">Immobilier Premium</span>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="../index.html" class="nav-a">Accueil</a>
+      <a href="../pages/a-propos.html" class="nav-a">À propos</a>
+      <a href="../pages/contact.html" class="nav-a">Contact</a>
+      <div class="nav-drop">
+        <div class="nav-drop-trigger nav-a">Biens <span class="chevron">▾</span></div>
+        <div class="nav-drop-menu">
+          <a href="../pages/biens.html"    class="nav-drop-item">🏠 Tous les biens</a>
+          <a href="../pages/location.html" class="nav-drop-item">🔑 À louer</a>
+          <a href="../pages/vente.html"    class="nav-drop-item">💰 À vendre</a>
+          <a href="../pages/properties.html?type=colocation" class="nav-drop-item">👥 Colocations</a>
+        </div>
+      </div>
+    </nav>
+    <div class="header-actions" id="guestMenuWrap">
+      <a href="../pages/login.html"    class="btn-s btn-sm">Connexion</a>
+      <a href="../pages/register.html" class="btn-p btn-sm">S'inscrire</a>
+    </div>
+    <div class="header-actions" id="userMenuWrap" style="display:none">
+      <div class="user-menu">
+        <button class="user-menu__btn" id="userMenuBtn">
+          <div class="user-avatar" id="userAvatar">U</div>
+          <span id="userName"></span> <span>▾</span>
+        </button>
+        <div class="user-menu__drop" id="userMenuDrop">
+          <a href="../pages/dashboard.html"  class="menu-item">📊 Dashboard</a>
+          <a href="../pages/profile.html"    class="menu-item">👤 Profil</a>
+          <a href="../pages/messages.html"   class="menu-item">💬 Messages</a>
+          <div class="menu-divider"></div>
+          <button class="menu-item danger" data-action="logout">🚪 Déconnexion</button>
+        </div>
+      </div>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span class="ham-line"></span>
+      <span class="ham-line"></span>
+      <span class="ham-line"></span>
+    </button>
+  </div>
+</header>
+<main class="dash-page">
+<div class="container">
+  <div class="dash-header">
+    <div><div class="dash-title">📁 Mes documents</div><p class="dash-sub">Gérez vos pièces justificatives</p></div>
+    <a href="dashboard.html" class="btn-s">← Dashboard</a>
+  </div>
+  <div style="background:#0e0e24;border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:24px;margin-bottom:24px">
+    <h3 style="font-size:15px;font-weight:700;color:#eeeef5;margin-bottom:16px">📤 Ajouter un document</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;align-items:end;flex-wrap:wrap" class="upload-grid">
+      <div><label class="form-label">Type de document</label>
+        <select id="docType" class="form-input">
+          <option value="identity">Pièce d'identité</option>
+          <option value="income">Justificatif de revenus</option>
+          <option value="proof_of_address">Justificatif de domicile</option>
+          <option value="tax_notice">Avis d'imposition</option>
+          <option value="employment_contract">Contrat de travail</option>
+          <option value="bank_statement">Relevé bancaire</option>
+          <option value="other">Autre</option>
+        </select>
+      </div>
+      <div><label class="form-label">Catégorie</label>
+        <select id="docCat" class="form-input">
+          <option value="identity">Identité</option>
+          <option value="income">Revenus</option>
+          <option value="property">Bien</option>
+          <option value="other">Autre</option>
+        </select>
+      </div>
+      <div><label class="form-label">Fichier (PDF, JPG, PNG — 20Mo max)</label>
+        <input type="file" id="docFile" class="form-input" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+      </div>
+      <button id="btnUploadDoc" class="btn-p">Envoyer</button>
+    </div>
+  </div>
+  <div id="docList"></div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo" style="margin-bottom:var(--sp-md)">
+          <svg width="38" height="38" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="32" fill="#0e0e1c"/><circle cx="32" cy="32" r="29" fill="none" stroke="#c9a96e" stroke-width="1" stroke-opacity=".4"/><path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round"/><circle cx="32" cy="25" r="4" fill="#c9a96e"/></svg>
+          <div class="logo-texts"><span class="logo-name" style="font-size:18px">Immo<span>Prestige</span></span></div>
+        </a>
+        <p>Votre partenaire immobilier digital premium. Location, vente et colocation partout en France depuis 2012.</p>
+        <div class="footer-socials">
+          <a href="#" title="LinkedIn">💼</a>
+          <a href="#" title="Twitter">🐦</a>
+          <a href="#" title="Instagram">📸</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Biens</h4>
+        <ul>
+          <li><a href="../pages/location.html">🔑 À louer</a></li>
+          <li><a href="../pages/vente.html">💰 À vendre</a></li>
+          <li><a href="../pages/properties.html?type=colocation">👥 Colocations</a></li>
+          <li><a href="../pages/biens.html">🏠 Tous les biens</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Mon espace</h4>
+        <ul>
+          <li><a href="../pages/login.html">🚪 Connexion</a></li>
+          <li><a href="../pages/register.html">✨ Inscription</a></li>
+          <li><a href="../pages/dashboard.html">📊 Dashboard</a></li>
+          <li><a href="../pages/publish-property.html">📝 Publier un bien</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Informations</h4>
+        <ul>
+          <li><a href="../pages/a-propos.html">ℹ️ À propos</a></li>
+          <li><a href="../pages/contact.html">📞 Contact</a></li>
+          <li><a href="../pages/legal/mentions-legales.html">⚖️ Mentions légales</a></li>
+          <li><a href="../pages/legal/confidentialite.html">🔒 Confidentialité</a></li>
+          <li><a href="../pages/legal/cgu.html">📋 CGU</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 ImmoPrestige SAS — Tous droits réservés</p>
+      <div class="footer-bottom-links">
+        <a href="../pages/legal/mentions-legales.html">Mentions légales</a>
+        <a href="../pages/legal/confidentialite.html">Confidentialité</a>
+        <a href="../pages/legal/cgu.html">CGU</a>
+      </div>
+    </div>
+  </div>
+</footer>  <script src="../assets/js/utils.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/loader.js"></script>
+  
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  if (!Auth.requireAuth()) return;
+  Auth.init();
+  const listEl = document.getElementById('docList');
+
+  async function loadDocs() {
+    listEl.innerHTML = '<p style="color:#9898b8;padding:12px 0">Chargement…</p>';
+    const r = await API.documents.mine();
+    if (!r.success) { listEl.innerHTML = '<p style="color:#fc8181">Erreur: '+r.message+'</p>'; return; }
+    const docs = r.data || [];
+    if (!docs.length) { listEl.innerHTML = '<p style="color:#9898b8;font-size:14px;padding:20px 0;text-align:center">Aucun document déposé.</p>'; return; }
+    listEl.innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px">` +
+      docs.map(d => `<div style="background:#0e0e24;border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:18px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+          <p style="color:#eeeef5;font-size:14px;font-weight:600;word-break:break-word">${d.name||d.documentType}</p>
+          ${d.isVerified ? '<span style="font-size:11px;padding:2px 8px;border-radius:50px;background:#22c55e20;color:#22c55e">✅ Vérifié</span>' : '<span style="font-size:11px;padding:2px 8px;border-radius:50px;background:#f59e0b20;color:#f59e0b">⏳ En attente</span>'}
+        </div>
+        <p style="color:#9898b8;font-size:12px;margin-bottom:12px">${d.documentType} · ${Utils.fmtDate(d.createdAt)}</p>
+        <div style="display:flex;gap:8px">
+          <a href="${API_BASE.replace('/api','')}${d.fileUrl}" target="_blank" style="font-size:12px;padding:6px 14px;border-radius:50px;border:1px solid rgba(255,255,255,.1);color:#9898b8;text-decoration:none">📄 Voir</a>
+          <button onclick="delDoc('${d._id}',this)" style="font-size:12px;padding:6px 14px;border-radius:50px;border:1px solid rgba(239,68,68,.3);background:transparent;color:#fc8181;cursor:pointer;font-family:inherit">Supprimer</button>
+        </div>
+      </div>`).join('') + '</div>';
+  }
+
+  document.getElementById('btnUploadDoc').addEventListener('click', async () => {
+    const file = document.getElementById('docFile').files[0];
+    const type = document.getElementById('docType').value;
+    const cat  = document.getElementById('docCat').value;
+    if (!file) { Toast.show('Sélectionnez un fichier.','error'); return; }
+    const btn = document.getElementById('btnUploadDoc');
+    Utils.btnLoad(btn, true);
+    const fd = new FormData();
+    fd.append('file', file);
+    fd.append('document_type', type);
+    fd.append('document_category', cat);
+    const r = await API.upload('/documents', fd);
+    Utils.btnLoad(btn, false);
+    if (r.success) { Toast.show('Document ajouté !','success'); document.getElementById('docFile').value=''; loadDocs(); }
+    else Toast.show(r.message||'Erreur upload','error');
+  });
+
+  window.delDoc = async (id, btn) => {
+    if (!await Utils.confirm('Supprimer ce document ?','Cette action est irréversible.','Supprimer',true)) return;
+    Utils.btnLoad(btn, true);
+    const r = await API.documents.del(id);
+    if (r.success) { Toast.show('Document supprimé.','success'); loadDocs(); }
+    else { Utils.btnLoad(btn, false); Toast.show(r.message,'error'); }
+  };
+
+  loadDocs();
+});
+</script>
+</body></html>

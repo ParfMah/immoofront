@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Publier un bien — ImmoPrestige</title>
+  
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+  
+</head>
+<body><div id="page-loader">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:16px">
+    <svg class="loader-logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="52" height="52">
+      <circle cx="32" cy="32" r="32" fill="#0e0e1c"/>
+      <circle cx="32" cy="32" r="29" fill="none" stroke="#c9a96e" stroke-width="1" stroke-opacity=".5"/>
+      <path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="32" cy="25" r="4" fill="#c9a96e"/>
+    </svg>
+    <div class="loader-name">ImmoPrestige</div>
+    <div class="loader-ring"></div>
+  </div>
+</div><nav class="mobile-nav" id="mobileNav">
+  <a href="../index.html" class="mobile-nav-link">Accueil</a>
+  <a href="../pages/biens.html" class="mobile-nav-link">Biens</a>
+  <a href="../pages/location.html" class="mobile-nav-link">Locations</a>
+  <a href="../pages/vente.html" class="mobile-nav-link">Ventes</a>
+  <a href="../pages/a-propos.html" class="mobile-nav-link">À propos</a>
+  <a href="../pages/contact.html" class="mobile-nav-link">Contact</a>
+  <div class="mobile-nav-divider"></div>
+  <div class="mobile-nav-actions">
+    <a href="../pages/login.html" class="btn-s">Connexion</a>
+    <a href="../pages/register.html" class="btn-p">S'inscrire</a>
+  </div>
+</nav><header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="../index.html" class="logo">
+      <svg class="logo-circle" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="32" r="32" fill="url(#lgBg)"/>
+  <circle cx="32" cy="32" r="29" fill="none" stroke="url(#lgRing)" stroke-width="1.2"/>
+  <path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="32" cy="25" r="4" fill="#c9a96e"/>
+  <rect x="27" y="38" width="10" height="13" rx="2" fill="#c9a96e" opacity=".5"/>
+  <defs>
+    <radialGradient id="lgBg" cx="50%" cy="30%" r="70%"><stop offset="0%" stop-color="#1a1a32"/><stop offset="100%" stop-color="#07070f"/></radialGradient>
+    <linearGradient id="lgRing" x1="0" y1="0" x2="64" y2="64"><stop offset="0%" stop-color="#e2c896" stop-opacity=".6"/><stop offset="100%" stop-color="#a07840" stop-opacity=".2"/></linearGradient>
+  </defs>
+</svg>
+      <div class="logo-texts">
+        <span class="logo-name">Immo<span>Prestige</span></span>
+        <span class="logo-tag">Immobilier Premium</span>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="../index.html" class="nav-a">Accueil</a>
+      <a href="../pages/a-propos.html" class="nav-a">À propos</a>
+      <a href="../pages/contact.html" class="nav-a">Contact</a>
+      <div class="nav-drop">
+        <div class="nav-drop-trigger nav-a">Biens <span class="chevron">▾</span></div>
+        <div class="nav-drop-menu">
+          <a href="../pages/biens.html"    class="nav-drop-item">🏠 Tous les biens</a>
+          <a href="../pages/location.html" class="nav-drop-item">🔑 À louer</a>
+          <a href="../pages/vente.html"    class="nav-drop-item">💰 À vendre</a>
+          <a href="../pages/properties.html?type=colocation" class="nav-drop-item">👥 Colocations</a>
+        </div>
+      </div>
+    </nav>
+    <div class="header-actions" id="guestMenuWrap">
+      <a href="../pages/login.html"    class="btn-s btn-sm">Connexion</a>
+      <a href="../pages/register.html" class="btn-p btn-sm">S'inscrire</a>
+    </div>
+    <div class="header-actions" id="userMenuWrap" style="display:none">
+      <div class="user-menu">
+        <button class="user-menu__btn" id="userMenuBtn">
+          <div class="user-avatar" id="userAvatar">U</div>
+          <span id="userName"></span> <span>▾</span>
+        </button>
+        <div class="user-menu__drop" id="userMenuDrop">
+          <a href="../pages/dashboard.html"  class="menu-item">📊 Dashboard</a>
+          <a href="../pages/profile.html"    class="menu-item">👤 Profil</a>
+          <a href="../pages/messages.html"   class="menu-item">💬 Messages</a>
+          <div class="menu-divider"></div>
+          <button class="menu-item danger" data-action="logout">🚪 Déconnexion</button>
+        </div>
+      </div>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span class="ham-line"></span>
+      <span class="ham-line"></span>
+      <span class="ham-line"></span>
+    </button>
+  </div>
+</header>
+<style>
+.pub-hero{background:var(--bg-card);border-bottom:1px solid var(--border);padding:clamp(32px,6vw,56px) 0;text-align:center}
+.pub-layout{display:grid;grid-template-columns:1fr 300px;gap:clamp(24px,4vw,40px);margin-top:var(--sp-xl);align-items:start}
+.pub-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);padding:clamp(20px,4vw,32px);margin-bottom:var(--sp-lg)}
+.pub-card-title{font-size:var(--t-xl);font-weight:700;color:var(--text);font-family:var(--font-ui);margin-bottom:var(--sp-md);display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.pi{width:100%;padding:clamp(11px,2vw,13px) 14px;background:var(--bg);border:1px solid var(--border);border-radius:var(--r-md);color:var(--text);font-size:var(--t-md);font-family:var(--font-body);outline:none;transition:var(--ease);-webkit-appearance:none;margin-bottom:14px}
+.pi:focus{border-color:var(--gold);background:var(--bg-elevated);box-shadow:0 0 0 3px rgba(201,169,110,.1)}
+.pi::placeholder{color:var(--text-faint)}.pi option{background:var(--bg-elevated)}
+textarea.pi{resize:vertical;min-height:120px}
+.pl{display:block;font-size:var(--t-xs);font-weight:700;font-family:var(--font-ui);color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.pg{margin-bottom:4px}
+.pr2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pr3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.cb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.cb-it{display:flex;align-items:center;gap:8px;font-size:var(--t-sm);color:var(--text-muted);cursor:pointer;padding:8px 10px;border-radius:var(--r-md);border:1px solid var(--border);transition:var(--ease)}
+.cb-it:hover{border-color:var(--gold);color:var(--text)}.cb-it input{accent-color:var(--gold);width:14px;height:14px}
+.pend-notice{background:var(--orange-bg);border:1px solid rgba(245,158,11,.25);border-radius:var(--r-lg);padding:16px 20px;display:flex;gap:12px;align-items:flex-start;margin-bottom:var(--sp-lg)}
+.info-sidebar{position:sticky;top:calc(var(--header-h) + 16px)}
+.info-box{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);padding:clamp(18px,3vw,24px);margin-bottom:16px}
+.info-box h4{font-size:var(--t-md);font-weight:700;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.info-box p,.info-box li{font-size:var(--t-sm);color:var(--text-muted);line-height:1.7}
+.info-box ul{padding-left:16px;list-style:disc}.info-box ul li{margin-bottom:4px}
+.steps-list{display:flex;flex-direction:column;gap:12px}
+.step-it{display:flex;align-items:flex-start;gap:12px}
+.step-num{width:28px;height:28px;background:var(--gold-glow);border:1px solid rgba(201,169,110,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--gold);flex-shrink:0;font-family:var(--font-ui)}
+.step-txt{font-size:var(--t-sm);color:var(--text-muted);line-height:1.5;padding-top:3px}
+.step-txt strong{color:var(--text);display:block;margin-bottom:2px}
+@media(max-width:900px){.pub-layout{grid-template-columns:1fr}.info-sidebar{position:static}}
+@media(max-width:600px){.pr2,.pr3{grid-template-columns:1fr}.cb-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+<div class="pub-hero">
+  <h1 style="font-family:var(--font-display);font-size:var(--t-4xl);color:var(--white);margin-bottom:8px">📝 Publier un bien</h1>
+  <p style="color:var(--text-muted);font-size:var(--t-lg);max-width:500px;margin:0 auto">Remplissez le formulaire. Votre annonce sera examinée avant publication.</p>
+</div>
+<main style="padding:var(--sp-xl) 0 var(--sp-3xl)">
+  <div class="container">
+    <div class="pend-notice anim">
+      <span style="font-size:22px;flex-shrink:0">⏳</span>
+      <div><p><strong style="color:var(--orange)">Processus de validation :</strong> Après soumission, votre annonce est examinée par notre équipe (24-48h). Vous serez notifié par email lors de la validation ou du refus.</p></div>
+    </div>
+    <div class="pub-layout">
+      <div>
+        <div class="pub-card anim">
+          <div class="pub-card-title">🏷 Type d'annonce</div>
+          <div class="pr2">
+            <div class="pg"><label class="pl">Transaction *</label>
+              <select class="pi" id="pTx" onchange="switchTx()" required>
+                <option value="">Choisir…</option><option value="rent">Location</option><option value="sale">Vente</option>
+              </select>
+            </div>
+            <div class="pg"><label class="pl">Type de bien *</label>
+              <select class="pi" id="pType" required>
+                <option value="">Choisir…</option>
+                <option>Appartement</option><option>Maison</option><option>Studio</option>
+                <option>Villa</option><option>Loft</option><option>Chambre coloc</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="pub-card anim">
+          <div class="pub-card-title">📋 Informations générales</div>
+          <div class="pg"><label class="pl">Titre de l'annonce * <span id="pTitleCount" style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--text-faint)">0/120</span></label>
+            <input class="pi" type="text" id="pTitle" placeholder="Ex: Appartement lumineux T3 avec balcon — Paris 16e" maxlength="120" required oninput="document.getElementById('pTitleCount').textContent=this.value.length+'/120'">
+          </div>
+          <div class="pg"><label class="pl">Description *</label>
+            <textarea class="pi" id="pDesc" rows="6" placeholder="Décrivez votre bien en détail : emplacement, agencement, équipements, état général…" required></textarea>
+          </div>
+        </div>
+        <div class="pub-card anim">
+          <div class="pub-card-title">📍 Localisation</div>
+          <div class="pr2">
+            <div class="pg"><label class="pl">Adresse *</label><input class="pi" id="pAddr" placeholder="Numéro et nom de rue" required></div>
+            <div class="pg"><label class="pl">Complément</label><input class="pi" id="pAddr2" placeholder="Bâtiment, étage…"></div>
+          </div>
+          <div class="pr3">
+            <div class="pg"><label class="pl">Code postal *</label><input class="pi" id="pZip" placeholder="75001" maxlength="10" required></div>
+            <div class="pg"><label class="pl">Ville *</label><input class="pi" id="pCity" placeholder="Paris" required></div>
+            <div class="pg"><label class="pl">Quartier</label><input class="pi" id="pNeigh" placeholder="Marais…"></div>
+          </div>
+        </div>
+        <div class="pub-card anim">
+          <div class="pub-card-title">📐 Caractéristiques</div>
+          <div class="pr3">
+            <div class="pg"><label class="pl">Surface (m²) *</label><input class="pi" type="number" id="pSurf" placeholder="75" min="1" required></div>
+            <div class="pg"><label class="pl">Pièces</label><input class="pi" type="number" id="pRooms" placeholder="3" min="1"></div>
+            <div class="pg"><label class="pl">Chambres</label><input class="pi" type="number" id="pBeds" placeholder="2" min="0"></div>
+          </div>
+          <div class="pr3">
+            <div class="pg"><label class="pl">Salle de bain</label><input class="pi" type="number" id="pBaths" placeholder="1" min="0"></div>
+            <div class="pg"><label class="pl">Étage (0=RDC)</label><input class="pi" type="number" id="pFloor" placeholder="0" min="0"></div>
+            <div class="pg"><label class="pl">Classe énergie</label>
+              <select class="pi" id="pEnergy"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select>
+            </div>
+          </div>
+          <div style="display:flex;gap:20px;flex-wrap:wrap;margin-top:8px">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:var(--t-sm);color:var(--text-muted)"><input type="checkbox" id="pFurnished" style="accent-color:var(--gold);width:15px;height:15px"> Meublé</label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:var(--t-sm);color:var(--text-muted)"><input type="checkbox" id="pPets" style="accent-color:var(--gold);width:15px;height:15px"> Animaux acceptés</label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:var(--t-sm);color:var(--text-muted)"><input type="checkbox" id="pParking" style="accent-color:var(--gold);width:15px;height:15px"> Parking</label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:var(--t-sm);color:var(--text-muted)"><input type="checkbox" id="pTerrace" style="accent-color:var(--gold);width:15px;height:15px"> Terrasse</label>
+          </div>
+        </div>
+        <div class="pub-card anim">
+          <div class="pub-card-title">💶 Prix</div>
+          <div id="rentFields">
+            <div class="pr2">
+              <div class="pg"><label class="pl">Loyer HC (€/mois) *</label><input class="pi" type="number" id="pRent" placeholder="1 200" min="0"></div>
+              <div class="pg"><label class="pl">Charges (€/mois)</label><input class="pi" type="number" id="pCharges" placeholder="150" min="0"></div>
+            </div>
+            <div class="pg"><label class="pl">Dépôt de garantie (€)</label><input class="pi" type="number" id="pDeposit" placeholder="2 400" min="0"></div>
+          </div>
+          <div id="saleFields" style="display:none">
+            <div class="pr2">
+              <div class="pg"><label class="pl">Prix de vente (€) *</label><input class="pi" type="number" id="pSale" placeholder="350 000" min="0"></div>
+              <div class="pg"><label class="pl">Taxe foncière (€/an)</label><input class="pi" type="number" id="pTax" placeholder="1 200" min="0"></div>
+            </div>
+          </div>
+        </div>
+        <div class="pub-card anim">
+          <div class="pub-card-title">✅ Équipements</div>
+          <div class="cb-grid" id="amenGrid"></div>
+        </div>
+        <div class="alert" id="pubAlert" style="display:none;margin-bottom:16px"></div>
+        <div style="display:flex;gap:14px;flex-wrap:wrap" class="anim">
+          <button class="btn-p btn-lg" id="pubBtn" onclick="submitPub()"><span class="btn-txt">📤 Soumettre pour validation</span><span class="btn-ldr" style="display:none">⏳</span></button>
+          <button class="btn-s btn-lg" onclick="Toast.show('💾 Brouillon sauvegardé.','info')">💾 Sauvegarder brouillon</button>
+        </div>
+        <p style="font-size:var(--t-xs);color:var(--text-faint);margin-top:10px">Votre annonce sera en attente de validation (24-48h). Notification par email.</p>
+      </div>
+      <div class="info-sidebar">
+        <div class="info-box anim">
+          <h4>📋 Processus</h4>
+          <div class="steps-list">
+            <div class="step-it"><div class="step-num">1</div><div class="step-txt"><strong>Soumission</strong>Votre annonce est envoyée à notre équipe.</div></div>
+            <div class="step-it"><div class="step-num">2</div><div class="step-txt"><strong>Examen (24-48h)</strong>Notre équipe vérifie et peut modifier votre annonce.</div></div>
+            <div class="step-it"><div class="step-num">3</div><div class="step-txt"><strong>Notification email</strong>Acceptation ou refus avec motif.</div></div>
+            <div class="step-it"><div class="step-num">4</div><div class="step-txt"><strong>Publication</strong>L'annonce apparaît sur le site si validée.</div></div>
+          </div>
+        </div>
+        <div class="info-box anim">
+          <h4>💡 Conseils</h4>
+          <ul>
+            <li>Titre clair et accrocheur</li>
+            <li>Description détaillée (min. 200 mots)</li>
+            <li>Prix cohérent avec le marché</li>
+            <li>Toutes les caractéristiques renseignées</li>
+          </ul>
+        </div>
+        <div class="info-box anim">
+          <h4>⚖️ Règles</h4>
+          <p>Les annonces mensongères ou les prix abusifs seront refusés. Consultez nos <a href="legal/cgu.html" style="color:var(--gold)">CGU</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo" style="margin-bottom:var(--sp-md)">
+          <svg width="38" height="38" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="32" fill="#0e0e1c"/><circle cx="32" cy="32" r="29" fill="none" stroke="#c9a96e" stroke-width="1" stroke-opacity=".4"/><path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round"/><circle cx="32" cy="25" r="4" fill="#c9a96e"/></svg>
+          <div class="logo-texts"><span class="logo-name" style="font-size:18px">Immo<span>Prestige</span></span></div>
+        </a>
+        <p>Votre partenaire immobilier digital premium. Location, vente et colocation partout en France depuis 2012.</p>
+        <div class="footer-socials">
+          <a href="#" title="LinkedIn">💼</a>
+          <a href="#" title="Twitter">🐦</a>
+          <a href="#" title="Instagram">📸</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Biens</h4>
+        <ul>
+          <li><a href="../pages/location.html">🔑 À louer</a></li>
+          <li><a href="../pages/vente.html">💰 À vendre</a></li>
+          <li><a href="../pages/properties.html?type=colocation">👥 Colocations</a></li>
+          <li><a href="../pages/biens.html">🏠 Tous les biens</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Mon espace</h4>
+        <ul>
+          <li><a href="../pages/login.html">🚪 Connexion</a></li>
+          <li><a href="../pages/register.html">✨ Inscription</a></li>
+          <li><a href="../pages/dashboard.html">📊 Dashboard</a></li>
+          <li><a href="../pages/publish-property.html">📝 Publier un bien</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Informations</h4>
+        <ul>
+          <li><a href="../pages/a-propos.html">ℹ️ À propos</a></li>
+          <li><a href="../pages/contact.html">📞 Contact</a></li>
+          <li><a href="../pages/legal/mentions-legales.html">⚖️ Mentions légales</a></li>
+          <li><a href="../pages/legal/confidentialite.html">🔒 Confidentialité</a></li>
+          <li><a href="../pages/legal/cgu.html">📋 CGU</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 ImmoPrestige SAS — Tous droits réservés</p>
+      <div class="footer-bottom-links">
+        <a href="../pages/legal/mentions-legales.html">Mentions légales</a>
+        <a href="../pages/legal/confidentialite.html">Confidentialité</a>
+        <a href="../pages/legal/cgu.html">CGU</a>
+      </div>
+    </div>
+  </div>
+</footer>  <script src="../assets/js/utils.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/loader.js"></script>
+  
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  if (!Auth.requireAuth()) return;
+  Auth.init();
+
+  // Toggle rent/sale fields
+  function updateFields() {
+    const tx = document.getElementById('pTx').value;
+    const rentF = document.getElementById('rentFields');
+    const saleF = document.getElementById('saleFields');
+    if (rentF) rentF.style.display = (tx==='rent'||tx==='colocation') ? 'grid' : 'none';
+    if (saleF) saleF.style.display = tx==='sale' ? 'grid' : 'none';
+  }
+  document.getElementById('pTx')?.addEventListener('change', updateFields);
+  updateFields();
+
+  // Compteur titre
+  document.getElementById('pTitle')?.addEventListener('input', e => {
+    const cnt = document.getElementById('pTitleCount');
+    if (cnt) cnt.textContent = e.target.value.length + '/100';
+  });
+
+  // Upload images
+  let uploadedImages = [];
+  const imgInput = document.createElement('input');
+  imgInput.type = 'file'; imgInput.multiple = true; imgInput.accept = 'image/*';
+  const imgPreview = document.getElementById('amenGrid');
+
+  // Équipements checkboxes
+  const AMENITIES = ['Ascenseur','Interphone','Digicode','Cave','Parking','Balcon','Terrasse','Jardin','Piscine','Gardien','Meublé','Cuisine équipée','Lave-vaisselle','Lave-linge','Fibre optique','WiFi','Alarme','Climatisation','Double vitrage','Parquet','Domotique'];
+  const amenGrid = document.getElementById('amenGrid');
+  if (amenGrid) {
+    amenGrid.innerHTML = AMENITIES.map(a => `
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.06);background:#0a0a1e;transition:.15s;font-size:13px;color:#9898b8" onmouseover="this.style.borderColor='rgba(212,175,55,.3)'" onmouseout="this.style.borderColor='rgba(255,255,255,.06)'">
+        <input type="checkbox" value="${a}" style="accent-color:#d4af37"> ${a}
+      </label>`).join('');
+  }
+
+  // Soumission
+  document.getElementById('pubBtn')?.addEventListener('click', async () => {
+    const alert = document.getElementById('pubAlert');
+    const btn   = document.getElementById('pubBtn');
+    const required = [
+      { id:'pTx',    label:'Type de transaction' },
+      { id:'pType',  label:'Type de bien' },
+      { id:'pTitle', label:'Titre' },
+      { id:'pAddr',  label:'Adresse' },
+      { id:'pCity',  label:'Ville' },
+    ];
+    for (const f of required) {
+      if (!document.getElementById(f.id)?.value?.trim()) {
+        if (alert) { alert.style.display='block'; alert.textContent='Champ requis manquant: '+f.label; }
+        Toast.show('Champ requis: ' + f.label, 'error'); return;
+      }
+    }
+    const amenities = [...document.querySelectorAll('#amenGrid input:checked')].map(cb => cb.value);
+    const tx = document.getElementById('pTx').value;
+    const body = {
+      transaction_type: tx,
+      property_type:    document.getElementById('pType').value,
+      title:            document.getElementById('pTitle').value.trim(),
+      description:      document.getElementById('pDesc')?.value?.trim(),
+      address:          document.getElementById('pAddr').value.trim(),
+      address_complement: document.getElementById('pAddr2')?.value?.trim(),
+      postal_code:      document.getElementById('pZip')?.value,
+      city:             document.getElementById('pCity').value.trim(),
+      neighborhood:     document.getElementById('pNeigh')?.value?.trim(),
+      surface:          document.getElementById('pSurf')?.value   ? +document.getElementById('pSurf').value   : null,
+      rooms:            document.getElementById('pRooms')?.value  ? +document.getElementById('pRooms').value  : null,
+      bedrooms:         document.getElementById('pBeds')?.value   ? +document.getElementById('pBeds').value   : null,
+      bathrooms:        document.getElementById('pBaths')?.value  ? +document.getElementById('pBaths').value  : null,
+      floor:            document.getElementById('pFloor')?.value  ? +document.getElementById('pFloor').value  : null,
+      energy_class:     document.getElementById('pEnergy')?.value,
+      furnished:        document.getElementById('pFurnished')?.checked,
+      pets_allowed:     document.getElementById('pPets')?.checked,
+      parking_spaces:   document.getElementById('pParking')?.value ? +document.getElementById('pParking').value : 0,
+      amenities,
+    };
+    if (tx === 'rent' || tx === 'colocation') {
+      body.rent_price = document.getElementById('pRent')?.value   ? +document.getElementById('pRent').value   : null;
+      body.charges    = document.getElementById('pCharges')?.value ? +document.getElementById('pCharges').value : null;
+      body.deposit    = document.getElementById('pDeposit')?.value ? +document.getElementById('pDeposit').value : null;
+    } else {
+      body.sale_price  = document.getElementById('pSale')?.value   ? +document.getElementById('pSale').value   : null;
+      body.property_tax= document.getElementById('pTax')?.value    ? +document.getElementById('pTax').value    : null;
+    }
+
+    Utils.btnLoad(btn, true);
+    if (alert) alert.style.display = 'none';
+    const r = await API.properties.create(body);
+    Utils.btnLoad(btn, false);
+
+    if (r.success) {
+      Toast.show('Bien soumis avec succès ! Il sera publié après validation par notre équipe.', 'success', 6000);
+      if (alert) { alert.style.background='rgba(34,197,94,.1)'; alert.style.color='#22c55e'; alert.style.borderColor='rgba(34,197,94,.2)'; alert.style.display='block'; alert.textContent='✅ Bien soumis ! En attente de validation.'; }
+      btn.disabled = true; btn.textContent = '✅ Bien soumis';
+    } else {
+      if (alert) { alert.style.display='block'; alert.textContent='Erreur: ' + (r.message||'Veuillez réessayer.'); }
+      Toast.show(r.message || 'Erreur lors de la soumission.', 'error');
+    }
+  });
+});
+</script>
+</body></html>

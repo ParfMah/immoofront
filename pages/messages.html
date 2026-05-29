@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messagerie — ImmoPrestige</title>
+  
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+  
+</head>
+<body><div id="page-loader">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:16px">
+    <svg class="loader-logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="52" height="52">
+      <circle cx="32" cy="32" r="32" fill="#0e0e1c"/>
+      <circle cx="32" cy="32" r="29" fill="none" stroke="#c9a96e" stroke-width="1" stroke-opacity=".5"/>
+      <path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="32" cy="25" r="4" fill="#c9a96e"/>
+    </svg>
+    <div class="loader-name">ImmoPrestige</div>
+    <div class="loader-ring"></div>
+  </div>
+</div><nav class="mobile-nav" id="mobileNav">
+  <a href="../index.html" class="mobile-nav-link">Accueil</a>
+  <a href="../pages/biens.html" class="mobile-nav-link">Biens</a>
+  <a href="../pages/location.html" class="mobile-nav-link">Locations</a>
+  <a href="../pages/vente.html" class="mobile-nav-link">Ventes</a>
+  <a href="../pages/a-propos.html" class="mobile-nav-link">À propos</a>
+  <a href="../pages/contact.html" class="mobile-nav-link">Contact</a>
+  <div class="mobile-nav-divider"></div>
+  <div class="mobile-nav-actions">
+    <a href="../pages/login.html" class="btn-s">Connexion</a>
+    <a href="../pages/register.html" class="btn-p">S'inscrire</a>
+  </div>
+</nav><header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="../index.html" class="logo">
+      <svg class="logo-circle" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="32" r="32" fill="url(#lgBg)"/>
+  <circle cx="32" cy="32" r="29" fill="none" stroke="url(#lgRing)" stroke-width="1.2"/>
+  <path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="32" cy="25" r="4" fill="#c9a96e"/>
+  <rect x="27" y="38" width="10" height="13" rx="2" fill="#c9a96e" opacity=".5"/>
+  <defs>
+    <radialGradient id="lgBg" cx="50%" cy="30%" r="70%"><stop offset="0%" stop-color="#1a1a32"/><stop offset="100%" stop-color="#07070f"/></radialGradient>
+    <linearGradient id="lgRing" x1="0" y1="0" x2="64" y2="64"><stop offset="0%" stop-color="#e2c896" stop-opacity=".6"/><stop offset="100%" stop-color="#a07840" stop-opacity=".2"/></linearGradient>
+  </defs>
+</svg>
+      <div class="logo-texts">
+        <span class="logo-name">Immo<span>Prestige</span></span>
+        <span class="logo-tag">Immobilier Premium</span>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="../index.html" class="nav-a">Accueil</a>
+      <a href="../pages/a-propos.html" class="nav-a">À propos</a>
+      <a href="../pages/contact.html" class="nav-a">Contact</a>
+      <div class="nav-drop">
+        <div class="nav-drop-trigger nav-a">Biens <span class="chevron">▾</span></div>
+        <div class="nav-drop-menu">
+          <a href="../pages/biens.html"    class="nav-drop-item">🏠 Tous les biens</a>
+          <a href="../pages/location.html" class="nav-drop-item">🔑 À louer</a>
+          <a href="../pages/vente.html"    class="nav-drop-item">💰 À vendre</a>
+          <a href="../pages/properties.html?type=colocation" class="nav-drop-item">👥 Colocations</a>
+        </div>
+      </div>
+    </nav>
+    <div class="header-actions" id="guestMenuWrap">
+      <a href="../pages/login.html"    class="btn-s btn-sm">Connexion</a>
+      <a href="../pages/register.html" class="btn-p btn-sm">S'inscrire</a>
+    </div>
+    <div class="header-actions" id="userMenuWrap" style="display:none">
+      <div class="user-menu">
+        <button class="user-menu__btn" id="userMenuBtn">
+          <div class="user-avatar" id="userAvatar">U</div>
+          <span id="userName"></span> <span>▾</span>
+        </button>
+        <div class="user-menu__drop" id="userMenuDrop">
+          <a href="../pages/dashboard.html"  class="menu-item">📊 Dashboard</a>
+          <a href="../pages/profile.html"    class="menu-item">👤 Profil</a>
+          <a href="../pages/messages.html"   class="menu-item">💬 Messages</a>
+          <div class="menu-divider"></div>
+          <button class="menu-item danger" data-action="logout">🚪 Déconnexion</button>
+        </div>
+      </div>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span class="ham-line"></span>
+      <span class="ham-line"></span>
+      <span class="ham-line"></span>
+    </button>
+  </div>
+</header>
+<main class="dash-page">
+<div class="container">
+  <div class="dash-header">
+    <div><div class="dash-title">💬 Messagerie</div><p class="dash-sub">Vos échanges avec notre équipe</p></div>
+    <a href="dashboard.html" class="btn-s">← Dashboard</a>
+  </div>
+  <div style="display:grid;grid-template-columns:320px 1fr;gap:0;height:calc(100vh - 260px);min-height:400px;background:#0e0e24;border:1px solid rgba(255,255,255,.06);border-radius:20px;overflow:hidden" class="msg-layout">
+    <div style="border-right:1px solid rgba(255,255,255,.06);overflow-y:auto">
+      <div style="padding:16px;border-bottom:1px solid rgba(255,255,255,.06)"><p style="font-weight:700;color:#eeeef5;font-size:14px">Conversations</p></div>
+      <div id="convList"></div>
+    </div>
+    <div style="display:flex;flex-direction:column" id="msgPanel">
+      <div id="msgEmpty" style="flex:1;display:flex;align-items:center;justify-content:center;color:#9898b8;text-align:center">
+        <div><p style="font-size:48px;margin-bottom:12px">💬</p><p>Sélectionnez une conversation</p></div>
+      </div>
+      <div id="msgActive" style="display:none;flex-direction:column;height:100%">
+        <div id="msgHeader" style="padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:12px"></div>
+        <div id="msgList" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px"></div>
+        <div style="padding:16px;border-top:1px solid rgba(255,255,255,.06);display:flex;gap:10px">
+          <input id="msgInput" class="form-input" placeholder="Votre message…" style="flex:1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg()}">
+          <button onclick="sendMsg()" class="btn-p" style="flex-shrink:0;padding:10px 20px">Envoyer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo" style="margin-bottom:var(--sp-md)">
+          <svg width="38" height="38" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="32" fill="#0e0e1c"/><circle cx="32" cy="32" r="29" fill="none" stroke="#c9a96e" stroke-width="1" stroke-opacity=".4"/><path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round"/><circle cx="32" cy="25" r="4" fill="#c9a96e"/></svg>
+          <div class="logo-texts"><span class="logo-name" style="font-size:18px">Immo<span>Prestige</span></span></div>
+        </a>
+        <p>Votre partenaire immobilier digital premium. Location, vente et colocation partout en France depuis 2012.</p>
+        <div class="footer-socials">
+          <a href="#" title="LinkedIn">💼</a>
+          <a href="#" title="Twitter">🐦</a>
+          <a href="#" title="Instagram">📸</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Biens</h4>
+        <ul>
+          <li><a href="../pages/location.html">🔑 À louer</a></li>
+          <li><a href="../pages/vente.html">💰 À vendre</a></li>
+          <li><a href="../pages/properties.html?type=colocation">👥 Colocations</a></li>
+          <li><a href="../pages/biens.html">🏠 Tous les biens</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Mon espace</h4>
+        <ul>
+          <li><a href="../pages/login.html">🚪 Connexion</a></li>
+          <li><a href="../pages/register.html">✨ Inscription</a></li>
+          <li><a href="../pages/dashboard.html">📊 Dashboard</a></li>
+          <li><a href="../pages/publish-property.html">📝 Publier un bien</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Informations</h4>
+        <ul>
+          <li><a href="../pages/a-propos.html">ℹ️ À propos</a></li>
+          <li><a href="../pages/contact.html">📞 Contact</a></li>
+          <li><a href="../pages/legal/mentions-legales.html">⚖️ Mentions légales</a></li>
+          <li><a href="../pages/legal/confidentialite.html">🔒 Confidentialité</a></li>
+          <li><a href="../pages/legal/cgu.html">📋 CGU</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 ImmoPrestige SAS — Tous droits réservés</p>
+      <div class="footer-bottom-links">
+        <a href="../pages/legal/mentions-legales.html">Mentions légales</a>
+        <a href="../pages/legal/confidentialite.html">Confidentialité</a>
+        <a href="../pages/legal/cgu.html">CGU</a>
+      </div>
+    </div>
+  </div>
+</footer>  <script src="../assets/js/utils.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/loader.js"></script>
+  
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  if (!Auth.requireAuth()) return;
+  Auth.init();
+  let activeConvId = null;
+  const me = Auth.getUser();
+
+  async function loadConversations() {
+    const r = await API.messages.conversations();
+    const convListEl = document.getElementById('convList');
+    if (!r.success || !r.data?.length) {
+      convListEl.innerHTML = '<p style="color:#9898b8;font-size:13px;padding:16px;text-align:center">Aucune conversation.</p>';
+      return;
+    }
+    convListEl.innerHTML = r.data.map(c => {
+      const other = c.participants?.find(p => p._id !== me?.id) || {};
+      const last  = c.lastMessage;
+      const unread= c.unreadCount || 0;
+      return `<div onclick="openConv('${c._id}')" style="padding:14px 16px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.04);transition:.15s;${activeConvId===c._id?'background:rgba(212,175,55,.08)':''}" onmouseover="this.style.background='rgba(255,255,255,.04)'" onmouseout="this.style.background='${activeConvId===c._id?'rgba(212,175,55,.08)':'transparent'}'">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#c9a96e,#a07840);display:flex;align-items:center;justify-content:center;font-weight:700;color:#07070f;font-size:14px;flex-shrink:0">${(other.firstName||'?')[0]?.toUpperCase()}</div>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <p style="color:#eeeef5;font-size:14px;font-weight:${unread?700:400}">${other.firstName||''} ${other.lastName||''}</p>
+              ${unread ? `<span style="background:#d4af37;color:#07070f;font-size:10px;font-weight:700;padding:2px 6px;border-radius:50px">${unread}</span>` : ''}
+            </div>
+            <p style="color:#9898b8;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${last?.content?.substring(0,40)||'…'}</p>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  window.openConv = async (convId) => {
+    activeConvId = convId;
+    document.getElementById('msgEmpty').style.display = 'none';
+    const msgActive = document.getElementById('msgActive');
+    msgActive.style.display = 'flex';
+    document.getElementById('msgList').innerHTML = '<p style="color:#9898b8;text-align:center;padding:20px">Chargement…</p>';
+
+    const [convR, msgsR] = await Promise.all([
+      API.messages.conversations(),
+      API.messages.messages(convId),
+    ]);
+    await API.messages.markRead(convId);
+
+    const conv  = convR.data?.find(c => c._id === convId);
+    const other = conv?.participants?.find(p => p._id !== me?.id) || {};
+    const hdr   = document.getElementById('msgHeader');
+    if (hdr) hdr.innerHTML = `<div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#c9a96e,#a07840);display:flex;align-items:center;justify-content:center;font-weight:700;color:#07070f">${(other.firstName||'?')[0]?.toUpperCase()}</div><div><p style="color:#eeeef5;font-weight:700;font-size:14px">${other.firstName||''} ${other.lastName||''}</p><p style="color:#9898b8;font-size:12px">${other.role||''}</p></div>`;
+
+    renderMessages(msgsR.data || []);
+    loadConversations();
+  };
+
+  function renderMessages(msgs) {
+    const listEl = document.getElementById('msgList');
+    if (!msgs.length) { listEl.innerHTML = '<p style="color:#9898b8;text-align:center;font-size:13px">Aucun message. Commencez la conversation !</p>'; return; }
+    listEl.innerHTML = msgs.map(m => {
+      const isMe = m.senderId?._id === me?.id || m.senderId === me?.id;
+      return `<div style="display:flex;justify-content:${isMe?'flex-end':'flex-start'}">
+        <div style="max-width:70%;padding:10px 14px;border-radius:${isMe?'16px 16px 4px 16px':'16px 16px 16px 4px'};background:${isMe?'linear-gradient(135deg,#c9a96e,#a07840)':'rgba(255,255,255,.06)'};color:${isMe?'#07070f':'#eeeef5'}">
+          <p style="font-size:14px;line-height:1.5">${m.content}</p>
+          <p style="font-size:10px;opacity:.6;margin-top:4px;text-align:right">${Utils.relativeDate(m.createdAt)}</p>
+        </div>
+      </div>`;
+    }).join('');
+    listEl.scrollTop = listEl.scrollHeight;
+  }
+
+  window.sendMsg = async () => {
+    if (!activeConvId) return;
+    const inp = document.getElementById('msgInput');
+    const content = inp.value.trim();
+    if (!content) return;
+    inp.value = '';
+    const r = await API.messages.send(activeConvId, { content });
+    if (r.success) openConv(activeConvId);
+    else Toast.show(r.message || 'Erreur envoi', 'error');
+  };
+
+  loadConversations();
+});
+</script>
+</body></html>

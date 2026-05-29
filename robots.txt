@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /
+Allow: /pages/biens.html
+Allow: /pages/location.html
+Allow: /pages/vente.html
+Allow: /pages/properties.html
+Allow: /pages/property-detail.html
+Allow: /pages/login.html
+Allow: /pages/register.html
+Allow: /pages/contact.html
+Allow: /pages/a-propos.html
+Disallow: /pages/admin/
+Disallow: /pages/dashboard.html
+Disallow: /pages/profile.html
+Disallow: /pages/my-*
+Sitemap: https://immo-prestige.com/sitemap.xml

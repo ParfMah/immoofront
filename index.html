@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accueil — ImmoPrestige</title>
+  
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body><div id="page-loader">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:16px">
+    <svg class="loader-logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="52" height="52">
+      <circle cx="32" cy="32" r="32" fill="#0e0e1c"/>
+      <circle cx="32" cy="32" r="29" fill="none" stroke="#c9a96e" stroke-width="1" stroke-opacity=".5"/>
+      <path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="32" cy="25" r="4" fill="#c9a96e"/>
+    </svg>
+    <div class="loader-name">ImmoPrestige</div>
+    <div class="loader-ring"></div>
+  </div>
+</div><nav class="mobile-nav" id="mobileNav">
+  <a href="index.html" class="mobile-nav-link active">Accueil</a>
+  <a href="pages/biens.html" class="mobile-nav-link">Biens</a>
+  <a href="pages/location.html" class="mobile-nav-link">Locations</a>
+  <a href="pages/vente.html" class="mobile-nav-link">Ventes</a>
+  <a href="pages/a-propos.html" class="mobile-nav-link">À propos</a>
+  <a href="pages/contact.html" class="mobile-nav-link">Contact</a>
+  <div class="mobile-nav-divider"></div>
+  <div class="mobile-nav-actions">
+    <a href="pages/login.html" class="btn-s">Connexion</a>
+    <a href="pages/register.html" class="btn-p">S'inscrire</a>
+  </div>
+</nav><header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <svg class="logo-circle" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="32" r="32" fill="url(#lgBg)"/>
+  <circle cx="32" cy="32" r="29" fill="none" stroke="url(#lgRing)" stroke-width="1.2"/>
+  <path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="32" cy="25" r="4" fill="#c9a96e"/>
+  <rect x="27" y="38" width="10" height="13" rx="2" fill="#c9a96e" opacity=".5"/>
+  <defs>
+    <radialGradient id="lgBg" cx="50%" cy="30%" r="70%"><stop offset="0%" stop-color="#1a1a32"/><stop offset="100%" stop-color="#07070f"/></radialGradient>
+    <linearGradient id="lgRing" x1="0" y1="0" x2="64" y2="64"><stop offset="0%" stop-color="#e2c896" stop-opacity=".6"/><stop offset="100%" stop-color="#a07840" stop-opacity=".2"/></linearGradient>
+  </defs>
+</svg>
+      <div class="logo-texts">
+        <span class="logo-name">Immo<span>Prestige</span></span>
+        <span class="logo-tag">Immobilier Premium</span>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" class="nav-a active">Accueil</a>
+      <a href="pages/a-propos.html" class="nav-a">À propos</a>
+      <a href="pages/contact.html" class="nav-a">Contact</a>
+      <div class="nav-drop">
+        <div class="nav-drop-trigger nav-a">Biens <span class="chevron">▾</span></div>
+        <div class="nav-drop-menu">
+          <a href="pages/biens.html"    class="nav-drop-item">🏠 Tous les biens</a>
+          <a href="pages/location.html" class="nav-drop-item">🔑 À louer</a>
+          <a href="pages/vente.html"    class="nav-drop-item">💰 À vendre</a>
+          <a href="pages/properties.html?type=colocation" class="nav-drop-item">👥 Colocations</a>
+        </div>
+      </div>
+    </nav>
+    <div class="header-actions" id="guestMenuWrap">
+      <a href="pages/login.html"    class="btn-s btn-sm">Connexion</a>
+      <a href="pages/register.html" class="btn-p btn-sm">S'inscrire</a>
+    </div>
+    <div class="header-actions" id="userMenuWrap" style="display:none">
+      <div class="user-menu">
+        <button class="user-menu__btn" id="userMenuBtn">
+          <div class="user-avatar" id="userAvatar">U</div>
+          <span id="userName"></span> <span>▾</span>
+        </button>
+        <div class="user-menu__drop" id="userMenuDrop">
+          <a href="pages/dashboard.html"  class="menu-item">📊 Dashboard</a>
+          <a href="pages/profile.html"    class="menu-item">👤 Profil</a>
+          <a href="pages/messages.html"   class="menu-item">💬 Messages</a>
+          <div class="menu-divider"></div>
+          <button class="menu-item danger" data-action="logout">🚪 Déconnexion</button>
+        </div>
+      </div>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span class="ham-line"></span>
+      <span class="ham-line"></span>
+      <span class="ham-line"></span>
+    </button>
+  </div>
+</header>
+<section class="hero bg-overlay" style="--bg-img:url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1400&q=55')">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">🏆 Plateforme immobilière premium</div>
+    <h1 class="hero-title">Trouvez votre<span class="hero-accent">bien idéal</span></h1>
+    <p class="hero-sub">Location, vente, colocation — Des centaines de biens d'exception partout en France</p>
+    <div class="hero-search">
+      <div class="h-tabs">
+        <button class="h-tab active" data-type="">Tous</button>
+        <button class="h-tab" data-type="rent">Location</button>
+        <button class="h-tab" data-type="sale">Vente</button>
+        <button class="h-tab" data-type="colocation">Colocation</button>
+      </div>
+      <div class="h-inputs">
+        <div class="h-field"><span class="h-field-icon">📍</span><input type="text" id="hCity" placeholder="Ville, quartier…"></div>
+        <div class="h-field"><span class="h-field-icon">🏠</span>
+          <select id="hType"><option value="">Type de bien</option><option value="apartment">Appartement</option><option value="house">Maison</option><option value="studio">Studio</option><option value="villa">Villa</option></select>
+        </div>
+        <div class="h-field"><span class="h-field-icon">💶</span><input type="number" id="hBudget" placeholder="Budget max (€)"></div>
+        <button class="h-search-btn" onclick="goSearch()">🔍 Rechercher</button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="h-stat-num">1 250+</span><span>Biens</span></div>
+      <div class="hero-stat"><span class="h-stat-num">45</span><span>Villes</span></div>
+      <div class="hero-stat"><span class="h-stat-num">8 500+</span><span>Clients</span></div>
+      <div class="hero-stat"><span class="h-stat-num">12 ans</span><span>Expérience</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cats-section bg-overlay" style="--bg-img:url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200&q=40')">
+  <div class="container">
+    <div class="section-header anim"><span class="eyebrow">Explorez</span><h2>Toutes les catégories</h2></div>
+    <div class="cats-grid">
+      <a href="pages/properties.html?type=rent&property_type=apartment" class="cat-card anim"><div class="cat-icon">🏙</div><div class="cat-content"><h3>Appartements à louer</h3><p>Studios, T1, T2, T3 et plus</p></div><span class="cat-arrow">→</span></a>
+      <a href="pages/properties.html?type=sale&property_type=apartment" class="cat-card anim"><div class="cat-icon">🏢</div><div class="cat-content"><h3>Appartements à vendre</h3><p>Investissement ou résidence principale</p></div><span class="cat-arrow">→</span></a>
+      <a href="pages/properties.html?type=rent&property_type=house"     class="cat-card anim"><div class="cat-icon">🏡</div><div class="cat-content"><h3>Maisons à louer</h3><p>Avec jardin, garage, terrain</p></div><span class="cat-arrow">→</span></a>
+      <a href="pages/properties.html?type=sale&property_type=house"     class="cat-card anim"><div class="cat-icon">🏠</div><div class="cat-content"><h3>Maisons à vendre</h3><p>Villa, pavillon, maison de caractère</p></div><span class="cat-arrow">→</span></a>
+      <a href="pages/properties.html?type=colocation"                   class="cat-card anim"><div class="cat-icon">👥</div><div class="cat-content"><h3>Colocations</h3><p>Chambres et appartements partagés</p></div><span class="cat-arrow">→</span></a>
+      <a href="pages/biens.html"                                         class="cat-card premium anim"><div class="cat-icon">⭐</div><div class="cat-content"><h3>Biens premium</h3><p>Sélection haut de gamme exclusive</p></div><span class="cat-arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="featured-section">
+  <div class="container">
+    <div class="section-header anim"><span class="eyebrow">Sélection</span><h2>Biens en vedette</h2><p>Découvrez nos biens d'exception</p></div>
+    <div class="props-grid" id="featGrid">
+      <div class="skeleton" style="height:360px;border-radius:28px"></div>
+      <div class="skeleton" style="height:360px;border-radius:28px"></div>
+      <div class="skeleton" style="height:360px;border-radius:28px"></div>
+    </div>
+    <div style="text-align:center;margin-top:var(--sp-xl)"><a href="pages/biens.html" class="btn-p btn-lg">Voir tous les biens →</a></div>
+  </div>
+</section>
+
+<section class="howto-section bg-overlay" style="--bg-img:url('https://images.unsplash.com/photo-1484101403633-562f891dc89a?w=1200&q=40')">
+  <div class="container">
+    <div class="section-header anim"><span class="eyebrow">Simple et rapide</span><h2>Comment ça marche</h2></div>
+    <div class="howto-grid">
+      <div class="howto-step anim"><div class="howto-num">01</div><div class="howto-icon">🔍</div><h3>Recherchez</h3><p>Filtres avancés pour trouver le bien parfait.</p></div>
+      <div class="howto-step anim"><div class="howto-num">02</div><div class="howto-icon">📋</div><h3>Candidatez</h3><p>Déposez votre dossier complet en ligne.</p></div>
+      <div class="howto-step anim"><div class="howto-num">03</div><div class="howto-icon">✅</div><h3>Réservez</h3><p>Bloquez votre bien avec un acompte sécurisé.</p></div>
+      <div class="howto-step anim"><div class="howto-num">04</div><div class="howto-icon">🔑</div><h3>Emménagez</h3><p>Signez en ligne et recevez vos clés.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="trust-section">
+  <div class="container">
+    <div class="trust-grid">
+      <div class="trust-content anim">
+        <span class="eyebrow">Notre engagement</span>
+        <h2>Transactions 100% sécurisées</h2>
+        <p>Toutes les transactions sont supervisées. Votre sécurité est notre priorité absolue.</p>
+        <div class="trust-feats">
+          <div class="trust-feat"><span class="trust-icon">🔒</span><div><strong>Paiements sécurisés</strong><p>Uniquement par virement bancaire officiel vérifié</p></div></div>
+          <div class="trust-feat"><span class="trust-icon">🛡</span><div><strong>Messagerie protégée</strong><p>Échanges supervisés, protection anti-fraude</p></div></div>
+          <div class="trust-feat"><span class="trust-icon">✅</span><div><strong>Biens vérifiés</strong><p>Chaque annonce contrôlée avant publication</p></div></div>
+          <div class="trust-feat"><span class="trust-icon">📄</span><div><strong>Contrats officiels</strong><p>Signature électronique légale et conforme</p></div></div>
+        </div>
+      </div>
+      <div class="trust-card-wrap anim">
+        <div class="trust-card">
+          <div class="trust-card-title"><span>🏠</span><strong>Réservation sécurisée</strong></div>
+          <div class="trust-step done">✅ Dossier validé</div>
+          <div class="trust-step done">✅ RIB officiel envoyé</div>
+          <div class="trust-step active">⏳ Paiement acompte</div>
+          <div class="trust-step">⬜ Bien réservé</div>
+          <div class="trust-step">⬜ Contrat signé</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cities-section bg-overlay" style="--bg-img:url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1200&q=40')">
+  <div class="container">
+    <div class="section-header anim"><span class="eyebrow">Partout en France</span><h2>Nos villes principales</h2></div>
+    <div class="cities-grid">
+      <a href="pages/biens.html?city=Paris"       class="city-card anim"><div class="city-name">Paris</div><div class="city-count">320+ biens</div></a>
+      <a href="pages/biens.html?city=Lyon"        class="city-card anim"><div class="city-name">Lyon</div><div class="city-count">180+ biens</div></a>
+      <a href="pages/biens.html?city=Marseille"   class="city-card anim"><div class="city-name">Marseille</div><div class="city-count">145+ biens</div></a>
+      <a href="pages/biens.html?city=Bordeaux"    class="city-card anim"><div class="city-name">Bordeaux</div><div class="city-count">98+ biens</div></a>
+      <a href="pages/biens.html?city=Toulouse"    class="city-card anim"><div class="city-name">Toulouse</div><div class="city-count">87+ biens</div></a>
+      <a href="pages/biens.html?city=Nice"        class="city-card anim"><div class="city-name">Nice</div><div class="city-count">74+ biens</div></a>
+      <a href="pages/biens.html?city=Nantes"      class="city-card anim"><div class="city-name">Nantes</div><div class="city-count">66+ biens</div></a>
+      <a href="pages/biens.html?city=Montpellier" class="city-card anim"><div class="city-name">Montpellier</div><div class="city-count">59+ biens</div></a>
+    </div>
+  </div>
+</section>
+
+<section class="about-section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="anim">
+        <span class="eyebrow">Qui sommes-nous</span>
+        <h2>L'immobilier digital, enfin simple</h2>
+        <p>ImmoPrestige est votre agence immobilière 100% digitale. De la recherche à la signature du contrat, tout se fait en ligne, de manière sécurisée et transparente.</p>
+        <p style="margin-top:14px">Notre équipe de conseillers spécialisés vous accompagne personnellement à chaque étape.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:var(--sp-lg)">
+          <a href="pages/register.html" class="btn-p">Créer un compte</a>
+          <a href="pages/a-propos.html" class="btn-s">En savoir plus</a>
+        </div>
+      </div>
+      <div class="about-stats anim">
+        <div class="about-stat"><div class="about-stat-num">1 250+</div><div>Biens gérés</div></div>
+        <div class="about-stat"><div class="about-stat-num">8 500+</div><div>Clients satisfaits</div></div>
+        <div class="about-stat"><div class="about-stat-num">45+</div><div>Villes couvertes</div></div>
+        <div class="about-stat"><div class="about-stat-num">98%</div><div>Satisfaction</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-home bg-overlay" style="--bg-img:url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=40')">
+  <div class="container">
+    <div class="section-header anim"><span class="eyebrow">Besoin d'aide ?</span><h2 style="color:var(--white)">Contactez-nous</h2><p>Notre équipe répond sous 24h</p></div>
+    <div class="contact-cards">
+      <div class="contact-card anim"><span class="contact-card-icon">📧</span><h3>Email</h3><p>contact@immo-prestige.com</p><a href="mailto:contact@immo-prestige.com">Écrire →</a></div>
+      <div class="contact-card anim"><span class="contact-card-icon">📞</span><h3>Téléphone</h3><p>+33 1 23 45 67 89</p><a href="tel:+33123456789">Appeler →</a></div>
+      <div class="contact-card anim"><span class="contact-card-icon">📍</span><h3>Adresse</h3><p>12 Av. Champs-Élysées, Paris</p><a href="pages/contact.html">Voir →</a></div>
+    </div>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo" style="margin-bottom:var(--sp-md)">
+          <svg width="38" height="38" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="32" fill="#0e0e1c"/><circle cx="32" cy="32" r="29" fill="none" stroke="#c9a96e" stroke-width="1" stroke-opacity=".4"/><path d="M32 13 L12 26V51H24V38H40V51H52V26Z" fill="none" stroke="#c9a96e" stroke-width="2.2" stroke-linejoin="round"/><circle cx="32" cy="25" r="4" fill="#c9a96e"/></svg>
+          <div class="logo-texts"><span class="logo-name" style="font-size:18px">Immo<span>Prestige</span></span></div>
+        </a>
+        <p>Votre partenaire immobilier digital premium. Location, vente et colocation partout en France depuis 2012.</p>
+        <div class="footer-socials">
+          <a href="#" title="LinkedIn">💼</a>
+          <a href="#" title="Twitter">🐦</a>
+          <a href="#" title="Instagram">📸</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Biens</h4>
+        <ul>
+          <li><a href="pages/location.html">🔑 À louer</a></li>
+          <li><a href="pages/vente.html">💰 À vendre</a></li>
+          <li><a href="pages/properties.html?type=colocation">👥 Colocations</a></li>
+          <li><a href="pages/biens.html">🏠 Tous les biens</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Mon espace</h4>
+        <ul>
+          <li><a href="pages/login.html">🚪 Connexion</a></li>
+          <li><a href="pages/register.html">✨ Inscription</a></li>
+          <li><a href="pages/dashboard.html">📊 Dashboard</a></li>
+          <li><a href="pages/publish-property.html">📝 Publier un bien</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Informations</h4>
+        <ul>
+          <li><a href="pages/a-propos.html">ℹ️ À propos</a></li>
+          <li><a href="pages/contact.html">📞 Contact</a></li>
+          <li><a href="pages/legal/mentions-legales.html">⚖️ Mentions légales</a></li>
+          <li><a href="pages/legal/confidentialite.html">🔒 Confidentialité</a></li>
+          <li><a href="pages/legal/cgu.html">📋 CGU</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 ImmoPrestige SAS — Tous droits réservés</p>
+      <div class="footer-bottom-links">
+        <a href="pages/legal/mentions-legales.html">Mentions légales</a>
+        <a href="pages/legal/confidentialite.html">Confidentialité</a>
+        <a href="pages/legal/cgu.html">CGU</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+let selType='';
+document.querySelectorAll('.h-tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.h-tab').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active'); selType=t.dataset.type;
+}));
+function goSearch(){
+  const p=new URLSearchParams();
+  const city=document.getElementById('hCity').value.trim();
+  const type=document.getElementById('hType').value;
+  const budget=document.getElementById('hBudget').value;
+  if(selType)p.set('type',selType);
+  if(city)p.set('city',city);
+  if(type)p.set('property_type',type);
+  if(budget)p.set('max_price',budget);
+  location.href='pages/biens.html?'+p.toString();
+}
+['hCity','hBudget'].forEach(id=>document.getElementById(id)?.addEventListener('keydown',e=>{if(e.key==='Enter')goSearch()}));
+
+// Biens vedette démo
+const DEMOS=[
+  {title:'Appartement lumineux - Paris 16e',city:'Paris',surface:75,rooms:3,price:'2 800 €/mois',img:'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80',type:'Location',slug:'appt-louer-1'},
+  {title:'Villa contemporaine - Piscine',city:'Nice',surface:180,rooms:6,price:'780 000 €',img:'https://images.unsplash.com/photo-1613977257363-707ba9348227?w=600&q=80',type:'Vente',slug:'maison-vente-1'},
+  {title:"Studio design - Lyon Presqu'île",city:'Lyon',surface:32,rooms:1,price:'850 €/mois',img:'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80',type:'Location',slug:'appt-louer-2'},
+];
+document.getElementById('featGrid').innerHTML=DEMOS.map(d=>`
+<a href="pages/property-detail.html?slug=${d.slug}" class="prop-card">
+  <div class="prop-card__img">
+    <img src="${d.img}" alt="${d.title}" loading="lazy">
+    <div class="prop-card__badge"><span class="badge badge-ok">🟢 Disponible</span></div>
+    <div class="prop-card__type">${d.type}</div>
+    <button class="prop-card__fav" onclick="event.preventDefault()">🤍</button>
+  </div>
+  <div class="prop-card__body">
+    <div class="prop-card__price">${d.price}</div>
+    <h3 class="prop-card__title">${d.title}</h3>
+    <p class="prop-card__loc">📍 ${d.city}</p>
+    <div class="prop-card__feats"><span class="prop-card__feat">📐 ${d.surface}m²</span><span class="prop-card__feat">🏠 ${d.rooms} pièce${d.rooms>1?'s':''}</span></div>
+    <div class="prop-card__cta"><span class="prop-card__cta-lbl">Voir le bien →</span></div>
+  </div>
+</a>`).join('');
+</script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/loader.js"></script>
+  
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  Auth.init();
+
+  // ── Biens en vedette ──
+  const featGrid = document.getElementById('featGrid');
+  if (featGrid) {
+    const r = await API.properties.list({ featured: 'true', limit: 3 });
+    if (r.success && r.data?.length) {
+      featGrid.innerHTML = r.data.map(p => Utils.propCard(p, 'pages/')).join('');
+    } else {
+      // Fallback: charger les 3 derniers biens disponibles
+      const r2 = await API.properties.list({ limit: 3, sort: 'newest' });
+      if (r2.success && r2.data?.length) {
+        featGrid.innerHTML = r2.data.map(p => Utils.propCard(p, 'pages/')).join('');
+      } else {
+        featGrid.innerHTML = '<p style="color:#9898b8;text-align:center;grid-column:1/-1;padding:40px">Aucun bien disponible pour le moment.</p>';
+      }
+    }
+  }
+
+  // ── Compteurs dynamiques ──
+  const r2 = await API.properties.list({ limit: 1 });
+  if (r2.success && r2.meta) {
+    const totalProps = r2.meta.total || 0;
+    const statNums = document.querySelectorAll('.h-stat-num');
+    if (statNums[0]) statNums[0].textContent = (totalProps > 0 ? totalProps.toLocaleString('fr-FR') : '1 250') + '+';
+  }
+
+  // ── Formulaire de recherche rapide ──
+  const searchBtn = document.getElementById('hSearchBtn') || document.querySelector('.h-search-btn');
+  if (searchBtn) {
+    searchBtn.addEventListener('click', goSearch);
+  }
+  document.getElementById('hCity')?.addEventListener('keydown', e => { if (e.key === 'Enter') goSearch(); });
+});
+</script>
+</body>
+</html>
